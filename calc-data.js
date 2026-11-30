@@ -646,6 +646,62 @@ C['2.3.4.3']=[
  src:{formula:'ai',example:'akram',note:'Example values (re-order 30, 10 units a week, lead time 1 week, buffer 20) are from your lesson task answers. The formula, steps and random numbers are by Claude.'}}
 ];
 
+/* ===== 2.3.5.1 Economic influences ===== */
+function fm(x){var s=f(x,3);return s.replace(/0$/,'');}
+C['2.3.5.1']=[
+{id:'fx',title:'Import costs when the exchange rate changes',spec:'2.3.5.1 a',
+ formula:[{s:'Cost in £ = Price in foreign currency ÷ Exchange rate (foreign currency per £1)'}],
+ when:'A UK business buys from an overseas supplier priced in a foreign currency, and the question gives the exchange rate before and after a change (The Coffee Bean question, Economic influences Q1).',
+ steps:['Work out how much the business buys: cups ÷ cups per kg gives kilograms, and kilograms ÷ bag size gives bags.','Total price in the foreign currency = bags × price per bag.','Divide by the exchange rate to convert to pounds.','Repeat with the new exchange rate and compare the two costs.'],
+ vals:{bags:8,p:1850,r0:5.45,r1:5.80},
+ rand:function(){var r0=R(80,120)/20;return {bags:R(5,12),p:R(1500,2500,50),r0:r0,r1:r2(r0+R(4,12)*0.05)};},
+ build:function(v){var kg=v.bags*60,cups=kg*120,brl=v.bags*v.p,c0=brl/v.r0,c1=brl/v.r1;
+  return {scn:'A UK coffee chain imports enough beans for '+f(cups)+' cups a month. 1 kg makes 120 cups and the Brazilian supplier sells 60 kg bags for '+f(v.p)+' Brazilian Reals each. The exchange rate is £1 = '+f(v.r0,2)+' Reals and is forecast to move to £1 = '+f(v.r1,2)+' Reals.',
+   head:['Step','Working','Result'],rows:[['Kilograms needed',f(cups)+' ÷ 120',f(kg)+' kg'],['Bags needed',f(kg)+' ÷ 60',f(v.bags)+' bags'],['Total price in Reals',f(v.bags)+' × '+f(v.p),f(brl)+' Reals'],['Cost at the current rate',f(brl)+' ÷ '+f(v.r0,2),gbp(c0,2)],['Cost at the forecast rate',f(brl)+' ÷ '+f(v.r1,2),gbp(c1,2)],['Saving each month',gbp(c0,2)+' − '+gbp(c1,2),gbp(c0-c1,2)]],
+   post:['Your lesson example: a £100 UK export at £1 = $1.25 costs a US buyer $125, but at £1 = $1.50 it costs $150. An import priced at $100 costs £80 at 1.25 and £66.67 at 1.50.'],
+   answer:'Monthly cost at the forecast rate = '+gbp(c1,2)+' (down from '+gbp(c0,2)+')',
+   ask:'The business imports '+f(cups)+' cups of beans a month. 1 kg makes 120 cups and 60 kg bags cost '+f(v.p)+' Reals. At the forecast rate of £1 = '+f(v.r1,2)+' Reals, what is the monthly order cost in pounds? Give your answer to 2 decimal places.',key:r2(c1),tol:0.011,unit:'£',
+   interp:'The pound strengthens, so each pound buys more Reals and the same order costs '+gbp(c0-c1,2)+' less a month (about '+gbp((c0-c1)*12,0)+' a year). This is why a strong pound helps importers, but it makes UK exports dearer for overseas buyers.'};},
+ mistakes:['Multiplying by the exchange rate instead of dividing, which gives a much bigger number.','Mixing up which currency is “per £1”. Here the rate shows how many Reals £1 buys.','Rounding the number of bags down instead of working out the exact amount needed.'],
+ decide:[{q:'The pound is forecast to strengthen against the Real. Should The Coffee Bean change its pricing or its supplier? Justify your decision using the figures.',hint:'Cheaper imports raise profit margins, so the firm could keep prices (more profit) or cut prices (win customers). Check how large the saving is compared with total costs, whether the exchange rate may reverse, and whether hedging or a longer contract would lock in the benefit.'},
+         {q:'How would a stronger pound affect a UK business that exports instead of importing?',hint:'Exports become dearer for overseas buyers, so sales volume may fall, especially if demand is price elastic. If the firm keeps its price in foreign currency, it receives fewer pounds for each sale.'}],
+ src:{formula:'ai',example:'akram',note:'The question (The Coffee Bean, Brazilian Reals, £1 = 5.45 and 5.80) and the answers £2,715.60 and £2,551.72 are from the Edexcel calculation sheet in your OneNote. The formula wording, steps and random numbers are by Claude.'}},
+{id:'infl',title:'Prices rising with inflation, and the sales volume',spec:'2.3.5.1 b',
+ formula:[{s:'New price = Old price × (1 + inflation rate ÷ 100)'},{s:'Sales volume = Sales revenue ÷ Selling price'}],
+ when:'A business raises its price in line with inflation and the question gives forecast revenue, asking for the number of units sold (The Coffee Bean question, Economic influences Q2).',
+ steps:['Turn the inflation rate into a multiplier, for example 2% = 1.02.','Multiply the old price by the multiplier. Round to 2 decimal places.','For the second year, multiply the new price by the second year’s multiplier.','Divide each year’s forecast revenue by that year’s price to find the units sold.'],
+ vals:{p:2.00,i1:2,i2:3,rev1:1520000,rev2:1600000},
+ rand:function(){var rev1=R(1200000,2000000,20000);return {p:R(150,350,10)/100,i1:R(1,5),i2:R(1,6),rev1:rev1,rev2:rev1+R(1,8)*20000};},
+ build:function(v){var p1=r2(v.p*(1+v.i1/100)),p2=r2(p1*(1+v.i2/100)),v1=Math.round(v.rev1/p1),v2=Math.round(v.rev2/p2),g=(v2/v1-1)*100,rg=(v.rev2/v.rev1-1)*100;
+  return {scn:'A café sells coffee at '+gbp(v.p,2)+' a cup and raises its price in line with inflation, forecast at '+v.i1+'% next year and '+v.i2+'% the year after. Forecast revenue is '+gbp(v.rev1,0)+' next year and '+gbp(v.rev2,0)+' the year after.',
+   head:['Step','Working','Result'],rows:[['Price next year',f(v.p,2)+' × '+f(1+v.i1/100,2),gbp(p1,2)],['Price the year after',f(p1,2)+' × '+f(1+v.i2/100,2),gbp(p2,2)],['Sales volume next year',f(v.rev1)+' ÷ '+f(p1,2),f(v1)+' cups'],['Sales volume the year after',f(v.rev2)+' ÷ '+f(p2,2),f(v2)+' cups']],
+   post:['Your answer sheet gives £2.04 and £2.10, then 745,098 and 761,905 cups.'],
+   answer:'Sales volume the year after = '+f(v2)+' cups (next year: '+f(v1)+' cups)',
+   ask:'Using the prices above (round each price to 2 decimal places), how many cups does the café sell the year after next? Give a whole number.',key:v2,tol:1.01,unit:'cups',
+   interp:'Revenue is forecast to rise by '+f(rg,1)+'% but volume by only '+f(g,1)+'%, because part of the revenue growth is just higher prices. Real growth (more cups sold) is smaller than the revenue figure suggests.'};},
+ mistakes:['Adding the inflation percentage to the price (for example £2.00 + 2) instead of using a multiplier.','Using the original price in the second year instead of the already inflated price.','Dividing the price by the revenue, rather than revenue by price.'],
+ decide:[{q:'Revenue is forecast to grow, but is the business really selling more? Use your volume figures to explain.',hint:'Compare % growth in revenue with % growth in volume. If volume grows more slowly, much of the revenue growth comes from higher prices, so the underlying demand growth is weaker.'},
+         {q:'Is it sensible for the café to raise its price exactly in line with inflation? What might happen if demand is price elastic?',hint:'Passing on inflation protects margins if costs rise by the same amount, but elastic demand means volume could fall by more than the price rises, reducing revenue and profit. Consider competitors’ prices and customer loyalty.'}],
+ src:{formula:'ai',example:'akram',note:'The question (The Coffee Bean, 2% and 3% inflation, £2.00 a cup) and the answers £2.04, £2.10, 745,098 and 761,905 are from the Edexcel calculation sheet in your OneNote. The formula wording, steps and random numbers are by Claude.'}},
+{id:'int',title:'Effect of an interest rate rise on operating profit',spec:'2.3.5.1 c',
+ formula:[{s:'Interest payment = Loan × Interest rate ÷ 100'},{s:'Operating profit = Gross profit − Operating costs − Interest payments'}],
+ when:'A business has a loan and the question asks what happens to profit when the interest rate rises (The Coffee Bean question, Economic influences Q3).',
+ steps:['Work out the current interest rate: interest payment ÷ loan × 100.','Add the rise to find the new interest rate.','New interest payment = loan × new rate ÷ 100.','Put the new payment into the income statement and recalculate operating profit. The fall in profit equals the extra interest.'],
+ vals:{loan:1.2,int0:0.06,rise:2.5,gp:1.5,opc:1.04},
+ rand:function(){var loan=[1.0,1.2,1.5,2.0,2.5][R(0,4)],rate0=R(3,8),int0=loan*rate0/100,gp=R(12,30)/10,pr=R(25,45)/100;return {loan:loan,int0:int0,rise:R(1,5)*0.5,gp:gp,opc:r2(gp-int0-pr)};},
+ build:function(v){var rate0=v.int0/v.loan*100,rate1=rate0+v.rise,int1=v.loan*rate1/100,p0=v.gp-v.opc-v.int0,p1=v.gp-v.opc-int1,fall=int1-v.int0;
+  return {scn:'A business has a long-term loan of '+gbpm(v.loan,1)+'. Its income statement shows gross profit £'+fm(v.gp)+'m, operating costs £'+fm(v.opc)+'m and interest payments £'+fm(v.int0)+'m. The interest rate then rises by '+f(v.rise,1)+' percentage points.',
+   head:['Step','Working','Result'],rows:[['Current interest rate',fm(v.int0)+' ÷ '+f(v.loan,1)+' × 100',f(rate0,1)+'%'],['New interest rate',f(rate0,1)+'% + '+f(v.rise,1)+'%',f(rate1,1)+'%'],['New interest payment',f(rate1,1)+'% × '+gbpm(v.loan,1),'£'+fm(int1)+'m'],['Old operating profit',fm(v.gp)+' − '+fm(v.opc)+' − '+fm(v.int0),'£'+fm(p0)+'m'],['New operating profit',fm(v.gp)+' − '+fm(v.opc)+' − '+fm(int1),'£'+fm(p1)+'m'],['Fall in operating profit','£'+fm(p0)+'m − £'+fm(p1)+'m',gbp(Math.round(fall*1e6),0)]],
+   post:['Your answer sheet: the rate goes from 5% to 7.5%, interest from £0.06m to £0.09m and operating profit from £0.40m to £0.37m, a fall of £30,000.'],
+   answer:'Operating profit falls by '+gbp(Math.round(fall*1e6),0)+' to £'+fm(p1)+'m',
+   ask:'The interest rate on a '+gbpm(v.loan,1)+' loan rises by '+f(v.rise,1)+' percentage points. By how many pounds does the firm’s operating profit fall?',key:Math.round(fall*1e6),tol:1.01,unit:'£',
+   interp:'Higher interest takes profit from £'+fm(p0)+'m to £'+fm(p1)+'m, a fall of '+f((p0-p1)/p0*100,1)+'%. The more a business borrows, the more exposed its profit is to interest rate rises.'};},
+ mistakes:['Treating the rise as a percentage of the old rate (for example 2.5% of 5%) instead of adding percentage points.','Forgetting to recalculate operating profit with the new interest figure.','Mixing £m and £: £0.03m is £30,000.'],
+ decide:[{q:'A rise in interest rates also affects customers. Explain one other way it could reduce this business’s profit.',hint:'Customers who borrow (mortgages, credit cards) have less disposable income and may cut spending on non-essentials, so sales could fall as well as costs rising.'},
+         {q:'How could the business reduce its exposure to future interest rate rises?',hint:'Repay debt using retained profit, switch to a fixed-rate loan, or use equity finance instead. Each choice has costs: lost cash for investment, a higher fixed rate or diluted ownership.'}],
+ src:{formula:'ai',example:'akram',note:'The question (The Coffee Bean, £1.2m loan, interest 5% to 7.5%) and the answer (profit falls by £30,000 to £0.37m) are from the Edexcel calculation sheet in your OneNote. The formula wording, steps and random numbers are by Claude.'}}
+];
+
 window.CALCS=C;
 
 /* ---------- rendering ---------- */
