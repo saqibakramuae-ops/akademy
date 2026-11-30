@@ -560,6 +560,57 @@ C['2.3.4.1']=[
  src:{formula:'ai',example:'akram',note:'Scenario, data and mark-scheme method from your OneNote “calculate productivity [4]” (Wilson, Extract D). Formula wording, steps and working by Claude.'}}
 ];
 
+C['2.3.4.2']=[
+{id:'cu',title:'Capacity utilisation',spec:'2.3.4.2 a',
+ formula:[{s:'Capacity utilisation (%) = (Current output ÷ Maximum possible output) × 100'}],
+ when:'You are asked how fully a business is using its capacity, for example a restaurant, factory, stadium or gym (the Edexcel “calculate capacity utilisation [4]” question).',
+ steps:['Find the current output (what was actually made or served) in the data.','Find the maximum possible output (the capacity) for the same period.','Divide current output by maximum output.','Multiply by 100 and write the answer with a % sign.'],
+ vals:{o:1110,m:1500},
+ rand:function(){var m=R(8,40)*100,p=R(55,98);return {o:Math.round(m*p/100),m:m};},
+ build:function(v){var p=v.o/v.m*100;
+  return {scn:'In September a restaurant could have catered for '+f(v.m)+' lunchtime customers but served only '+f(v.o)+'.',
+   head:['Step','Working','Result'],rows:[['Capacity utilisation','('+f(v.o)+' ÷ '+f(v.m)+') × 100',f(p,1)+'%']],
+   post:['Mark scheme method: K1 formula, A2 correct data from the extract, An1 correct answer. With no working, the right answer earns full marks.'],
+   answer:'Capacity utilisation = '+f(p,1)+'%',
+   ask:'A restaurant could have catered for '+f(v.m)+' lunchtime customers but served only '+f(v.o)+'. What is its capacity utilisation (to one decimal place)?',key:Math.round(p*10)/10,tol:0.051,unit:'%',
+   interp:f(p,1)+'% means about '+f(100-p,1)+'% of the capacity is unused. The fixed costs of the building and staff are spread over fewer customers than they could be, so the business could try to raise demand at quiet times, such as lunch.'};},
+ mistakes:['Dividing capacity by output (the wrong way round) and getting a figure over 100%.','Using the number of customers on a different day or in a different period from the capacity.','Leaving out the % sign or multiplying by 100 twice.'],
+ decide:[{q:'The restaurant is full in the evening but only part full at lunch. How might it raise utilisation at lunch, and what are the drawbacks?',hint:'Options: lunch offers or set menus (lower price per head), promotion to local workers, or opening fewer hours at lunch to cut costs. Compare extra revenue against lower margins and extra staffing cost, and say what level of utilisation (around 90%) would be a sensible target.'}],
+ src:{formula:'akram',example:'akram',note:'Formula from your lesson sheet “Capacity utilisation”. Data from the Edexcel George’s Tavern question in your OneNote (1,110 ÷ 1,500 = 74%). Random numbers, steps and interpretation by Claude.'}},
+{id:'out',title:'Current output from capacity utilisation',spec:'2.3.4.2 a',
+ formula:[{s:'Capacity utilisation (%) = (Current output ÷ Maximum possible output) × 100'},{s:'Current output = Maximum possible output × Capacity utilisation ÷ 100'},{s:'Maximum possible output = Current output ÷ Capacity utilisation × 100'}],
+ when:'You are given the capacity and the utilisation, and asked how many units are actually made (the lesson-task “pasties” and “cans” questions), or the other way round.',
+ steps:['Write the capacity utilisation formula.','Re-arrange it for the missing figure.','Put in the numbers, changing the percentage into a decimal if that is easier (92% = 0.92).','Write the answer with its unit.'],
+ vals:{m:34200,u:92},
+ rand:function(){return {m:R(20,60)*1000+R(0,9)*100,u:R(70,99)};},
+ build:function(v){var o=v.m*v.u/100;
+  return {scn:'A factory can make '+f(v.m)+' pasties a month and is operating at '+v.u+'% capacity utilisation.',
+   head:['Step','Working','Result'],rows:[['Re-arrange','Current output = capacity × utilisation','—'],['Current output',f(v.m)+' × '+f(v.u/100,2),f(o,0)+' pasties']],
+   post:['Mark scheme method: K1 formula, A3 for re-arranging and applying it correctly.'],
+   answer:'Current output = '+f(o,0)+' pasties a month',
+   ask:'A factory can make '+f(v.m)+' pasties a month and is operating at '+v.u+'% capacity utilisation. How many pasties does it make a month?',key:Math.round(o),tol:0.51,unit:'pasties',
+   interp:'The factory makes '+f(o,0)+' pasties, which leaves room for '+f(v.m-o,0)+' more. At this level it can take on a small extra order without needing more capacity.'};},
+ mistakes:['Multiplying by 92 instead of 0.92 (or dividing by 100 twice).','Dividing the capacity by the utilisation instead of multiplying.','Forgetting that the answer should be less than the maximum when utilisation is under 100%.'],
+ decide:[{q:'The factory is at '+'98% utilisation after a large new order. Is that good news? Justify your view.',hint:'Good: fixed costs are spread over more units, so unit cost falls. Risks: no slack for breakdowns, rush orders or maintenance; staff may become stressed and quality may fall. A sensible target is often around 90%.'}],
+ src:{formula:'akram',example:'akram',note:'Formula and the 34,200 × 92% = 31,464 pasties and 42,500 × 98% = 41,650 cans examples are from your lesson task answers. Random numbers and interpretation by Claude.'}},
+{id:'prof',title:'Profit at different capacity utilisation',spec:'2.3.4.2 a',
+ formula:[{s:'Output = Maximum output × Capacity utilisation ÷ 100'},{s:'Profit = (Price × Output) − (Fixed costs + Variable cost per unit × Output)'}],
+ when:'You are asked how profit changes when a business uses more of its capacity (the tutor2u “Phillippe Flop” question).',
+ steps:['Work out the output at the given utilisation: maximum output × utilisation.','Work out revenue: price × output.','Work out total costs: fixed costs + (variable cost per unit × output).','Subtract total costs from revenue to find profit, then compare the two levels of utilisation.'],
+ vals:{p:5,vc:2,fc:10000,m:5000},
+ rand:function(){var m=R(4,10)*1000,p=R(5,12),vc=R(1,p-3),fc=Math.floor(0.5*m*(p-vc)/1000)*1000;return {p:p,vc:vc,fc:fc,m:m};},
+ build:function(v){var o1=v.m*0.8,o2=v.m,pr1=v.p*o1-(v.fc+v.vc*o1),pr2=v.p*o2-(v.fc+v.vc*o2);
+  return {scn:'A factory sells beach footwear at £'+v.p+' a pair. Variable costs are £'+v.vc+' a unit, fixed costs are £'+f(v.fc)+' a month and maximum output is '+f(v.m)+' units a month. All units made are sold.',
+   head:['Step','At 80% utilisation','At 100% utilisation'],rows:[['Output',f(o1,0),f(o2,0)],['Revenue','£'+f(v.p*o1,0),'£'+f(v.p*o2,0)],['Total cost','£'+f(v.fc+v.vc*o1,0),'£'+f(v.fc+v.vc*o2,0)],['Profit','£'+f(pr1,0),'£'+f(pr2,0)]],
+   post:['Fixed costs stay the same at both levels, so every extra unit adds its contribution (price − variable cost) straight to profit.'],
+   answer:'Profit at 80% = £'+f(pr1,0)+'; profit at 100% = £'+f(pr2,0),
+   ask:'Using the figures above (£'+v.p+' price, £'+v.vc+' variable cost, £'+f(v.fc)+' fixed costs, maximum output '+f(v.m)+'), what is the monthly profit in £ at 100% capacity utilisation?',key:Math.round(pr2),tol:0.51,unit:'£',
+   interp:'Profit rises from £'+f(pr1,0)+' to £'+f(pr2,0)+' because the same fixed costs are spread over '+f(o2-o1,0)+' more units, so unit cost falls. In practice, running at 100% leaves no slack for breakdowns, and the extra output has to be sold.'};},
+ mistakes:['Adding fixed costs for each unit instead of once.','Using revenue minus variable costs only and forgetting fixed costs.','Assuming all the extra output can be sold; the question tells you to assume it can.'],
+ decide:[{q:'Higher utilisation means higher profit here. Why might the owner still choose not to run at 100%?',hint:'Strain on workers and machines, no time for maintenance, risk of defects and late orders, no slack for a rush order, and the extra output may not sell without lowering the price.'}],
+ src:{formula:'ai',example:'akram',note:'Scenario and data (£5, £2, £10,000, 5,000 units, £2,000 and £5,000 profit) from the tutor2u calculation sheet in your OneNote. Formula wording, steps and random numbers by Claude.'}}
+];
+
 window.CALCS=C;
 
 /* ---------- rendering ---------- */
