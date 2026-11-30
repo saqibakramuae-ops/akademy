@@ -509,6 +509,57 @@ C['2.3.2.4']=[
  src:{formula:'ai',example:'akram',note:'Scenario, data and mark-scheme method: your OneNote “Calculate [4]” (Pancong Maleleh). Formula wording, steps and working by Claude.'}}
 ];
 
+C['2.3.4.1']=[
+{id:'lp',title:'Labour productivity',spec:'2.3.4.1 a',
+ formula:[{s:'Productivity = Output ÷ Inputs (for example, workers or machine hours)'},{s:'Labour productivity = Output ÷ Number of workers (in the same time period)'}],
+ when:'You are asked how productive a workforce is, or to compare productivity before and after a change such as training or new machinery.',
+ steps:['Pick out the output for the period (for example loaves, games, cars).','Pick out the number of workers (or hours worked) for the same period.','Divide output by the number of workers.','Write the answer with its unit, for example “loaves per worker per week”.'],
+ vals:{q:1200,w:8},
+ rand:function(){var w=R(4,14),per=R(80,240,10);return {q:w*per,w:w};},
+ build:function(v){var lp=v.q/v.w;
+  return {scn:'A bakery makes '+f(v.q)+' loaves in a week and employs '+f(v.w)+' workers.',
+   head:['Step','Working','Result'],rows:[['Labour productivity',f(v.q)+' ÷ '+f(v.w),f(lp,1).replace(/\.0$/,'')+' loaves per worker']],
+   post:['Always state the time period and the unit of output.'],
+   answer:'Labour productivity = '+f(lp,1).replace(/\.0$/,'')+' loaves per worker per week',
+   ask:'A bakery makes '+f(v.q)+' loaves in a week and employs '+f(v.w)+' workers. What is the labour productivity (loaves per worker)?',key:Math.round(lp*100)/100,tol:0.011,unit:'loaves per worker',
+   interp:'Each worker makes about '+f(lp,1).replace(/\.0$/,'')+' loaves a week. If training or new ovens raised this figure without raising wages by as much, the cost of each loaf would fall and the bakery would become more competitive.'};},
+ mistakes:['Dividing by the wage bill or the output of one worker instead of the number of workers.','Mixing time periods, for example output for a week and workers for a month.','Confusing productivity (output per worker) with efficiency (cost per unit).'],
+ decide:[{q:'The bakery’s productivity has risen because it bought a new oven. Is the bakery now definitely more efficient? Justify your view.',hint:'Productivity is output per worker, but efficiency is about cost per unit. Check whether the cost of the oven, maintenance and training increased the cost of each loaf, and whether quality and demand held up.'}],
+ src:{formula:'akram',example:'ai',note:'Formula from your lesson sheet “Production, productivity and efficiency” (productivity = output ÷ inputs). Scenario, steps and working by Claude.'}},
+{id:'eff',title:'Efficiency as cost per unit',spec:'2.3.4.1 a',
+ formula:[{s:'Cost per unit = Total cost ÷ Number of units made'},{s:'Efficiency improves when the cost per unit falls'}],
+ when:'You are asked whether a business has become more efficient after a change such as new technology or better-trained staff.',
+ steps:['Work out the cost per unit before the change: total cost ÷ units.','Work out the cost per unit after the change in the same way.','Compare the two figures. A lower cost per unit means higher efficiency.','Work out the percentage change if the question asks: (new − old) ÷ old × 100.'],
+ vals:{u:10000,c1:10000,c2:7500},
+ rand:function(){var u=R(5,20)*1000,k=[0.8,1,1.2,1.5][R(0,3)],d=[0.1,0.15,0.2,0.25,0.3][R(0,4)],c1=Math.round(u*k),c2=Math.round(c1*(1-d));return {u:u,c1:c1,c2:c2};},
+ build:function(v){var a=v.c1/v.u,b=v.c2/v.u,pc=(b-a)/a*100;
+  return {scn:'A factory makes '+f(v.u)+' units at a total cost of £'+f(v.c1)+'. After it introduces new machinery it makes the same number of units at a total cost of £'+f(v.c2)+'.',
+   head:['Step','Working','Result'],rows:[['Cost per unit before','£'+f(v.c1)+' ÷ '+f(v.u),'£'+f(a,2)],['Cost per unit after','£'+f(v.c2)+' ÷ '+f(v.u),'£'+f(b,2)],['Change in cost per unit','('+f(b,2)+' − '+f(a,2)+') ÷ '+f(a,2)+' × 100',f(pc,1)+'%']],
+   post:['The cost of each unit has fallen, so the factory is more efficient.'],
+   answer:'Cost per unit falls from £'+f(a,2)+' to £'+f(b,2)+' ('+f(pc,1)+'%): more efficient',
+   ask:'A factory makes '+f(v.u)+' units at a total cost of £'+f(v.c1)+'. After new machinery it makes the same number of units at a total cost of £'+f(v.c2)+'. What is the cost per unit after the change (£)?',key:Math.round(b*100)/100,tol:0.011,unit:'£ per unit',
+   interp:'Each unit now costs £'+f(b,2)+' instead of £'+f(a,2)+', so the factory uses its resources more efficiently. It can cut its price, or keep the price and earn a higher profit on each unit.'};},
+ mistakes:['Using the total cost as the answer without dividing by the number of units.','Saying efficiency has improved because total cost is lower, when the number of units made has also changed.','Forgetting to check the cost of the new machinery, which may add to total cost in the short run.'],
+ decide:[{q:'Would you recommend that the factory keeps its new machinery? Justify your view.',hint:'Compare the fall in cost per unit with the cost of buying and maintaining the machinery. Think about whether demand is high enough to use the machinery fully, and the effect on workers and quality.'}],
+ src:{formula:'akram',example:'akram',note:'Example and wording from your lesson sheet (10,000 units at £10,000, then £7,500). Steps and working by Claude.'}},
+{id:'mach',title:'Time needed to meet an order',spec:'2.3.4.1 a',
+ formula:[{s:'Output per minute = Units made ÷ Minutes taken'},{s:'Time needed = Units required ÷ Output per minute'}],
+ when:'You are asked how long a machine or team needs to supply a given number of units (the Edexcel “calculate productivity [4]” question).',
+ steps:['Find the machine’s output in a given time, for example 100 balls every 8 minutes.','Work out the output per minute: 100 ÷ 8.','Divide the units required by the output per minute to get minutes.','Divide the minutes by 60 to get hours. Give the answer to the number of decimal places asked.'],
+ vals:{n:100,m:8,t:70000},
+ rand:function(){return {n:R(50,200,50),m:R(4,12),t:R(20,90)*1000};},
+ build:function(v){var pm=v.n/v.m,mins=v.t/pm,h=mins/60;
+  return {scn:'A machine produces '+f(v.n)+' finished tennis balls every '+f(v.m)+' minutes. A tournament needs '+f(v.t)+' tennis balls.',
+   head:['Step','Working','Result'],rows:[['Output per minute',f(v.n)+' ÷ '+f(v.m),f(pm,2)+' balls'],['Minutes needed',f(v.t)+' ÷ '+f(pm,2),f(mins,0)+' minutes'],['Hours needed',f(mins,0)+' ÷ 60',f(h,2)+' hours']],
+   post:['Mark scheme method: K1 formula (output = input ÷ time), A2 correct data, An1 correct answer. With no working, the right answer earns full marks; without the unit, one mark is lost.'],
+   answer:f(h,2)+' hours',
+   ask:'A machine produces '+f(v.n)+' finished tennis balls every '+f(v.m)+' minutes. How many hours does it need to make '+f(v.t)+' balls (to two decimal places)?',key:Math.round(h*100)/100,tol:0.011,unit:'hours',
+   interp:'One machine would need '+f(h,2)+' hours, so Wilson would run several machines at once, or run the factory 24 hours a day, to meet an order of this size. This is why capital-intensive production suits high-volume orders.'};},
+ mistakes:['Dividing the wrong way round, for example '+'100 ÷ 70,000 instead of 70,000 ÷ 100.','Leaving the answer in minutes when the question asks for hours.','Rounding too early and losing the second decimal place.'],
+ decide:[{q:'Wilson needs the balls in half the time. What could it do, and what are the costs of each option?',hint:'Options: add a second machine (capital cost), run more shifts (labour cost and motivation), or improve machine speed. Compare cost against the benefit of meeting the deadline and whether the extra capacity will be used later.'}],
+ src:{formula:'ai',example:'akram',note:'Scenario, data and mark-scheme method from your OneNote “calculate productivity [4]” (Wilson, Extract D). Formula wording, steps and working by Claude.'}}
+];
+
 window.CALCS=C;
 
 /* ---------- rendering ---------- */
@@ -538,7 +589,7 @@ function cardHtml(code,c){var w=c.build(c.vals),k=c.id;STATE[code+'/'+k]={b:c.bu
 window.calcRender=function(code){var arr=C[code];if(!arr)return '';
   var intro='<div class="card calc-intro"><h2>Calculations</h2><p>Learn the formula, follow one worked example, then try it with new numbers. The last part of each card is the one that wins A grades: use the figures to make and justify a decision.</p>'+
   '<p class="akram-key" style="margin-top:8px!important"><span class="k"><i></i><b class="red">Red = from Mr. Akram’s own OneNote</b></span><span class="k"><i class="ai"></i>Grey = written by Claude (AI)</span></p></div>';
-  return intro+arr.map(function(c){return cardHtml(code,c);}).join('');};
+  return intro+((window.CALC_WIDGETS&&window.CALC_WIDGETS[code])?window.CALC_WIDGETS[code]():'')+arr.map(function(c){return cardHtml(code,c);}).join('');};
 function find(code,id){return C[code].filter(function(c){return c.id===id;})[0];}
 window.calcNew=function(code,id){var c=find(code,id);STATE[code+'/'+id]={b:c.build(c.rand())};document.getElementById('ct-'+id).outerHTML=turnHtml(code,c);};
 function parse(s){var t=String(s).replace(/[£%,\s]|AED|units|months|m$/gi,'').replace(/−/g,'-');var n=parseFloat(t);return isNaN(n)?null:n;}
