@@ -466,6 +466,49 @@ C['1.3.2.5']=[
  src:{formula:'akram',example:'akram',note:'Formulas and the trainers and bus travel examples: your Unit 1 formulas sheet and OneNote “(5) Income elasticity of demand (YED)”. Working and random questions by Claude.'}}
 ];
 
+/* ===== 2.3.2.3 Break-even analysis (Unit 2, batch 1) ===== */
+function nb(x){return x<0?'('+f(-x)+')':f(x);}
+C['2.3.2.3']=[
+{id:'be',title:'Break-even point',spec:'2.3.2.3 a',
+ formula:[{s:'Break-even point (units) = Fixed costs ÷ Contribution per unit'},{s:'Contribution per unit = Selling price − Variable cost per unit'}],
+ when:'You are asked how many units a business must sell to cover all its costs, with no profit and no loss.',
+ steps:['Pick out the fixed costs: costs that stay the same however many units are sold (here the permit, transport and accommodation).','Pick out the variable cost per unit: the cost of each item sold.','Contribution per unit = selling price − variable cost per unit.','Break-even point = fixed costs ÷ contribution per unit. Give the answer in units, with the unit written.'],
+ vals:{p:2000,vc:650,fc:5400},
+ rand:function(){var n=R(3,12),c=R(800,1800,50),vc=R(300,900,50);return {p:vc+c,vc:vc,fc:n*c};},
+ build:function(v){var c=v.p-v.vc,be=v.fc/c;
+  return {scn:'Tharindu sells souvenir T-shirts at cricket matches. He sells each T-shirt for '+f(v.p)+' LKR and buys each one for '+f(v.vc)+' LKR. His expenses for a match (sales pitch permit, transport and accommodation) total '+f(v.fc)+' LKR.',
+   head:['Step','Working','Result'],rows:[['Contribution per T-shirt',f(v.p)+' − '+f(v.vc),f(c)+' LKR'],['Break-even point',f(v.fc)+' ÷ '+f(c),f(be)+' T-shirts']],
+   post:['Show the formula, the data you selected from the extract and the answer with its unit.'],
+   answer:'Break-even point = '+f(be)+' T-shirts',
+   ask:'Each T-shirt sells for '+f(v.p)+' LKR and costs '+f(v.vc)+' LKR to buy. Match expenses total '+f(v.fc)+' LKR. What is the break-even point?',key:be,tol:0.01,unit:'T-shirts',
+   interp:'Tharindu must sell '+f(be)+' T-shirts at a match to cover his '+f(v.fc)+' LKR of expenses. Every T-shirt after that adds '+f(c)+' LKR of profit. The lower the break-even point compared with what he can sell, the safer the business.'};},
+ mistakes:['Using the selling price instead of the contribution (selling price − variable cost) as the divisor.','Treating the cost of each T-shirt as a fixed cost. It is a variable cost, because it rises with every T-shirt bought.','Leaving out the unit. Per the mark scheme, “4 T-shirts” earns 4 marks, but “4” alone or “4 LKR” loses a mark.'],
+ decide:[{q:'Tharindu has considered paying someone to help carry the T-shirts. How would this change his break-even point, and should he do it?',hint:'A helper adds to his expenses, so fixed costs rise and break-even rises. Compare the extra cost with the profit from extra T-shirts he could carry and sell, and how certain those sales are.'},
+        {q:'Tharindu says he has always been able to sell everything, but there is a lot of competition. How reliable is a break-even figure when he plans for a match?',hint:'Break-even assumes the selling price and costs stay the same and that all units sell. Competition could force a price cut and lower his contribution. A sales forecast would show how far his expected sales are above break-even (the margin of safety).'}],
+ src:{formula:'ai',example:'akram',note:'Scenario, data and mark-scheme method: your OneNote “Calculate [4]” (Tharindu, T-shirts). Formula wording, steps and working by Claude.'}}
+];
+
+/* ===== 2.3.2.4 Cash-flow forecast ===== */
+C['2.3.2.4']=[
+{id:'cff',title:'Constructing a cash-flow forecast',spec:'2.3.2.4 a',
+ formula:[{s:'Net cash flow = Total cash inflows − Total cash outflows'},{s:'Closing balance = Opening balance + Net cash flow'},{s:'This month’s opening balance = last month’s closing balance'}],
+ when:'You are asked to complete or construct a cash-flow forecast for the next month from the data you are given.',
+ steps:['Opening balance for the new month = closing balance of the previous month.','Work out total cash inflows for the month from the information given (for example, half of last month).','Take total cash outflows from the table.','Net cash flow = total inflows − total outflows. A negative result is shown in brackets.','Closing balance = opening balance + net cash flow.'],
+ vals:{o:10000,i:4200,x:3350,x2:2630},
+ rand:function(){var o=R(5000,15000,500),i=R(3000,6000,200),x=R(2500,5500,50),x2=R(1500,3500,50);return {o:o,i:i,x:x,x2:x2};},
+ build:function(v){var n1=v.i-v.x,c1=v.o+n1,i2=v.i/2,n2=i2-v.x2,c2=c1+n2;
+  return {scn:'Ovan sells pancong, an Indonesian snack, and uses a simple monthly cash-flow forecast (Rp 000s). November: opening balance '+f(v.o)+'; total cash inflows '+f(v.i)+'; total cash outflows '+f(v.x)+'; net cash flow '+nb(n1)+'; closing balance '+f(c1)+'. In December, total cash inflows are predicted to be exactly half of November’s, and total cash outflows are '+f(v.x2)+'.',
+   head:['Step (December)','Working','Result (Rp 000s)'],rows:[['Opening balance','November closing balance',f(c1)],['Total cash inflows',f(v.i)+' ÷ 2',f(i2)],['Total cash outflows','Given in the table',f(v.x2)],['Net cash flow',f(i2)+' − '+f(v.x2),nb(n2)],['Closing balance',f(c1)+' + '+(n2<0?'(−'+f(-n2)+')':f(n2)),f(c2)]],
+   post:['Four pieces of data are credited: the opening balance, the inflows, the net cash flow and the closing balance.'],
+   answer:'December closing balance = Rp '+f(c2)+' thousand',
+   ask:'November closing balance is '+f(c1)+'. December total cash inflows are half of November’s ('+f(v.i)+') and total cash outflows are '+f(v.x2)+' (Rp 000s). What is the December closing balance?',key:c2,tol:0.5,unit:'Rp 000s',
+   interp:'The net cash flow is '+nb(n2)+', so the cash balance '+(n2<0?'falls':'rises')+' from '+f(c1)+' to '+f(c2)+'. '+(n2<0?'Inflows are lower than outflows, so the business is spending more cash than it receives this month. The balance is still positive, but a pattern of negative months would be a warning sign.':'Inflows are higher than outflows, so the business is building up cash.')};},
+ mistakes:['Not carrying the closing balance of one month across as the opening balance of the next month. Examiners report this is a common error.','Working out net cash flow as a positive figure when outflows are bigger than inflows. It is a negative number, shown in brackets.','Halving the wrong figure, or forgetting that inflows are half of November’s and not December’s outflows.'],
+ decide:[{q:'In December the forecast shows a negative net cash flow, but the closing balance is still positive. Should Ovan be worried? Justify your view.',hint:'The balance is positive, so he can pay his bills now. But inflows are well below outflows. Look at how long the balance could last if this continued, whether December is a one-off, and whether he could cut outflows or boost inflows.'},
+        {q:'Customers have asked Ovan to add durian as a new filling, but its variable costs would be higher. How could he use the cash-flow forecast to decide?',hint:'Add the extra outflows and the extra inflows from durian sales to the forecast. If cash flow improves only slightly, or turns negative, the risk may not be worth it. The forecast depends on estimates, so test them with different sales figures.'}],
+ src:{formula:'ai',example:'akram',note:'Scenario, data and mark-scheme method: your OneNote “Calculate [4]” (Pancong Maleleh). Formula wording, steps and working by Claude.'}}
+];
+
 window.CALCS=C;
 
 /* ---------- rendering ---------- */
