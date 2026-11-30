@@ -611,6 +611,41 @@ C['2.3.4.2']=[
  src:{formula:'ai',example:'akram',note:'Scenario and data (£5, £2, £10,000, 5,000 units, £2,000 and £5,000 profit) from the tutor2u calculation sheet in your OneNote. Formula wording, steps and random numbers by Claude.'}}
 ];
 
+C['2.3.4.3']=[
+{id:'use',title:'Usage rate from a stock control chart',spec:'2.3.4.3 a',
+ formula:[{s:'Usage per week = (Highest stock − Lowest stock) ÷ Number of weeks the stock takes to fall'}],
+ when:'You are given a stock control chart and asked how many units the business sells or uses each week (the lesson task “How many products does the business sell per week?”).',
+ steps:['Read the stock level at the top of a sloping line (just after a delivery).','Read the stock level at the bottom of the same line (just before the next delivery).','Work out how many weeks the line takes to fall from top to bottom.','Divide the fall in stock by the number of weeks.'],
+ vals:{mx:80,mn:20,w:6},
+ rand:function(){var u=R(5,40,5),w=R(2,8),mn=R(1,5)*10;return {mx:mn+u*w,mn:mn,w:w};},
+ build:function(v){var u=(v.mx-v.mn)/v.w;
+  return {scn:'On a stock control chart, stock falls steadily from '+f(v.mx)+' units to '+f(v.mn)+' units over '+f(v.w)+' weeks.',
+   head:['Step','Working','Result'],rows:[['Fall in stock',f(v.mx)+' − '+f(v.mn),f(v.mx-v.mn)+' units'],['Usage per week',f(v.mx-v.mn)+' ÷ '+f(v.w),f(u,1).replace(/\.0$/,'')+' units a week']],
+   post:['The example in your lesson sheet (80 units falling to 20 in six weeks) gives 10 units a week.'],
+   answer:'Usage = '+f(u,1).replace(/\.0$/,'')+' units a week',
+   ask:'On a stock control chart, stock falls steadily from '+f(v.mx)+' units to '+f(v.mn)+' units over '+f(v.w)+' weeks. How many units are used each week?',key:Math.round(u*100)/100,tol:0.011,unit:'units a week',
+   interp:'The business uses about '+f(u,1).replace(/\.0$/,'')+' units a week, so a delivery has to arrive before the stock reaches the minimum level. Knowing the usage rate lets the manager choose when to order and how much to order.'};},
+ mistakes:['Using the maximum level as the amount used, instead of the fall from maximum to minimum.','Dividing by the wrong number of weeks, for example counting the vertical delivery line as a week.','Forgetting that the minimum level is buffer stock that should not be used.'],
+ decide:[{q:'Demand for the product suddenly rises by 50%. What would happen to the stock control chart, and what could the manager do?',hint:'The lines would slope more steeply, stock would reach the re-order level sooner and could hit the buffer stock before the delivery arrives. The manager could raise the re-order level, order larger quantities or hold more buffer stock, weighing this against higher storage costs and cash tied up.'}],
+ src:{formula:'ai',example:'akram',note:'The question and the example chart (maximum 80, re-order 30, minimum 20, 10 units a week) are from your lesson sheet and lesson task answers. The formula wording, steps and random numbers are by Claude.'}},
+{id:'rol',title:'Re-order level and buffer stock',spec:'2.3.4.3 a',
+ formula:[{s:'Re-order level = (Usage per week × Lead time in weeks) + Buffer stock'},{s:'Buffer stock = the minimum stock level (a safety margin held in case of delays or unexpected orders)'}],
+ when:'You are asked at what level a business should re-order stock, or how much buffer stock it should hold.',
+ steps:['Work out how much stock is used each week.','Multiply by the lead time to find the stock used while waiting for the delivery.','Add the buffer stock.','The answer is the stock level at which a new order should be placed.'],
+ vals:{u:10,lt:1,b:20},
+ rand:function(){return {u:R(5,40,5),lt:R(1,3),b:R(1,5)*10};},
+ build:function(v){var use=v.u*v.lt,r=use+v.b;
+  return {scn:'A shop sells '+f(v.u)+' units of a product each week. Suppliers take '+f(v.lt)+' week'+(v.lt>1?'s':'')+' to deliver, and the shop wants to keep '+f(v.b)+' units as buffer stock.',
+   head:['Step','Working','Result'],rows:[['Stock used during the lead time',f(v.u)+' × '+f(v.lt),f(use)+' units'],['Re-order level',f(use)+' + '+f(v.b),f(r)+' units']],
+   post:['Check with your lesson example: 10 units a week × 1 week lead time + 20 units buffer = 30 units, which matches the re-order level of 30 on the chart.'],
+   answer:'Re-order level = '+f(r)+' units',
+   ask:'A shop sells '+f(v.u)+' units a week, deliveries take '+f(v.lt)+' week'+(v.lt>1?'s':'')+' and it wants '+f(v.b)+' units of buffer stock. At what stock level should it re-order?',key:r,tol:0.51,unit:'units',
+   interp:'When stock falls to '+f(r)+' units the order is placed. During the wait the shop sells '+f(use)+' units, so the delivery arrives just as stock reaches the '+f(v.b)+'-unit buffer. A longer lead time or faster sales would mean re-ordering earlier.'};},
+ mistakes:['Leaving out the buffer stock, so the shop runs into its safety margin before the delivery arrives.','Using the lead time but forgetting to multiply by the weekly usage.','Mixing days and weeks, for example daily usage with a lead time in weeks.'],
+ decide:[{q:'The supplier becomes unreliable and deliveries often arrive a week late. How should the re-order level and buffer stock change, and what are the costs?',hint:'Raise the buffer stock (and so the re-order level) to cover the longer, uncertain lead time. This protects sales and reputation but increases storage costs, ties up cash and raises the risk of stock becoming obsolete. Consider whether changing supplier would be better.'}],
+ src:{formula:'ai',example:'akram',note:'Example values (re-order 30, 10 units a week, lead time 1 week, buffer 20) are from your lesson task answers. The formula, steps and random numbers are by Claude.'}}
+];
+
 window.CALCS=C;
 
 /* ---------- rendering ---------- */
