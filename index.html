@@ -683,6 +683,7 @@ footer img{height:46px;opacity:.9}
 @media(max-width:480px){.au-tab{padding:9px 10px;font-size:13px}.au-stat{padding:8px 10px}.au-stat b{font-size:21px}.au-hero p{font-size:13px}.au-pt{grid-template-columns:24px 1fr}.au-rag{grid-column:2/-1}.au-hero{padding:18px}}
 @media print{.au-rag,.au-acts,.au-tabs,.au-sort,.au-stats,.au-meter,.au-meter-l,.au-filters{display:none!important}.au-col,.au-pc{break-inside:avoid}}
 </style>
+<link rel="stylesheet" href="a2a.css">
 </head>
 <body>
 
@@ -698,6 +699,7 @@ footer img{height:46px;opacity:.9}
     <button class="hbtn" onclick="goHome()">&#8962; Home</button>
     <button class="hbtn" onclick="openRevision()">&#127891; Revision</button>
     <button class="hbtn" onclick="openPapers()">&#128196; Exam papers</button>
+    <button class="hbtn" onclick="openA2A()">&#127942; A &rarr; A*</button>
     <button class="hbtn icon" onclick="toggleTheme()" id="themeBtn" title="Theme">&#9790;</button>
     <button class="hbtn" onclick="logout()">Sign out</button>
   </div>
@@ -731,6 +733,7 @@ footer img{height:46px;opacity:.9}
   <button onclick="goHome()"><span class="bi">&#8962;</span>Home</button>
   <button onclick="openRevision()"><span class="bi">&#127891;</span>Revise</button>
   <button onclick="openPapers()"><span class="bi">&#128196;</span>Papers</button>
+  <button onclick="openA2A()"><span class="bi">&#127942;</span>A&rarr;A*</button>
   <button onclick="openSearch()"><span class="bi">&#128269;</span>Search</button>
   <button onclick="toggleTheme()" id="botTheme"><span class="bi">&#9790;</span>Theme</button>
   <button onclick="logout()"><span class="bi">&#9211;</span>Sign out</button>
@@ -750,7 +753,7 @@ footer img{height:46px;opacity:.9}
 
 <footer class="hidden" id="appFooter">
   <img src="assets/logo-mini.png" alt="Akademy">
-  <div class="foot-links"><a onclick="openAbout()">About Mr Akram</a> <span>·</span> <a onclick="openExamSkills()">Exam skills</a> <span>·</span> <a onclick="openContact()">Contact</a></div>
+  <div class="foot-links"><a onclick="openAbout()">About Mr Akram</a> <span>·</span> <a onclick="openExamSkills()">Exam skills</a> <span>·</span> <a onclick="openA2A()">From A to A*</a> <span>·</span> <a onclick="openContact()">Contact</a></div>
   <div>Akademy &middot; Pearson Edexcel International A-Level Business &amp; Economics &middot; &copy; Mr Akram</div>
 </footer>
 
@@ -759,6 +762,8 @@ footer img{height:46px;opacity:.9}
 <script src="notes-data.js"></script>
 <script src="calc-data.js"></script>
 <script src="be-chart.js"></script>
+<script src="a2a-data.js"></script>
+<script src="a2a.js"></script>
 <script>
 /* ===================== engine ===================== */
 const SCENE=`<svg viewBox="0 0 1440 620" preserveAspectRatio="xMidYMid slice" xmlns="http://www.w3.org/2000/svg"><defs><linearGradient id="akSky" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0c2548"/><stop offset="0.55" stop-color="#0e2f55"/><stop offset="1" stop-color="#091a30"/></linearGradient><radialGradient id="akGold" cx="82%" cy="16%" r="55%"><stop offset="0" stop-color="#f5a623" stop-opacity="0.30"/><stop offset="1" stop-color="#f5a623" stop-opacity="0"/></radialGradient><radialGradient id="akTeal" cx="8%" cy="94%" r="60%"><stop offset="0" stop-color="#0fa37f" stop-opacity="0.26"/><stop offset="1" stop-color="#0fa37f" stop-opacity="0"/></radialGradient><pattern id="akDots" width="30" height="30" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.4" fill="#ffffff" opacity="0.05"/></pattern></defs><rect width="1440" height="620" fill="url(#akSky)"/><rect width="1440" height="620" fill="url(#akDots)"/><rect width="1440" height="620" fill="url(#akGold)"/><rect width="1440" height="620" fill="url(#akTeal)"/><g fill="#0a2038" opacity="0.92"><rect x="60" y="430" width="70" height="190"/><rect x="140" y="470" width="54" height="150"/><rect x="205" y="400" width="62" height="220"/><rect x="278" y="462" width="48" height="158"/><rect x="1120" y="440" width="64" height="180"/><rect x="1196" y="398" width="58" height="222"/><rect x="1266" y="470" width="50" height="150"/><rect x="1326" y="430" width="66" height="190"/></g><g fill="#f5a623" opacity="0.5"><rect x="78" y="450" width="8" height="8"/><rect x="98" y="450" width="8" height="8"/><rect x="78" y="475" width="8" height="8"/><rect x="222" y="420" width="8" height="8"/><rect x="242" y="420" width="8" height="8"/><rect x="222" y="445" width="8" height="8"/><rect x="1212" y="418" width="8" height="8"/><rect x="1232" y="418" width="8" height="8"/><rect x="1342" y="450" width="8" height="8"/></g><g><rect x="548" y="470" width="46" height="150" rx="4" fill="#12506e"/><rect x="612" y="420" width="46" height="200" rx="4" fill="#157a7a"/><rect x="676" y="358" width="46" height="262" rx="4" fill="#0fa37f"/><rect x="740" y="298" width="46" height="322" rx="4" fill="#f5a623"/><rect x="804" y="238" width="46" height="382" rx="4" fill="#f5c267"/></g><polyline points="534,500 628,430 693,470 778,330 892,250" fill="none" stroke="#f5a623" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity="0.95"/><polygon points="892,250 866,258 876,230" fill="#f5a623"/><g fill="#ffffff"><circle cx="534" cy="500" r="6"/><circle cx="628" cy="430" r="6"/><circle cx="693" cy="470" r="6"/><circle cx="778" cy="330" r="6"/></g></svg>`;
@@ -1058,7 +1063,8 @@ function openExamSkills(i){
   let h=`<div class="crumbs"><span onclick="goHome()">Home</span> › Exam skills</div>
   <div class="papers-hero"><div class="eyebrow">Pearson Edexcel IAL Business · answer technique</div>
     <h1>Exam skills</h1>
-    <p>How to tackle every mark tariff — from a 2-mark definition to a 20-mark evaluation. Each guide shows the method, a worked example built up to full marks, and practice questions with model answers. Based on Mr&nbsp;Akram's teaching worksheets; published exams use their own Pearson mark schemes.</p></div>`;
+    <p>How to tackle every mark tariff — from a 2-mark definition to a 20-mark evaluation. Each guide shows the method, a worked example built up to full marks, and practice questions with model answers. Based on Mr&nbsp;Akram's teaching worksheets; published exams use their own Pearson mark schemes.</p>
+    <p style="margin-top:10px"><a class="hbtn" style="display:inline-block;text-decoration:none;cursor:pointer" onclick="openA2A()">&#127942; Ready to aim higher? Go from A to A* &rarr;</a></p></div>`;
   if(window.EXAM_SKILLS_GUIDE){const G=window.EXAM_SKILLS_GUIDE;h+=`<div class="es-guide"><div class="es-dls">`;
     if(G.pdf)h+=`<a class="es-dl" href="${G.pdf.file}" target="_blank" rel="noopener"><span class="di">📘</span><span class="dt"><b>${G.pdf.label}</b><span>${G.pdf.meta||''}</span></span><span class="dd">Download ↓</span></a>`;
     if(G.docx)h+=`<a class="es-dl" href="${G.docx.file}" target="_blank" rel="noopener"><span class="di">📝</span><span class="dt"><b>${G.docx.label}</b><span>${G.docx.meta||''}</span></span><span class="dd">Download ↓</span></a>`;
