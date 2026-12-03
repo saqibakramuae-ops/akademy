@@ -76,7 +76,7 @@ R.compare=b=>{let h=`<div class="a2-blk"><h3>${E(b.title)}</h3>${b.intro?`<p cla
   b.items.forEach(it=>{const id=nid('n');h+=`<div class="a2-cc k-${it.kind||'mid'}"><div class="a2-ccl">${E(it.label)}</div><p>${E(it.text)}</p>${it.note?`${revBtn(id,'Why?','Hide')}<div class="a2-ans" id="${id}">${E(it.note)}</div>`:''}</div>`;});
   h+=`</div>`;
   if(b.questions){h+=`<div class="a2-qs">`;b.questions.forEach((q,i)=>{const id=nid('q');
-    if(q.a)h+=`<div class="a2-card"><div class="a2-cq">${i+1}. ${E(q.q)}</div>${revBtn(id,'Show reference answer','Hide')}<div class="a2-ans" id="${id}"><span>Mr Akram’s reference</span>${E(q.a)}</div></div>`;
+    if(q.a)h+=`<div class="a2-card"><div class="a2-cq">${i+1}. ${E(q.q)}</div>${ta(`${b._id}-q${i}`,'Type your answer…',2)}${revBtn(id,q.lab?'Check against the responses':'Show reference answer','Hide')}<div class="a2-ans" id="${id}"><span>${E(q.lab||'Mr Akram’s reference')}</span>${E(q.a)}</div></div>`;
     else h+=`<div class="a2-card"><div class="a2-cq">${i+1}. ${E(q.q)}</div>${ta(`${b._id}-q${i}`,'Type your answer…',2)}</div>`;});h+=`</div>`;}
   if(b.ref){const id=nid('q');h+=`<div class="a2-row">${revBtn(id,'Show Mr Akram’s reference','Hide reference')}</div><div class="a2-ans" id="${id}"><span>Mr Akram’s reference</span>${E(b.ref)}</div>`;}
   if(b.note)h+=noteBox('Mr Akram’s Discussion Example',b.note);
@@ -172,7 +172,7 @@ R.levels=b=>`<div class="a2-blk"><h3>${E(b.title)}</h3><table class="a2-tbl"><th
 R.prompts=function(b){let h=`<div class="a2-blk"><h3>${E(b.title)}</h3>${b.intro?`<p class="a2-sub">${E(b.intro)}</p>`:''}`;
   b.items.forEach((it,i)=>{const id=`${b._id}-${i}`;
     h+=`<div class="a2-card">${it.label?`<div class="a2-ccl">${E(it.label)}</div>`:''}${it.hint?`<div class="a2-hint">${E(it.hint)}</div>`:''}<div class="a2-cq">${E(it.q)}</div>${ta(id,it.ph,3)}`;
-    if(it.ref){const rid=nid('r');h+=`${revBtn(rid,'Show Mr Akram’s reference','Hide reference')}<div class="a2-ans" id="${rid}"><span>Mr Akram’s reference</span>${E(it.ref)}</div>`;}
+    if(it.ref){const rid=nid('r');h+=`${revBtn(rid,it.rb||'Show Mr Akram’s reference','Hide reference')}<div class="a2-ans" id="${rid}"><span>${E(it.rl||'Mr Akram’s reference')}</span>${E(it.ref)}</div>`;}
     h+=`</div>`;});
   if(b.ref){const rid=nid('r');h+=`<div class="a2-row">${revBtn(rid,'Show Mr Akram’s reference','Hide reference')}</div><div class="a2-ans" id="${rid}"><span>${E(b.refnote||'Mr Akram’s reference')}</span>${E(b.ref)}</div>`;}
   return h+`</div>`;};
@@ -195,6 +195,12 @@ R.rank=function(b){const st=load();const id=nid('k');
   (b.qs||[]).forEach((q,i)=>{h+=`<div class="a2-card"><div class="a2-cq">${i+1}. ${E(q)}</div>${ta(`${b._id}-rq${i}`,'Type your answer…',3)}</div>`;});
   if(b.ref){const rid=nid('k');h+=`<div class="a2-row">${revBtn(rid,'Show Mr Akram’s reference','Hide reference')}</div><div class="a2-ans" id="${rid}"><span>Mr Akram’s reference</span>${E(b.ref)}</div>`;}
   return h+`</div>`;};
+R.numcheck=function(b){const id=nid('nc');
+  let h=`<div class="a2-blk" id="${id}"><h3>${E(b.title)}</h3>${b.intro?`<div class="a2-q"><span>Challenge</span>${E(b.intro)}</div>`:''}<div class="a2-nc">`;
+  b.fields.forEach((f,i)=>{const fid=`${b._id}-n${i}`;h+=`<label><span>${E(f.label)}</span><input type="text" inputmode="decimal" autocomplete="off" value="${E(load().t[fid]||'')}" data-ans="${f.ans}" data-tol="${f.tol}" oninput="A2.sv('${fid}',this.value)"><i></i></label>`;});
+  h+=`</div><div class="a2-row"><button class="a2-btn" onclick="A2.chkn('${id}')">Check my numbers</button><span class="a2-ncs" id="${id}-s"></span></div>`;
+  if(b.ref){const rid=nid('nr');h+=`<div class="a2-row">${revBtn(rid,'Show Mr Akram’s reference','Hide reference')}</div><div class="a2-ans" id="${rid}"><span>Mr Akram’s reference</span>${E(b.ref)}</div>`;}
+  return h+`</div>`;};
 R.framework=b=>`<div class="a2-blk"><h3>${E(b.title)}</h3><table class="a2-tbl fw"><thead><tr><th>Marks</th><th>Structure</th><th>Shape</th><th>Time</th></tr></thead><tbody>${b.rows.map(r=>`<tr><th>${E(r.m)}</th><td>${E(r.k)}</td><td>${E(r.d)}</td><td>${E(r.t)}</td></tr>`).join('')}</tbody></table>${b.note?`<p class="a2-sub">${E(b.note)}</p>`:''}</div>`;
 R.transfer=b=>`<div class="a2-blk"><h3>${E(b.title)}</h3>${b.note?`<p class="a2-sub">${E(b.note)}</p>`:''}<div class="a2-tf">${b.opts.map(o=>`<div><b>${E(o.title)}</b>${o.steps.map(x=>`<span>${E(x)}</span>`).join('')}</div>`).join('')}</div><div class="a2-tf4">${E(b.foot)}</div></div>`;
 
@@ -205,7 +211,8 @@ function tabsHTML(cur){const seen={};const C=byKey(cur);let h=`<div class="a2-ta
   tariffs().forEach(t=>{const g=t.group||t.key;if(seen[g])return;seen[g]=1;const on=t.group?!!(C&&C.group===t.group):t.key===cur;
     h+=`<button class="a2-tab${on?' on':''}" onclick="openA2A('${t.key}',0)"><b>${t.marks}</b> mark · ${E(t.command)}</button>`;});
   h+=`</div>`;
-  if(C&&C.group){h+=`<div class="a2-vars">`+tariffs().filter(x=>x.group===C.group).map(x=>`<button class="a2-var${x.key===cur?' on':''}" onclick="openA2A('${x.key}',0)"><b>${E(x.variant)}</b><span>${E(x.unit)} · ${E((x.vlabel||'').split(' · ')[1]||'')}</span></button>`).join('')+`</div>`;}
+  if(C&&C.group){const vs=tariffs().filter(x=>x.group===C.group);const units=[...new Set(vs.map(x=>x.unit))];
+    h+=units.map(u=>`<div class="a2-vgrp"><div class="a2-vlab">${E(u)}</div><div class="a2-vars">`+vs.filter(x=>x.unit===u).map(x=>`<button class="a2-var${x.key===cur?' on':''}" onclick="openA2A('${x.key}',0)"><b>${E(x.variant)}</b><span>${E((x.vlabel||'').split(' · ')[1]||'')}</span></button>`).join('')+`</div></div>`).join('');}
   return h;}
 function nsec(T){return T.sections.length+(T.model?1:0);}
 function progress(T){const v=load().v;const n=nsec(T);let c=0;for(let i=0;i<n;i++)if(v[T.key+'-'+i])c++;return [c,n];}
@@ -277,6 +284,11 @@ window.A2={
   tot(bid,n){const st=load();let sum=0,done=0;for(let i=0;i<n;i++){const v=st.s[bid+'-'+i+'s'];if(v!=null){sum+=+v;done++;}}const el=document.getElementById(bid+'-tot');if(el)el.innerHTML=`Definition challenge total <b>${sum} / ${n*2}</b> <small>(${done} of ${n} marked)</small>`;},
   chkm(id){const box=document.getElementById(id);box.querySelectorAll('.a2-mt > div').forEach(r=>{const s=r.querySelector('select'),i=r.querySelector('i');const ok=s.value===s.dataset.ans;i.textContent=s.value===''?'':(ok?'✓':'✗ '+s.dataset.ans);i.className=s.value===''?'':(ok?'ok':'no');});},
   rk(id,sid,sel){load().s[sid]=sel.value;save();const box=document.getElementById(id);const v=[...box.querySelectorAll('.a2-rank select')].map(x=>x.value).filter(Boolean);const dup=v.length!==new Set(v).size;const w=document.getElementById(id+'-w');if(w)w.textContent=dup?'Each rank (1–5) should be used once.':'';},
+  chkn(id){const box=document.getElementById(id);let ok=0,n=0,filled=0;box.querySelectorAll('.a2-nc label').forEach(l=>{const inp=l.querySelector('input'),i=l.querySelector('i');n++;
+      const raw=inp.value.replace(/[£€$%,\s]/g,'');if(raw===''){i.textContent='';i.className='';return;}filled++;
+      const v=parseFloat(raw);const good=!isNaN(v)&&Math.abs(v-parseFloat(inp.dataset.ans))<=parseFloat(inp.dataset.tol);
+      if(good)ok++;i.textContent=good?'✓':'✗';i.className=good?'ok':'no';});
+    const s=document.getElementById(id+'-s');s.textContent=filled?`${ok} of ${n} correct`+(filled<n?` (${filled} attempted)`:'')+(ok<filled?' — check the ✗ and try again':''):'Enter your answers first.';},
   cls(id,i){const b=document.getElementById(id);b.querySelectorAll('.a2-cl').forEach((x,j)=>x.classList.toggle('on',j===i));b.querySelectorAll('.a2-clp').forEach((x,j)=>x.classList.toggle('on',j===i));},
   w(id,k,btn){const b=document.getElementById(id);const on=!btn.classList.contains('on');b.querySelectorAll('.a2-w').forEach(x=>x.classList.remove('on'));if(on)btn.classList.add('on');b.querySelectorAll('.a2-w-s').forEach(s=>s.classList.toggle('hit',on&&s.dataset.k===k));}
 };
