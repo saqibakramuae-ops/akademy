@@ -34,6 +34,159 @@ window.REVISION_BY_UNIT = {"1": window.REVISION_U1, "2": window.REVISION_U2, "3"
 
 window.CURRICULUM = [
 {
+  code:"4.3.1.5", subtheme:"4.3.1", title:"Trading blocs",
+  business:"EU single market, ASEAN and NAFTA/USMCA, and their impact on business", status:"live",
+  notes:[
+    {h:"What is a trading bloc?", html:`
+      <p>A <b>trading bloc</b> is a group of countries whose governments agree to trade freely with each other, normally with <b>no tariffs or quotas</b> between members, while often keeping common barriers against non-members.</p>
+      <p>Key examples in the spec: the <b>EU single market</b>, <b>ASEAN</b> (Southeast Asia) and <b>NAFTA</b> (now the <b>USMCA</b> — USA, Mexico, Canada).</p>`},
+    {h:"Why countries form trading blocs", html:`
+      <ul>
+        <li>Easier, tariff-free trade and larger combined markets.</li>
+        <li>Faster economic growth and more foreign investment.</li>
+        <li>Free movement of goods, services, capital and (in some blocs) labour.</li>
+      </ul>`},
+    {h:"Impact on businesses", html:`
+      <p><b>Benefits:</b> access to new markets without tariffs, economies of scale across a larger market, lower distribution costs, and secure investment conditions (firms may locate inside a bloc to gain access — as Nissan did in the UK for the EU single market).</p>
+      <p><b>Drawbacks:</b> stronger competition from other member-state firms, pressure to relocate, and the risk of being excluded if a business is based outside the bloc.</p>`},
+  ],
+  definitions:[
+    {term:"Trading bloc", marks:2, body:`A group of countries that agree to trade freely with one another, usually removing tariffs and quotas between members <span class="pt">1</span>, to boost trade and economic growth <span class="pt">2</span>.`},
+    {term:"Single market", marks:2, body:`A trading bloc in which goods, services, capital and labour can move freely between member states as if they were one market <span class="pt">1</span>, such as the EU single market <span class="pt">2</span>.`},
+    {term:"ASEAN", marks:2, body:`The Association of Southeast Asian Nations, a trading bloc founded in 1967 that promotes free trade between its Southeast Asian members by reducing trade barriers <span class="pt">1</span>, giving firms access to a large, fast-growing regional market <span class="pt">2</span>.`},
+    {term:"NAFTA / USMCA", marks:2, body:`The North American trade agreement (NAFTA, replaced by the USMCA in 2020) between the USA, Mexico and Canada <span class="pt">1</span>, under which members treat each other's goods, services and investors as their own <span class="pt">2</span>.`},
+  ],
+  practice:[
+    {marks:2, q:"Define the term 'trading bloc'."},
+    {marks:2, q:"Define the term 'single market'."},
+    {marks:4, q:"Explain one benefit to a business of its home country being part of a trading bloc."},
+    {marks:4, q:"Explain one reason why a business might locate inside a trading bloc."},
+  ],
+  exam:[
+    {marks:4, q:"Explain one reason why a European business might want to trade with countries in ASEAN. (4)", caseText:"ASEAN has a population of around 630 million people, with 60% under the age of 30, and has reduced trade barriers between its members and with China.", sample:true,
+     model:`One reason why a European business might want to trade with countries in ASEAN is because of the region&rsquo;s large and growing population. ASEAN has a population of around 630 million people, and 60% of this population is under the age of 30. This means there is a large and youthful consumer market that is likely to demand new goods and services. Therefore, European businesses may see opportunities to increase their sales by exporting to ASEAN countries. As a result, this could lead to higher revenue and greater international growth for the business.`},
+    {marks:12, q:"Assess the likely impact to Lavazza of operating in the NAFTA trading bloc. (12)", caseImg:"resources/casestudies/cs-4-3-1-5-lavazza-nafta.png", sample:true,
+     model:`One likely impact of operating in the NAFTA trading bloc is that Lavazza gains easier access to two major coffee-consuming markets: the USA and Mexico. This is because, under NAFTA rules, goods, services, and investment flows are liberalised across member states, meaning Lavazza can now sell Kicking Horse Coffee products across all three countries without facing tariffs or trade barriers. As a result, Lavazza can expand its market reach and benefit from economies of scale by producing larger volumes for a regional market rather than just Canada. This could increase sales revenue and help the business recover its investment more quickly.
+<br><br>This also means lower distribution costs and faster access to nearby markets. Because of geographical proximity, Lavazza can use Kicking Horse Coffee's Canadian base to export products quickly and cheaply into the US and Mexico. This gives it a logistical advantage over European exports, which may face longer shipping times and higher transport costs. Therefore, Lavazza is more competitive in pricing and delivery in the North American market, which is crucial for the fast-growing organic and fairtrade coffee segment mentioned in the extract.
+<br><br>However, there may be some drawbacks. For example, local competition is likely to be strong. As Lavazza enters the US market, it may face well-established domestic brands with strong customer loyalty, such as Starbucks. Starbucks is the dominant player in the US premium coffee segment, with extensive shelf space in major supermarkets like Walmart and Target, as well as widespread brand recognition through thousands of retail stores. This makes it difficult for new entrants like Lavazza to stand out or gain significant market share. As a result, Lavazza may need to invest heavily in promotional campaigns, advertising, and price incentives to encourage trial and repeat purchases. These added costs could reduce Lavazza&rsquo;s profit margins and slow down its growth in the NAFTA region.
+<br><br>In conclusion, operating within the NAFTA/USMCA trading bloc provides Lavazza with a strategic opportunity to grow its presence in North America by removing tariffs and simplifying market access. This could lead to increased sales, reduced costs, and better investment protection. However, the impact depends on how effectively Lavazza can compete with local brands and adapt to regional trade regulations. If it manages to leverage the strength of Kicking Horse Coffee&rsquo;s brand, the benefits of trading bloc membership are likely to outweigh the risks.`},
+    {marks:12, q:"Discuss the effects on Nike of Indonesia being a member of the ASEAN trading bloc. (12)", caseImg:"resources/casestudies/cs-4-3-1-5-nike-asean.png",
+     model:`<p><span class="tag t-P">POINT</span>ASEAN membership lets Nike produce cheaply in Indonesia and sell tariff-free across the region. <span class="tag t-A">APPLY</span>Indonesia offers low labour costs and a large, young workforce, and ASEAN's reduced trade barriers — including the ASEAN&ndash;China free trade area — give Nike access to a market of over 630 million people. <span class="tag t-C">CHAIN</span>This lowers Nike's production costs and widens its market, raising potential sales and economies of scale.</p>
+     <p><span class="tag t-P">POINT</span>However, there are drawbacks to relying on Indonesia. <span class="tag t-A">APPLY</span>Land shortages make it difficult and expensive to build new facilities, and competition for sites and labour from other MNCs such as Toyota and Samsung is strong. <span class="tag t-C">CHAIN</span>Therefore the benefit to Nike depends on managing rising costs and supply constraints; ASEAN membership is an advantage overall, but not without risk.</p>`},
+  ],
+  resources:[
+    {label:"Lesson sheet: trading blocs (PDF)", file:"resources/4-3-1-5-trading-blocs-lesson.pdf"},
+    {label:"Lesson task answers (PDF)", file:"resources/4-3-1-5-lesson-task-answers.pdf"},
+    {label:"Mark schemes (PDF)", file:"resources/4-3-1-5-mark-schemes.pdf"},
+  ],
+},
+{
+  code:"4.3.1.4", subtheme:"4.3.1", title:"Protectionism",
+  business:"Reasons for protectionism, tariffs, quotas and other trade barriers", status:"live",
+  notes:[
+    {h:"What is protectionism?", html:`
+      <p><b>Protectionism</b> is action by a government to protect its own industries by restricting trade with other countries.</p>
+      <p><b>Reasons</b> governments use it: to protect domestic industries and jobs from cheaper foreign competition, to protect infant industries until they can compete, to reduce a trade deficit, and to raise government revenue.</p>`},
+    {h:"Methods of protectionism", html:`
+      <ul>
+        <li><b>Tariffs</b> — taxes on imported goods. The importer pays the tax, so selling prices rise, demand for imports falls and domestic firms are protected. Tariffs also raise government revenue.</li>
+        <li><b>Quotas</b> — a physical limit on the volume of a good that can be imported. (An <b>embargo</b> is a total ban.)</li>
+        <li><b>Government legislation</b> — rules and standards that make it harder for imports to enter.</li>
+        <li><b>Domestic subsidies</b> — payments to home producers so they can undercut imports.</li>
+      </ul>`},
+    {h:"Impact on businesses", html:`
+      <p>Protectionism <b>raises export costs</b> and <b>disrupts global supply chains</b>, making firms that rely on overseas sales or imported parts less competitive. But the effect is uneven: luxury brands with inelastic demand can pass on costs, and some firms <b>relocate production</b> to avoid barriers. Domestic producers shielded by tariffs may gain.</p>`},
+  ],
+  definitions:[
+    {term:"Protectionism", marks:2, body:`Government action to restrict trade and protect domestic industries from foreign competition <span class="pt">1</span>, using measures such as tariffs, quotas and subsidies <span class="pt">2</span>.`},
+    {term:"Tariff", marks:2, body:`A tax placed on imported goods <span class="pt">1</span>, which raises their price and so reduces demand for imports and protects domestic producers <span class="pt">2</span>.`},
+    {term:"Quota", marks:2, body:`A physical limit on the quantity of a good that can be imported into a country <span class="pt">1</span>, used to restrict foreign competition and protect domestic firms <span class="pt">2</span>.`},
+    {term:"Subsidy", marks:2, body:`A payment from the government to domestic producers <span class="pt">1</span>, lowering their costs so they can compete against or undercut cheaper imports <span class="pt">2</span>.`},
+    {term:"Embargo", marks:2, body:`A total ban on trade in a particular good or with a particular country <span class="pt">1</span>, the most extreme form of a trade barrier <span class="pt">2</span>.`},
+  ],
+  practice:[
+    {marks:2, q:"Define the term 'tariff'."},
+    {marks:2, q:"Distinguish between a tariff and a quota."},
+    {marks:4, q:"Explain one reason why a government may introduce protectionist policies."},
+    {marks:4, q:"Explain one way a tariff on imports could affect a domestic business."},
+  ],
+  exam:[
+    {marks:8, q:"Discuss the benefits for China of imposing tariffs. (8)", caseImg:"resources/casestudies/cs-4-3-1-4-china-tariffs-alaska.png", sample:true,
+     model:`One benefit for China of imposing tariffs is that it protects domestic seafood producers from foreign competition. This is because the 25% tariff on Alaskan seafood makes these imports more expensive, this means Chinese consumers may be more likely to purchase locally sourced seafood instead. Therefore, this can lead to an increase in demand for domestic products, which supports the growth of local fisheries and helps protect jobs in China&rsquo;s seafood industry. As a result, in the long term, this can strengthen national food security and reduce reliance on imported goods.
+<br><br>A second benefit is that tariffs generate tax revenue for the Chinese government. This is because when importers bring in Alaskan seafood, they are required to pay a 25% tax on top of the normal cost, this means the money goes directly to the state. Therefore, given that Alaskan seafood exports to China were previously worth $1 billion annually, this could result in millions of dollars in additional government revenue. As a result, this money can be reinvested into public services or used to support industries that are negatively impacted by international trade competition.
+<br><br>However, one drawback is that the tariff may result in higher prices or reduced choice for Chinese consumers. This is because Alaskan seafood may be seen as premium quality, and the extra 25% cost could either be passed on to consumers or lead to a reduction in imports. This means this could lower customer satisfaction, particularly in urban areas where demand for high-quality imported food is greater. Therefore, some consumers may feel negatively affected by the protectionist measure, as a result especially if domestic alternatives do not match the quality of imported goods.`},
+    {marks:20, q:"Evaluate the impact on global businesses from increased protectionism. (20)", caseImg:"resources/casestudies/cs-4-3-1-4-increased-protectionism.png", sample:true,
+     model:`One key disadvantage is that tariffs increase the cost of exports. This is because they add extra charges on goods sold to foreign markets. This leads to higher prices for consumers in those markets, making products less competitive compared to domestic alternatives. For example, BMW and Jaguar have been affected by tariffs imposed during the US&ndash;China trade war. Therefore, their vehicles became less price-competitive compared to US car makers like Ford. As a result, demand for their cars may fall, which could reduce sales revenue and lead to lower profits.
+<br><br>A second disadvantage is the disruption to global supply chains. This is because firms often import parts from different countries. For instance, U.S. car manufacturers rely on imported components from Mexico and China. Tariffs on these parts raise production costs and cause delays. This leads to firms either increasing selling prices or accepting lower profit margins. Therefore, they risk losing price-sensitive customers or damaging overall profitability. As a result, global firms may find it harder to remain competitive, especially in price-focused markets.
+<br><br>However, not all firms are affected equally. This is because the impact depends on price elasticity of demand (PED). Luxury brands like Louis Vuitton or Rolex have inelastic demand, meaning customers are less sensitive to price increases. This leads to these companies being able to pass on some tariff costs without losing many sales. Therefore, the negative effects of protectionism on these firms might be limited. As a result, premium brands may continue to perform well despite rising tariffs.
+<br><br>Some global businesses may even benefit from protectionism. This is because they shift production to avoid trade barriers. For example, Harley-Davidson moved part of its manufacturing to Thailand after the EU imposed retaliatory tariffs on U.S.-made motorcycles. This leads to the company avoiding EU tariffs by exporting bikes from Thailand, which faces lower duties under EU trade arrangements. Therefore, Harley-Davidson could maintain competitiveness in the EU market despite U.S.-EU trade tensions. As a result, some firms may protect sales volumes and even grow in international markets by restructuring their supply chains strategically.
+<br><br>In conclusion, protectionism usually harms global businesses by increasing export costs, disrupting supply chains, and reducing competitiveness in foreign markets. This is especially challenging for firms that rely heavily on global supply chains or overseas sales. Success depends on how well businesses adapt&mdash;those that shift production, revise pricing, or focus more on local sales are more likely to perform well. It is recommended that businesses invest in localising production where possible, build strong supply networks, and work with trade bodies to lobby for fairer trade rules and reduce future barriers.`},
+  ],
+  resources:[
+    {label:"Lesson sheet: protectionism (PDF)", file:"resources/4-3-1-4-protectionism-lesson.pdf"},
+    {label:"Lesson task answers (PDF)", file:"resources/4-3-1-4-lesson-task-answers.pdf"},
+    {label:"Mark schemes (PDF)", file:"resources/4-3-1-4-mark-schemes.pdf"},
+  ],
+},
+{
+  code:"4.3.1.3", subtheme:"4.3.1", title:"Factors contributing to increased globalisation",
+  business:"Trade liberalisation & the WTO, MNCs, investment flows and migration", status:"live",
+  notes:[
+    {h:"What is globalisation?", html:`
+      <p><b>Globalisation</b> is the economic integration of countries through the increasing free movement of people, goods and services, technology and finance across borders.</p>
+      <p>It lets businesses sell worldwide, gain economies of scale from huge markets, employ workers from a larger global pool, and locate production, offices and distribution in different countries.</p>`},
+    {h:"The main drivers of globalisation", html:`
+      <ul>
+        <li><b>Trade liberalisation</b> — the reduction of trade barriers (tariffs, quotas), supported by the <b>World Trade Organization (WTO)</b>.</li>
+        <li><b>Political change</b> — more economies opening up to trade and investment.</li>
+        <li><b>Reduced transport and communication costs</b> — containerisation and the internet make global trade cheaper and faster.</li>
+        <li><b>Growth of multinational corporations (MNCs)</b> — firms that produce and sell across many countries.</li>
+        <li><b>Increased investment flows (FDI)</b> — capital moving between economies to fund production abroad.</li>
+        <li><b>Migration</b> and the <b>growth of the global labour force</b>, plus <b>structural change</b> as economies shift between sectors.</li>
+      </ul>`},
+    {h:"The role of the WTO", html:`
+      <p>The <b>WTO</b> oversees global trade agreements aimed at reducing barriers, and acts as a neutral body to resolve trade disputes between its 164 member states.</p>
+      <p>Its influence is limited by slow, consensus-based decision-making and by the rise of powerful <b>regional trading blocs</b> (e.g. the EU, USMCA) that set their own rules.</p>`},
+  ],
+  definitions:[
+    {term:"Globalisation", marks:2, body:`The increasing integration and interdependence of economies through the free movement of goods, services, capital and labour across borders <span class="pt">1</span>, allowing businesses to operate and sell worldwide <span class="pt">2</span>.`},
+    {term:"Trade liberalisation", marks:2, body:`The reduction or removal of trade barriers such as tariffs and quotas between countries <span class="pt">1</span>, making it easier and cheaper for businesses to trade internationally <span class="pt">2</span>.`},
+    {term:"World Trade Organization (WTO)", marks:2, body:`An international body that oversees global trade agreements and works to reduce trade barriers <span class="pt">1</span>, and that settles trade disputes between member countries <span class="pt">2</span>.`},
+    {term:"Multinational corporation (MNC)", marks:2, body:`A business that owns or controls production or service operations in more than one country <span class="pt">1</span>, giving it access to global markets and resources <span class="pt">2</span>.`},
+    {term:"Investment flows (FDI)", marks:2, body:`The movement of capital between countries to fund business operations abroad <span class="pt">1</span>, a key driver of globalisation as firms build or buy operations in other economies <span class="pt">2</span>.`},
+  ],
+  practice:[
+    {marks:2, q:"Define the term 'globalisation'."},
+    {marks:2, q:"Define the term 'trade liberalisation'."},
+    {marks:4, q:"Explain one factor that has contributed to increased globalisation."},
+    {marks:4, q:"Explain one way the reduced cost of transport and communication has increased globalisation."},
+  ],
+  exam:[
+    {marks:12, q:"Assess the impact to manufacturers of video games of the liberalisation of the Chinese market. (12)", caseImg:"resources/casestudies/cs-4-3-1-3-video-games-china.png", sample:true,
+     model:`One major benefit to video game manufacturers such as Sony, Microsoft and Nintendo is access to a large new customer base. This is because China has a population of over one billion people, including a significant proportion of young people, who are the main target market for gaming products. This means that the size of potential demand is huge, especially as incomes are rising in China. Therefore, sales volumes could increase rapidly. As a result, video game manufacturers may benefit from significant revenue growth and improved profitability. This leads to greater economies of scale and enhanced global competitiveness.
+<br><br>Another benefit is that liberalisation may allow manufacturers to develop partnerships with Chinese firms or open new production and distribution channels within the country. This is because they are now legally permitted to sell consoles and games in China. This means they may reduce transportation costs and respond more quickly to local demand. Therefore, companies like Sony could improve delivery times and tailor products to Chinese consumer tastes. As a result, they may gain customer loyalty. This leads to increased brand recognition and a stronger market position in China.
+<br><br>However, one possible drawback is the high level of competition likely to arise. This is because all major console manufacturers are entering the Chinese market at the same time, all hoping to take advantage of this opportunity. This means competition over pricing, exclusive games and marketing could intensify. Therefore, firms may be forced to spend heavily on advertising or reduce prices to win market share. As a result, short-term profits could fall, which leads to greater pressure on manufacturers to differentiate their products effectively.
+<br><br>In conclusion, the liberalisation of the Chinese video games market creates a major growth opportunity for manufacturers due to China&rsquo;s large and growing youth population and rising incomes. However, success will depend on each company&rsquo;s ability to position its brand, adapt to local regulations and compete effectively in a crowded market. It is recommended that firms conduct detailed market research and form local partnerships to help them tailor their products to Chinese tastes and navigate regulations effectively.`},
+    {marks:20, q:"Evaluate the role of the World Trade Organization (WTO) in increasing trade liberalisation. (20) [Marks inferred — send the exact question and I'll update.]", caseText:"The WTO oversees global trade agreements and negotiations among its 164 member states, aiming to reduce trade barriers such as tariffs, quotas and subsidies, while the rise of regional trading blocs such as the EU and USMCA has grown.", sample:true,
+     model:`The World Trade Organization (WTO) plays a key role in increasing trade liberalisation. This is because it oversees global trade agreements and negotiations aimed at reducing trade barriers such as tariffs, quotas, and subsidies. This means countries are encouraged to open their markets to international trade, which benefits businesses through increased market access. Therefore, global companies can expand more easily and take advantage of economies of scale by accessing new customer bases. As a result, businesses become more competitive internationally, especially firms in developing nations.
+<br><br>The WTO also contributes to global trade fairness. This is because it acts as a neutral body that resolves trade disputes between member countries. This means if one country imposes unfair restrictions, the WTO can step in and issue rulings to maintain fair trading conditions. Therefore, countries are less likely to take unilateral action that could trigger trade wars. As a result, global trade remains more stable and predictable. This leads to businesses being able to trade confidently across borders, knowing there is legal recourse if trade rules are violated.
+<br><br>However, the WTO&rsquo;s ability to deliver trade liberalisation is limited. This is because its decision-making process relies on full consensus among all 164 member states. This means negotiations can be extremely slow and difficult, especially when national interests conflict. Therefore, key deals such as the agreement on fishing subsidies have taken decades to conclude. As a result, countries may grow frustrated and turn to faster alternatives. This leads to reduced reliance on the WTO and slower progress in global trade liberalisation.
+<br><br>Another issue is that the rise of powerful regional trading blocs has reduced the WTO&rsquo;s global influence. This is because these blocs, such as the EU or USMCA, create their own rules that apply only to their members. This means countries trading within the bloc can benefit from zero tariffs and streamlined regulations. Therefore, members may prioritise regional integration over global agreements. As a result, the WTO&rsquo;s role in setting global trade standards weakens. This leads to a fragmented trade landscape where non-members may be excluded from key trade benefits.
+<br><br>In conclusion, the WTO has played an important role in promoting trade liberalisation by supporting negotiations and helping to resolve trade disputes fairly, meaning it remains a key organisation in the global economy. However, its future success depends on its ability to adapt to changes such as the growth of regional trade agreements and slow progress in global negotiations. It is recommended that the WTO simplifies its negotiation processes and works more closely with regional trade blocs so that it can remain effective and continue to promote fair trade for both developed and developing countries.`},
+    {marks:8, q:"Discuss the importance of foreign direct investment (FDI) to the growth of businesses in ASEAN. (8)", caseText:"FDI into ASEAN economies has grown rapidly as multinationals such as Nike, Toyota and Samsung set up factories to access low labour costs, skilled workers and fast-growing local markets.",
+     model:`<p><span class="tag t-P">POINT</span>FDI is important because it provides the capital ASEAN businesses need to grow. <span class="tag t-A">APPLY</span>When multinationals such as Toyota and Samsung invest in factories, local suppliers and partner firms win new contracts and finance. <span class="tag t-C">CHAIN</span>This creates jobs and a positive multiplier effect, and transfers technology and management skills that raise the productivity of domestic firms.</p>
+     <p><span class="tag t-P">POINT</span>However, FDI can also limit the growth of some local businesses. <span class="tag t-A">APPLY</span>Large foreign firms often have lower costs and stronger brands, so domestic competitors may struggle on price and quality, and profits may be repatriated abroad. <span class="tag t-C">CHAIN</span>Therefore FDI matters most to ASEAN growth when it builds local supply chains and skills rather than simply displacing home-grown firms.</p>`},
+    {marks:12, q:"Assess the importance of increased investment flows (FDI) to increased globalisation. (12)", caseText:"Over recent decades, flows of foreign direct investment between economies have risen sharply as firms build and buy operations across borders.",
+     model:`<p><span class="tag t-P">POINT</span>Rising FDI is a central driver of globalisation. <span class="tag t-A">APPLY</span>When firms build factories or buy stakes abroad, they tie economies together through shared ownership, cross-border supply chains and the movement of capital. <span class="tag t-C">CHAIN</span>This deepens economic integration, spreads technology and management practice worldwide, and helps emerging economies industrialise and join global markets.</p>
+     <p><span class="tag t-P">POINT</span>However, FDI is only one factor among several. <span class="tag t-A">APPLY</span>Trade liberalisation, falling transport and communication costs and political change also drive globalisation, and FDI can reverse quickly when protectionism or political risk rises. <span class="tag t-C">CHAIN</span>Therefore, while increased investment flows are highly important, globalisation depends on these factors working together rather than on FDI alone.</p>`},
+  ],
+  resources:[
+    {label:"Lesson sheet: factors contributing to increased globalisation (PDF)", file:"resources/4-3-1-3-factors-globalisation-lesson.pdf"},
+    {label:"Lesson task answers (PDF)", file:"resources/4-3-1-3-lesson-task-answers.pdf"},
+    {label:"Mark schemes (PDF)", file:"resources/4-3-1-3-mark-schemes.pdf"},
+  ],
+},
+{
   code:"4.3.1.2", subtheme:"4.3.1", title:"International trade & business growth",
   business:"Exports & imports, specialisation and foreign direct investment (FDI)", status:"live",
   notes:[
