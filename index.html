@@ -725,6 +725,16 @@ footer img{height:46px;opacity:.9}
   <div class="login-by">Pearson Edexcel International A-Level &middot; &copy; Mr Akram</div>
 </div>
 
+<!-- INSTALL APP (shown only when the browser offers installation) -->
+<style>
+#installBtn{position:fixed;right:16px;bottom:22px;z-index:48;display:none;align-items:center;gap:7px;
+  background:var(--amber);color:#2a1a00;border:none;border-radius:999px;padding:11px 16px;
+  font-size:14px;font-weight:800;font-family:inherit;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.28)}
+#installBtn:active{transform:scale(.97)}
+@media(max-width:820px){#installBtn{bottom:calc(98px + var(--sab))}}
+</style>
+<button id="installBtn" type="button" onclick="akInstall()" aria-label="Install the Akademy app">&#128241; Install app</button>
+
 <!-- APP -->
 <main id="appView" class="hidden"></main>
 
@@ -1509,6 +1519,13 @@ function openAudit(unit,keep){
 }
 /* =================== end RAG audit =================== */
 (function(){try{const u=localStorage.getItem('akademy_user');if(u){USER=u;enterApp();}}catch(e){}})();
+
+/* ---------- PWA: service worker + install-as-app ---------- */
+if('serviceWorker' in navigator){window.addEventListener('load',function(){navigator.serviceWorker.register('./sw.js').catch(function(){});});}
+var _akInstallEvt=null;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();_akInstallEvt=e;var b=document.getElementById('installBtn');if(b)b.style.display='inline-flex';});
+function akInstall(){if(!_akInstallEvt)return;_akInstallEvt.prompt();_akInstallEvt.userChoice.finally(function(){_akInstallEvt=null;var b=document.getElementById('installBtn');if(b)b.style.display='none';});}
+window.addEventListener('appinstalled',function(){_akInstallEvt=null;var b=document.getElementById('installBtn');if(b)b.style.display='none';});
 </script>
 </body>
 </html>
