@@ -1036,12 +1036,6 @@ function openPapers(unit){
   <div class="papers-hero"><div class="eyebrow">Pearson Edexcel IAL · Unit ${unit} (${u.paper})</div>
     <h1>Exam papers</h1>
     <p>Past question papers with their mark schemes and examiner reports, organised by year and series. Tap any item to open or download it. Use these for timed practice, then mark your work against the official scheme.</p></div>`;
-  h+=`<div class="section-head"><span class="code">NEW</span><h2>Predicted 2027</h2></div><p class="sub-sub">Predicted practice papers for the January 2027 series — popular topics, with A–A* model answers, built to mirror the live Pearson format. Covers all four units.</p>`;
-  [{u:"1",t:"Marketing and People",ps:[["Paper 1 — Noor / Nabta / Casalux","wbs11-predicted-jan2027-p1"],["Paper 2 — Lumé / Zest / Volt","wbs11-predicted-jan2027-p2"]]},
-   {u:"2",t:"Managing Business Activities",ps:[["Paper 1 — Blank Street / Oatly / Gymshark","wbs12-predicted-jan2027"]]},
-   {u:"3",t:"Business Decisions and Strategy",ps:[["Paper 1 — BYD / Microsoft / Starbucks","wbs13-predicted-jan2027-p1"],["Paper 2 — Asics / Singapore Airlines / Hershey's","wbs13-predicted-jan2027-p2"]]},
-   {u:"4",t:"The Global Business Environment",ps:[["Paper 1 — Unilever / McDonald's / Toyota","wbs14-predicted-jan2027"]]}
-  ].forEach(g=>{h+=`<div class="ppr-grid">`;g.ps.forEach(pp=>{h+=`<div class="pcard"><div class="plabel">Unit ${g.u} · ${g.t}</div><div class="pcode">${pp[0]}</div><div class="pdl"><a class="qu" href="${ASSET_BASE}resources/papers/${pp[1]}-qu.pdf" target="_blank" rel="noopener"><span class="pic">Q</span>Paper + source booklet<span class="pgo">Open →</span></a><a class="ms" href="${ASSET_BASE}resources/papers/${pp[1]}-ms.pdf" target="_blank" rel="noopener"><span class="pic">M</span>Mark scheme &amp; answers<span class="pgo">Open →</span></a></div></div>`;});h+=`</div>`;});
   const TRENDS={"1":"trends/unit1.html","2":"trends/unit2.html","3":"trends/unit3.html","4":"trends/unit4.html"};
   if(TRENDS[unit]){h+=`<a class="rev-trend" href="${TRENDS[unit]}" target="_blank" rel="noopener"><span class="rt-ic">📈</span><span class="rt-main"><span class="rt-badge">INTERACTIVE · EXAM TRENDS</span><span class="rt-title">Trend Explorer — every Paper ${unit} exam question</span><span class="rt-sub">Mapped by topic, year, mark tariff and command word. See what comes up most, spot the patterns, and plan your revision. Works offline.</span></span><span class="rt-go">Open ↗</span></a>`;}
   if((window.AUDIT||{})[unit]){const _c=auCounts(unit),_n=_c.r+_c.a;
