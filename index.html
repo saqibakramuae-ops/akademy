@@ -896,6 +896,7 @@ function goHome(){
       <div class="hstat"><div class="n">${ov.dn}</div><div class="l">Completed by you</div></div>
       <div class="hstat"><div class="n">${ov.pct}<span class="u">%</span></div><div class="l">Overall progress</div></div>
     </div></div>`;
+  html+=`<a class="rev-trend" href="predicted.html" target="_blank" rel="noopener" style="margin:18px 0 6px"><span class="rt-ic">📝</span><span class="rt-main"><span class="rt-badge">NEW · PREDICTED PAPERS · JAN 2027</span><span class="rt-title">Predicted Papers (January 2027) — all units in one place</span><span class="rt-sub">Full predicted practice papers for Units 1–4: question paper, source booklet and mark scheme with A–A* model answers. Built to mirror the live Pearson format, with level bands matching the current mark schemes.</span></span><span class="rt-go">Open ↗</span></a>`;
   html+=`<div class="section-head"><span class="code">IAL</span><h2>Your courses</h2></div>
     <p class="sub-sub">Pearson Edexcel International Advanced Level Business &amp; Economics. Choose a unit to begin.</p><div class="grid">`;
   (window.UNITS||[]).forEach(u=>{const st=unitStats(u.id),live=st.live>0;
@@ -908,7 +909,6 @@ function goHome(){
         <h3>${u.title}</h3><div class="biz">${u.sub}</div><div class="foot"><span class="qcount">&nbsp;</span><span class="soon-tag">Coming soon</span></div></div>`;}
   });
   html+=`</div>`;
-  html+=`<a class="rev-trend" href="predicted.html" target="_blank" rel="noopener" style="margin:18px 0 6px"><span class="rt-ic">📝</span><span class="rt-main"><span class="rt-badge">NEW · PREDICTED PAPERS · JAN 2027</span><span class="rt-title">Predicted Papers (January 2027) — all units in one place</span><span class="rt-sub">Full predicted practice papers for Units 1–4: question paper, source booklet and mark scheme with A–A* model answers. Built to mirror the live Pearson format, with level bands matching the current mark schemes.</span></span><span class="rt-go">Open ↗</span></a>`;
   html+=`<div class="band"><h3>How to use Akademy</h3><p class="sub">Four steps to top-band answers.</p><div class="steps">
     <div class="step"><div class="sn">1</div><h4>Read the notes</h4><p>Work through the spec content, broken down clearly.</p></div>
     <div class="step"><div class="sn">2</div><h4>Learn the definitions</h4><p>Every key term with a two-point model answer.</p></div>
@@ -1041,7 +1041,7 @@ function openPapers(unit){
    {u:"2",t:"Managing Business Activities",ps:[["Paper 1 — Blank Street / Oatly / Gymshark","wbs12-predicted-jan2027"]]},
    {u:"3",t:"Business Decisions and Strategy",ps:[["Paper 1 — BYD / Microsoft / Starbucks","wbs13-predicted-jan2027-p1"],["Paper 2 — Asics / Singapore Airlines / Hershey's","wbs13-predicted-jan2027-p2"]]},
    {u:"4",t:"The Global Business Environment",ps:[["Paper 1 — Unilever / McDonald's / Toyota","wbs14-predicted-jan2027"]]}
-  ].forEach(g=>{h+=`<div class="ppr-grid">`;g.ps.forEach(pp=>{h+=`<div class="pcard"><div class="plabel">Unit ${g.u} · ${g.t}</div><div class="pcode">${pp[0]}</div><div class="pdl"><a class="qu" href="resources/papers/${pp[1]}-qu.pdf" target="_blank" rel="noopener"><span class="pic">Q</span>Paper + source booklet<span class="pgo">Open →</span></a><a class="ms" href="resources/papers/${pp[1]}-ms.pdf" target="_blank" rel="noopener"><span class="pic">M</span>Mark scheme &amp; answers<span class="pgo">Open →</span></a></div></div>`;});h+=`</div>`;});
+  ].forEach(g=>{h+=`<div class="ppr-grid">`;g.ps.forEach(pp=>{h+=`<div class="pcard"><div class="plabel">Unit ${g.u} · ${g.t}</div><div class="pcode">${pp[0]}</div><div class="pdl"><a class="qu" href="${ASSET_BASE}resources/papers/${pp[1]}-qu.pdf" target="_blank" rel="noopener"><span class="pic">Q</span>Paper + source booklet<span class="pgo">Open →</span></a><a class="ms" href="${ASSET_BASE}resources/papers/${pp[1]}-ms.pdf" target="_blank" rel="noopener"><span class="pic">M</span>Mark scheme &amp; answers<span class="pgo">Open →</span></a></div></div>`;});h+=`</div>`;});
   const TRENDS={"1":"trends/unit1.html","2":"trends/unit2.html","3":"trends/unit3.html","4":"trends/unit4.html"};
   if(TRENDS[unit]){h+=`<a class="rev-trend" href="${TRENDS[unit]}" target="_blank" rel="noopener"><span class="rt-ic">📈</span><span class="rt-main"><span class="rt-badge">INTERACTIVE · EXAM TRENDS</span><span class="rt-title">Trend Explorer — every Paper ${unit} exam question</span><span class="rt-sub">Mapped by topic, year, mark tariff and command word. See what comes up most, spot the patterns, and plan your revision. Works offline.</span></span><span class="rt-go">Open ↗</span></a>`;}
   if((window.AUDIT||{})[unit]){const _c=auCounts(unit),_n=_c.r+_c.a;
