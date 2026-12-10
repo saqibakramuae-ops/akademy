@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Mark Labs — Exam Skills — Akademy</title>
+<style>
+:root{
+  --bg:#f6f7f9; --panel:#ffffff; --ink:#1a2230; --muted:#5b6678; --line:#e4e8ef;
+  --brand:#0F2A4A; --brand2:#1b6b93; --accent:#0f766e; --amber:#F5A623; --chip:#eef1f6;
+  --radius:14px; --shadow:0 1px 2px rgba(16,24,40,.06),0 8px 24px rgba(16,24,40,.06);
+}
+[data-theme="dark"]{--bg:#0e1117;--panel:#161b24;--ink:#e7ecf3;--muted:#9aa6b8;--line:#273040;--chip:#1d2430;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);}
+@media (prefers-color-scheme:dark){:root:not([data-theme]){--bg:#0e1117;--panel:#161b24;--ink:#e7ecf3;--muted:#9aa6b8;--line:#273040;--chip:#1d2430;--shadow:0 1px 2px rgba(0,0,0,.3),0 10px 30px rgba(0,0,0,.35);}}
+*{box-sizing:border-box} html,body{margin:0}
+body{font-family:ui-sans-serif,system-ui,-apple-system,"Segoe UI",Roboto,Inter,Arial,sans-serif;background:var(--bg);color:var(--ink);line-height:1.5;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1040px;margin:0 auto;padding:18px 16px 70px}
+a{color:inherit}
+.back{display:inline-flex;align-items:center;gap:6px;color:var(--muted);text-decoration:none;font-size:13px;font-weight:600;margin-bottom:14px}
+.back:hover{color:var(--brand2)}
+header.top{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.badge{width:48px;height:48px;border-radius:12px;background:linear-gradient(135deg,var(--brand),var(--brand2));color:#fff;display:grid;place-items:center;font-weight:800;font-size:17px;box-shadow:var(--shadow);overflow:hidden}
+.badge img{width:100%;height:100%;object-fit:cover}
+h1{font-size:23px;margin:0;font-weight:800;letter-spacing:-.3px}
+.sub{color:var(--muted);font-size:13.5px;margin-top:3px}
+.pill{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.04em;color:#7a4a00;background:#fff3d6;border:1px solid #f0d089;border-radius:999px;padding:4px 10px}
+.intro{background:var(--panel);border:1px solid var(--line);border-left:4px solid var(--amber);border-radius:var(--radius);padding:14px 16px;margin:18px 0 8px;box-shadow:var(--shadow);font-size:13.5px;color:var(--muted)}
+.intro b{color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(300px,1fr));gap:14px;margin-top:22px}
+.lab{display:flex;flex-direction:column;background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);overflow:hidden;text-decoration:none;transition:border-color .15s,transform .15s}
+.lab:hover{border-color:var(--brand2);transform:translateY(-2px)}
+.lab .cap{padding:16px 16px 4px;display:flex;align-items:center;gap:10px}
+.lab .mk{width:52px;height:52px;border-radius:12px;display:grid;place-items:center;color:#fff;font-weight:800;font-size:18px;flex:none;line-height:1}
+.lab .mk small{display:block;font-size:9px;font-weight:700;letter-spacing:.08em;opacity:.9;margin-top:2px}
+.lab.m8 .mk{background:#159a9c}.lab.m10 .mk{background:#1b75bb}.lab.m20 .mk{background:#5fa33a}
+.lab .cmd{font-weight:800;font-size:16px;color:var(--ink)}
+.lab .cmd span{display:block;font-size:12px;font-weight:600;color:var(--muted);margin-top:1px}
+.lab .body{padding:6px 16px 14px}
+.lab .body p{margin:6px 0 0;font-size:13px;color:var(--muted)}
+.lab .feat{list-style:none;margin:10px 0 0;padding:0;display:flex;flex-direction:column;gap:5px}
+.lab .feat li{font-size:12.5px;color:var(--ink);display:flex;gap:7px;align-items:flex-start}
+.lab .feat li::before{content:"✓";color:var(--accent);font-weight:800;flex:none}
+.lab .go{margin-top:auto;border-top:1px solid var(--line);padding:11px 16px;font-size:13.5px;font-weight:700;color:var(--brand2);display:flex;align-items:center;justify-content:space-between}
+.how{background:var(--panel);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:16px 18px;margin-top:22px}
+.how h3{margin:0 0 10px;font-size:15px}
+.how .hg{display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.how .hc{display:flex;gap:10px;align-items:flex-start}
+.how .hn{width:24px;height:24px;border-radius:50%;background:var(--brand);color:#fff;font-weight:800;font-size:12px;display:grid;place-items:center;flex:none}
+.how .hc div{font-size:12.5px;color:var(--muted)}
+.how .hc b{color:var(--ink)}
+.foot{margin-top:34px;color:var(--muted);font-size:12px;text-align:center;border-top:1px solid var(--line);padding-top:16px}
+@media(max-width:560px){.how .hg{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <a class="back" href="index.html">← Back to Akademy</a>
+  <header class="top">
+    <div class="badge"><img src="assets/logo.png" alt="Akademy" onerror="this.parentNode.textContent='A'"></div>
+    <div style="flex:1;min-width:220px">
+      <h1>The Mark Labs</h1>
+      <div class="sub">Pearson Edexcel IAL Business · grade the answers yourself · Mr Akram, A–A* Masterclass</div>
+    </div>
+    <span class="pill">EXAM SKILLS</span>
+  </header>
+
+  <div class="intro">
+    <b>What these are.</b> Interactive exam-technique labs for the three big extended-response tariffs. Each lab shows real-style answers at different levels — you <b>award the mark yourself</b>, see exactly why each answer stops where it does, then use a <b>develop</b> bridge to rebuild it a level higher. The top-band model has a <b>PECAN toggle</b> that reveals how every sentence earns its marks. Level bands follow the current Pearson IAL mark schemes.
+  </div>
+
+  <div class="grid">
+    <a class="lab m8" href="lab-8-mark.html">
+      <div class="cap"><div class="mk">8<small>MARK</small></div><div class="cmd">Discuss<span>3 levels · balanced, no conclusion</span></div></div>
+      <div class="body">
+        <p>How a Discuss answer reaches the top band on <b>balance</b> alone — two developed sides and a real "however", with no conclusion to write.</p>
+        <ul class="feat"><li>PECA engine (where Discuss stops)</li><li>3 worked question types</li><li>Mark-it-yourself quiz</li></ul>
+      </div>
+      <div class="go">Open the 8-Mark Lab <span>→</span></div>
+    </a>
+
+    <a class="lab m10" href="lab-10-mark.html">
+      <div class="cap"><div class="mk">10<small>MARK</small></div><div class="cmd">Assess<span>4 levels · 5×5 PECAN</span></div></div>
+      <div class="body">
+        <p>How an Assess answer builds both sides into full PECAN chains and lands a <b>supported judgement</b> that answers the exact question.</p>
+        <ul class="feat"><li>PECAN engine, judgement in every paragraph</li><li>3 worked question types</li><li>Mark-it-yourself quiz</li></ul>
+      </div>
+      <div class="go">Open the 10-Mark Lab <span>→</span></div>
+    </a>
+
+    <a class="lab m20" href="lab-20-mark.html">
+      <div class="cap"><div class="mk">20<small>MARK</small></div><div class="cmd">Evaluate<span>4 levels · full essay + conclusion</span></div></div>
+      <div class="body">
+        <p>The biggest marks in the paper: For → Against → Alternative → a <b>4Ws conclusion</b> that decides and recommends.</p>
+        <ul class="feat"><li>Full 5-part essay shape</li><li>3 worked question types (inc. BrewLab)</li><li>Mark-it-yourself quiz</li></ul>
+      </div>
+      <div class="go">Open the 20-Mark Lab <span>→</span></div>
+    </a>
+  </div>
+
+  <div class="how">
+    <h3>How to use a lab independently</h3>
+    <div class="hg">
+      <div class="hc"><span class="hn">1</span><div><b>Read &amp; mark.</b> Decide the level of each answer before you reveal it — retrieval beats re-reading.</div></div>
+      <div class="hc"><span class="hn">2</span><div><b>See the ceiling.</b> Find the exact thing holding each answer back in its band.</div></div>
+      <div class="hc"><span class="hn">3</span><div><b>Develop it up.</b> Rebuild it a level higher, then toggle the PECAN tags on the top-band model.</div></div>
+    </div>
+  </div>
+
+  <div class="foot">Akademy · Mr Akram — A–A* Masterclass · Exam-skills labs for IAL Business. Levels are a teaching guide based on the current Pearson Edexcel mark schemes; examiners mark the whole response.</div>
+</div>
+</body>
+</html>

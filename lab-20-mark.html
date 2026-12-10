@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 20-Mark Lab · IAL Business · Evaluate</title>
+<style>
+  :root{
+    --navy:#13294b; --navy2:#1c3a63;
+    --blue:#1b75bb; --blue-tint:#e8f1fa;
+    --teal:#159a9c; --teal-tint:#e2f4f4;
+    --orange:#ef8e2c; --orange-tint:#fdf0e0;
+    --green:#5fa33a; --green-tint:#eaf4e2;
+    --purple:#7b3fa0; --purple-tint:#f1e9f7;
+    --red:#c0392b; --red-tint:#fbe9e7;
+    --ink:#1f2a37; --muted:#5b6876; --line:#e4e8ee; --paper:#ffffff; --bg:#f4f6f9;
+    --shadow:0 1px 3px rgba(19,41,75,.08),0 8px 24px rgba(19,41,75,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{
+    margin:0; background:var(--bg); color:var(--ink);
+    font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+    line-height:1.55; -webkit-font-smoothing:antialiased;
+  }
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px 80px}
+
+  /* ---------- Header ---------- */
+  header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:0 0 22px 22px;padding:30px 22px 26px;position:relative;overflow:hidden}
+  header.top::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--navy) 0 25%,var(--blue) 25% 50%,var(--teal) 50% 75%,var(--orange) 75% 100%)}
+  .wrap-h{max-width:1000px;margin:0 auto}
+  .brandrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9fc2e6;font-weight:700}
+  .brandrow .dot{width:5px;height:5px;border-radius:50%;background:#9fc2e6;opacity:.6}
+  header.top h1{margin:.35em 0 .15em;font-size:2rem;line-height:1.08;letter-spacing:-.01em}
+  header.top h1 b{color:var(--orange);font-weight:800}
+  header.top p.sub{margin:0;color:#cfe0f1;font-size:1.02rem;max-width:660px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:600;color:#eaf2fb}
+
+  /* ---------- Section shells ---------- */
+  .block{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-top:18px}
+  .eyebrow{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--teal);margin:0 0 4px}
+  h2.sec{margin:0 0 12px;font-size:1.3rem;letter-spacing:-.01em;color:var(--navy)}
+
+  /* how to use */
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+  .how .step{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfe;position:relative}
+  .how .step .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.85rem;margin-bottom:8px}
+  .how .step h3{margin:0 0 3px;font-size:1rem;color:var(--navy)}
+  .how .step p{margin:0;font-size:.86rem;color:var(--muted)}
+  .how .s1 .n{background:var(--blue)} .how .s2 .n{background:var(--orange)} .how .s3 .n{background:var(--green)}
+
+  /* shape strip */
+  .shape{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin-top:6px}
+  .sh{border:1px solid var(--line);border-radius:11px;padding:11px 10px;background:#fbfcfe;position:relative}
+  .sh .sn{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:2px 7px;border-radius:999px;display:inline-block;margin-bottom:5px}
+  .sh h4{margin:0 0 2px;font-size:.92rem;color:var(--navy)}
+  .sh p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.4}
+  .sh.s-for .sn{background:var(--blue)} .sh.s-ag .sn{background:var(--orange)} .sh.s-alt .sn{background:var(--teal)}
+  .sh.s-lim .sn{background:var(--purple)} .sh.s-con .sn{background:var(--green)}
+
+  /* PECAN key */
+  .pecan-key{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .pk{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:.84rem;flex:1 1 170px;background:#fbfcfe}
+  .pk .tag{width:24px;height:24px;border-radius:7px;color:#fff;font-weight:800;display:grid;place-items:center;flex:none;font-size:.82rem}
+  .pk b{color:var(--navy)} .pk span{color:var(--muted)}
+  .t-p{background:var(--navy)} .t-e{background:var(--blue)} .t-c{background:var(--teal)} .t-a{background:var(--orange)} .t-n{background:var(--purple)}
+
+  /* ---------- Tabs ---------- */
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+  .tab{flex:1 1 220px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px 12px 0 0;padding:13px 15px;cursor:pointer;transition:.15s;border-bottom:3px solid transparent}
+  .tab .k{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+  .tab .ti{font-size:1rem;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.2}
+  .tab:hover{background:#fbfcfe}
+  .tab.active{border-color:var(--line);border-bottom-color:var(--blue);background:var(--blue-tint)}
+  .tab.active .k{color:var(--blue)}
+  .tab.active.ta2{border-bottom-color:var(--teal);background:var(--teal-tint)} .tab.active.ta2 .k{color:var(--teal)}
+  .tab.active.ta3{border-bottom-color:var(--purple);background:var(--purple-tint)} .tab.active.ta3 .k{color:var(--purple)}
+
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+
+  /* question card */
+  .qcard{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+  .qcard.q2{border-top-color:var(--teal)} .qcard.q3{border-top-color:var(--purple)}
+  .ctx{font-size:.92rem;color:var(--muted);background:#f7f9fc;border-left:3px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0;margin:2px 0 14px}
+  .qstem{font-size:1.18rem;font-weight:700;color:var(--navy);line-height:1.35}
+  .qstem .marks{display:inline-block;background:var(--navy);color:#fff;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:7px;margin-left:6px;vertical-align:middle}
+  .defbox{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:12px 14px;background:#fffdf8}
+  .defbox .lab{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--orange);margin-bottom:3px}
+  .defbox p{margin:0;font-size:.92rem}
+
+  /* rungs */
+  .ladder{margin-top:20px}
+  .ladder-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .ladder-h h3{margin:0;font-size:1.08rem;color:var(--navy)}
+  .ladder-h span{font-size:.86rem;color:var(--muted)}
+  .rung{border:1px solid var(--line);border-radius:12px;margin-top:12px;overflow:hidden}
+  .rung-top{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;background:#fbfcfe;transition:.15s}
+  .rung-top:hover{background:#f3f6fb}
+  .chip{font-size:.72rem;font-weight:800;color:#fff;padding:3px 9px;border-radius:999px;flex:none}
+  .chip.l2{background:var(--orange)} .chip.l3{background:var(--blue)} .chip.l4{background:var(--green)}
+  .rung-top .rt{font-weight:700;color:var(--navy);flex:1;font-size:.98rem}
+  .rung-top .rt small{display:block;font-weight:500;color:var(--muted);font-size:.82rem}
+  .chev{transition:.2s;color:var(--muted);flex:none}
+  .rung.open .chev{transform:rotate(180deg)}
+  .rung-body{display:none;padding:0 16px 18px}
+  .rung.open .rung-body{display:block}
+
+  .answer{font-size:.96rem;line-height:1.65;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:8px 0 2px}
+  .answer.plain{color:#33404f}
+
+  /* mark-it quiz */
+  .markit{margin:16px 0 4px;border:1px solid var(--line);border-radius:10px;padding:14px;background:#f7f9fc}
+  .markit .q{font-weight:700;color:var(--navy);font-size:.95rem;margin-bottom:10px}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .opt{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 6px;cursor:pointer;text-align:center;font-weight:700;color:var(--navy);transition:.12s;font-size:.9rem}
+  .opt small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;margin-top:1px}
+  .opt:hover{border-color:var(--blue);background:var(--blue-tint)}
+  .opt.correct{background:var(--green);border-color:var(--green);color:#fff}.opt.correct small{color:rgba(255,255,255,.85)}
+  .opt.wrong{background:var(--red-tint);border-color:var(--red);color:var(--red)}
+  .opt.dim{opacity:.5}
+  .verdict{display:none;margin-top:12px;border-radius:9px;padding:11px 13px;font-size:.9rem}
+  .verdict.show{display:block;animation:fade .2s}
+  .verdict.ok{background:var(--green-tint);border:1px solid #cfe6bd;color:#355e1f}
+  .verdict.no{background:var(--red-tint);border:1px solid #f3c6c0;color:#8a2a1e}
+  .verdict b{color:inherit}
+
+  /* feedback grid */
+  .fb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .fb .box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .fb .box h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+  .fb .box ul{margin:0;padding-left:18px}
+  .fb .box li{font-size:.88rem;margin-bottom:4px}
+  .fb .good{background:var(--green-tint);border-color:#d5e8c6} .fb .good h4{color:#3d6b22}
+  .fb .ceil{background:var(--orange-tint);border-color:#f6ddbd} .fb .ceil h4{color:#b86a12}
+  .ico{width:18px;height:18px;flex:none}
+
+  /* develop bridge */
+  .develop{margin-top:14px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;background:var(--teal-tint);padding:13px 16px}
+  .develop .dh{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--teal);font-size:.95rem;margin-bottom:6px}
+  .develop .dh .arrow{background:var(--teal);color:#fff;font-size:.72rem;padding:2px 8px;border-radius:999px;font-weight:700}
+  .develop ol{margin:4px 0 0;padding-left:20px}
+  .develop li{font-size:.9rem;margin-bottom:5px}
+  .develop li b{color:var(--navy)}
+
+  /* PECAN annotated answer (L4) */
+  .pecan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+  .toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--navy);user-select:none}
+  .switch{width:42px;height:24px;background:#cdd6e0;border-radius:999px;position:relative;transition:.2s;flex:none}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .toggle.on .switch{background:var(--teal)} .toggle.on .switch::after{transform:translateX(18px)}
+  .para-lab{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--muted);margin:14px 0 4px;display:flex;align-items:center;gap:7px}
+  .para-lab:first-child{margin-top:0}
+  .para-lab .stag{font-size:.6rem;color:#fff;padding:1px 7px;border-radius:999px;letter-spacing:.04em}
+  .stag.s-for{background:var(--blue)} .stag.s-ag{background:var(--orange)} .stag.s-alt{background:var(--teal)}
+  .seg{padding:1px 2px;border-radius:4px;transition:background .15s,box-shadow .15s}
+  .answer.hl .seg{box-shadow:inset 0 -2px 0 rgba(0,0,0,.04)}
+  .answer.hl .s-p{background:rgba(19,41,75,.12)} .answer.hl .s-e{background:rgba(27,117,187,.14)}
+  .answer.hl .s-c{background:rgba(21,154,156,.16)} .answer.hl .s-a{background:rgba(239,142,44,.18)}
+  .answer.hl .s-n{background:rgba(123,63,160,.15)}
+  .taginl{display:none;font-size:.6rem;font-weight:800;vertical-align:super;padding:0 3px;border-radius:3px;color:#fff;margin-right:1px}
+  .answer.hl .taginl{display:inline}
+  .taginl.s-p{background:var(--navy)}.taginl.s-e{background:var(--blue)}.taginl.s-c{background:var(--teal)}.taginl.s-a{background:var(--orange)}.taginl.s-n{background:var(--purple)}
+  .judge{margin-top:12px;background:var(--purple-tint);border:1px solid #e3d2ef;border-radius:10px;padding:13px 15px}
+  .judge .jl{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--purple);margin-bottom:5px}
+  .judge p{margin:0;font-size:.95rem;line-height:1.6}
+  .topnote{background:var(--navy);color:#fff;border-radius:10px;padding:11px 15px;margin-top:14px;font-size:.9rem}
+  .topnote b{color:var(--orange)}
+
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+
+  @media(max-width:720px){
+    header.top h1{font-size:1.6rem}
+    .how{grid-template-columns:1fr}
+    .shape{grid-template-columns:1fr 1fr}
+    .opts{grid-template-columns:1fr 1fr}
+    .fb{grid-template-columns:1fr}
+    .tab{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap-h">
+    <a href="mark-labs.html" style="display:inline-flex;align-items:center;gap:6px;color:#9fc2e6;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:12px">â All Mark Labs</a>
+        <div class="brandrow"><span>Mr Akram</span><span class="dot"></span><span>GEMS Metropole</span><span class="dot"></span><span>Pearson Edexcel IAL Business</span></div>
+    <h1>The <b>20-Mark Lab</b></h1>
+    <p class="sub">The biggest marks in the paper. Read the essay, award the level yourself, and see exactly how a top-band Evaluate is built — both sides, an alternative, and a conclusion that actually decides.</p>
+    <div class="pills">
+      <span class="pill">Command word · Evaluate · 20 marks</span>
+      <span class="pill">3 question types</span>
+      <span class="pill">5×5 PECAN · For → Against → Alternative → Conclude</span>
+      <span class="pill">Levels 1–4 best-fit</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- HOW TO USE -->
+  <section class="block">
+    <p class="eyebrow">How this works</p>
+    <h2 class="sec">Don't just read the essays — grade them</h2>
+    <div class="how">
+      <div class="step s1"><div class="n">1</div><h3>Read &amp; mark</h3><p>Read each essay and decide the level before you reveal it. There's a 15-mark gap between a weak and a strong answer.</p></div>
+      <div class="step s2"><div class="n">2</div><h3>See the ceiling</h3><p>Find out why the essay <em>stops</em> where it does — the exact thing holding it in its band.</p></div>
+      <div class="step s3"><div class="n">3</div><h3>Develop it up</h3><p>Use the bridge to rebuild it a level higher, then toggle the PECAN tags on the top-band model and study its conclusion.</p></div>
+    </div>
+  </section>
+
+  <!-- LEVELS -->
+  <section class="block">
+    <p class="eyebrow">The best-fit ladder · 4 levels</p>
+    <h2 class="sec">What each level looks like at 20 marks</h2>
+    <div class="levels" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px"></div>
+    <div class="topnote">Marks reward the <b>quality of the whole argument</b>. The jump from Level 3 to Level 4 is <b>full awareness of competing factors</b> feeding <b>balanced judgements</b> and <b>an effective conclusion with a recommendation</b> — not just more content.</div>
+  </section>
+
+  <!-- ESSAY SHAPE -->
+  <section class="block">
+    <p class="eyebrow">The essay shape</p>
+    <h2 class="sec">The 20-mark runs on a 5-part shape</h2>
+    <div class="shape">
+      <div class="sh s-for"><span class="sn">For</span><h4>The case for</h4><p>Strongest argument supporting the proposal, fully chained and applied.</p></div>
+      <div class="sh s-ag"><span class="sn">Against</span><h4>The case against</h4><p>The strongest counter — developed, not a token “however”.</p></div>
+      <div class="sh s-alt"><span class="sn">Alternative</span><h4>A different option</h4><p>A realistic alternative course of action the business could take instead.</p></div>
+      <div class="sh s-lim"><span class="sn">Limit</span><h4>Limit of the alternative</h4><p>Why the alternative isn't a free win either — keeps the judgement honest.</p></div>
+      <div class="sh s-con"><span class="sn">Conclude</span><h4>The 4Ws</h4><p>Which? Why stronger? Why it outweighs? What it depends on — plus a recommendation.</p></div>
+    </div>
+  </section>
+
+  <!-- PECAN KEY -->
+  <section class="block">
+    <p class="eyebrow">The paragraph engine</p>
+    <h2 class="sec">Every top-band paragraph runs on PECAN</h2>
+    <div class="pecan-key">
+      <div class="pk"><span class="tag t-p">P</span><div><b>Point</b> <span>— clear argument that answers the question</span></div></div>
+      <div class="pk"><span class="tag t-e">E</span><div><b>Explain</b> <span>— because… the business theory behind it</span></div></div>
+      <div class="pk"><span class="tag t-c">C</span><div><b>Chain</b> <span>— this means… this leads to… as a result…</span></div></div>
+      <div class="pk"><span class="tag t-a">A</span><div><b>Application</b> <span>— tied to this exact business &amp; case</span></div></div>
+      <div class="pk"><span class="tag t-n">N</span><div><b>Now judge</b> <span>— how much it matters &amp; what it depends on</span></div></div>
+    </div>
+  </section>
+
+  <!-- TABS -->
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+
+  <footer>
+    Mr Akram · GEMS Metropole · IAL Business Exam Skills · The 20-Mark Lab · 2026–27<br>
+    Levels and mark bands follow Pearson Edexcel IAL Business best-fit marking (four levels at 20 marks). Examiners mark the whole response.
+  </footer>
+</div>
+
+<script>
+/* ============ DATA ============ */
+const BANDS = [
+  {id:"l1", t:"Level 1", m:"1–4"},
+  {id:"l2", t:"Level 2", m:"5–8"},
+  {id:"l3", t:"Level 3", m:"9–14"},
+  {id:"l4", t:"Level 4", m:"15–20"}
+];
+const LEVELS_DESC = [
+  {c:"#8a97a6", mk:"1–4 MARKS", nm:"Level 1", p:"Isolated knowledge, weak or no application. Generic arguments that don't connect cause and consequence."},
+  {c:"var(--orange)", mk:"5–8 MARKS", nm:"Level 2", p:"Knowledge applied to the business. Arguments present but chains incomplete; judgements don't show the key features of the situation."},
+  {c:"var(--blue)", mk:"9–14 MARKS", nm:"Level 3", p:"Accurate, applied knowledge. Developed, complete chains. Information supports judgements, with partial awareness of competing arguments; may reach a conclusion."},
+  {c:"var(--green)", mk:"15–20 MARKS", nm:"Level 4", p:"Thorough, applied throughout. Full awareness of competing factors feeds balanced judgements and an effective conclusion with a recommendation."}
+];
+
+/* helper: seg(tag, text) builds a PECAN-highlightable span */
+function seg(tag,text){return `<span class="taginl s-${tag}">${tag.toUpperCase()}</span><span class="seg s-${tag}">${text}</span> `;}
+
+const DATA = [
+ {
+  key:"Evaluate: this or that?", title:"BrewLab · app or wages?", colour:"blue", qclass:"q1",
+  ctx:"BrewLab is a UAE-owned chain of eight coffee shops competing with Starbucks and Costa. Annual employee turnover is 35%. A customer survey found that 62% of customers want a rewards app. BrewLab has AED 600,000 available and wants to increase repeat purchases by 15% within one year. A loyalty app would cost AED 250,000; a wage increase would cost AED 400,000 each year.",
+  stem:"Evaluate whether BrewLab should launch a loyalty app rather than increase employee wages.",
+  def:"<b>Loyalty app</b> — a digital scheme that rewards repeat customers (e.g. with points or discounts) to raise repeat purchases and retention. The decision weighs this marketing investment against a people investment (higher wages to cut staff turnover).",
+  rungs:[
+    {
+      lvl:"l2", mark:"7/20",
+      title:"Answer A", sub:"Both options named — but thin and asserted",
+      answer:`BrewLab should launch a loyalty app because 62% of customers want one. This means more customers will use it and come back more often, so repeat purchases increase. A wage increase would cost AED 400,000 which is a lot of money for the business. Increasing wages could motivate staff and reduce the 35% turnover, which is good. But overall BrewLab should launch the app because it is cheaper at AED 250,000 and customers want it.`,
+      correct:"l2",
+      verdictOk:"Correct — this is a <b>Level 2 (5–8)</b> answer.",
+      verdictHint:"It uses the figures but the chains are one-step and the judgement is asserted, not built. That's <b>Level 2 (5–8)</b>.",
+      good:["Both options identified and some case figures used (62%, AED 250k vs 400k)","A basic reason given for each side"],
+      ceil:["Chains are <b>one-step and asserted</b> — “want it → come back” skips why, and how much","The judgement just repeats “cheaper” — it doesn't weigh the options against the <em>objective</em>","No alternative, and no sense of what the decision <em>depends on</em>"],
+      bridge:{to:"Level 3", steps:[
+        "<b>Build complete chains:</b> 62% latent demand → high app uptake → more repeat visits → supports the 15% target → AED 250k spread over more sales.",
+        "<b>Develop the other side:</b> 35% turnover → recruitment/training cost + inconsistent service → if poor service is why customers leave, an app can't fix it.",
+        "<b>Make the judgement weigh:</b> tie it to the stated 15% objective and the AED 600k budget, not just “cheaper”."
+      ]}
+    },
+    {
+      lvl:"l3", mark:"12/20",
+      title:"Answer B", sub:"Both sides developed — but no alternative, conclusion not conditional",
+      answer:`BrewLab should probably launch a loyalty app rather than increase wages. The survey shows 62% of customers want a rewards app, so uptake is likely to be high. This means more customers would return to collect rewards, increasing repeat visits and helping BrewLab reach its target of raising repeat purchases by 15%. As the app costs AED 250,000 out of the AED 600,000 available, it is affordable and the cost is spread across many future sales, improving the return on the investment.
+
+On the other hand, the 35% staff turnover is a serious problem. High turnover means constant recruitment and training costs and less experienced staff, which can lead to slower, less consistent service in its coffee shops. A wage increase could improve motivation and retention, so customers get better service. However, it costs AED 400,000 every year, which is far more than the app and would use most of the budget.
+
+Overall, BrewLab should launch the loyalty app because it directly targets repeat purchases and costs less than raising wages.`,
+      correct:"l3",
+      verdictOk:"Correct — a solid <b>Level 3 (9–14)</b>.",
+      verdictHint:"Both sides are developed and applied, but there's no alternative and the conclusion isn't conditional. That holds it at <b>Level 3 (9–14)</b>.",
+      good:["Two developed, applied chains — app → repeat visits → 15% target; turnover → cost + weak service","Good use of the figures throughout (62%, AED 250k, 400k, 600k)","Reaches a clear conclusion"],
+      ceil:["<b>No alternative</b> — Level 4 expects a proposed solution, not just a choice between the two given options","The conclusion is a <b>restatement</b>, not a conditional judgement — it doesn't say what the decision <em>depends on</em>","“Full awareness of competing factors” is missing — it doesn't test when the app would <em>fail</em> (e.g. if bad service is the real cause of lost custom)"],
+      bridge:{to:"Level 4", steps:[
+        "<b>Add an alternative + its limit:</b> phase a smaller app and spend part of the budget on targeted retention (training, scheduling) rather than a full AED 400k wage rise — then note the risk of doing both things thinly.",
+        "<b>Judge inside each paragraph:</b> the app wins “only if” service is already acceptable; wages win “if” turnover is actually driving customers away.",
+        "<b>Rebuild the conclusion as the 4Ws:</b> which, why stronger, why it outweighs, and what it depends on — then recommend what to do with the AED 350k left over."
+      ]}
+    },
+    {
+      lvl:"l4", mark:"18/20",
+      title:"Answer C", sub:"Top band — toggle the PECAN tags and read the conclusion",
+      isTop:true,
+      paras:[
+        {lab:"Paragraph 1", stag:"s-for", stagtext:"For the app", html:
+          seg("p","BrewLab should probably prioritise the loyalty app, because of the three options it aligns most directly with the stated objective of raising repeat purchases by 15%.")+
+          seg("e","The survey shows 62% of customers already want a rewards app, so there is strong latent demand rather than a guess that uptake will follow.")+
+          seg("c","This means high adoption is likely, which gives customers a reason to return more often to collect rewards, lifting repeat visits toward the 15% target; because the AED 250,000 cost is one-off and spread across many future sales, the return improves as volume grows.")+
+          seg("a","For a chain of eight shops fighting Starbucks and Costa, a differentiated rewards scheme is also a cheaper point of difference than trying to out-spend far larger rivals on brand.")+
+          seg("n","This argument is strongest only if service quality is already acceptable — a rewards app brings customers back to the same experience, so if that experience is poor, the app accelerates disappointment rather than loyalty.")
+        },
+        {lab:"Paragraph 2", stag:"s-ag", stagtext:"The case for wages", html:
+          seg("p","However, the wage increase cannot be dismissed, because it tackles a serious underlying weakness that the app ignores: 35% annual staff turnover.")+
+          seg("e","In a coffee shop the service is the product, so high turnover means constant recruitment and training costs and a less experienced team delivering slower, less consistent service.")+
+          seg("c","If weak service is the real reason customers are not returning, then no rewards scheme will hold them — the app would drive trial but service would lose them again, so spending on retention could do more for repeat purchases than the app itself.")+
+          seg("a","Motivated, familiar baristas who remember regulars arguably build loyalty in a small UAE chain more powerfully than points ever could.")+
+          seg("n","Yet this depends on turnover actually damaging service now, and the cost is heavy: AED 400,000 every single year against the app's one-off AED 250,000, which would consume most of the annual budget indefinitely.")
+        },
+        {lab:"Paragraph 3", stag:"s-alt", stagtext:"A better alternative", html:
+          seg("p","Rather than treating this as app-versus-wages, BrewLab could phase a focused app launch and use part of its budget on targeted, lower-cost retention instead of a full AED 400,000 wage rise.")+
+          seg("e","Because it has AED 600,000 available, it could fund the AED 250,000 app and still hold roughly AED 350,000 for non-financial retention — better scheduling, training and recognition — which can cut turnover without a permanent annual wage commitment.")+
+          seg("c","This means BrewLab attacks both problems at once: the app targets the repeat-purchase objective directly, while cheaper retention measures protect the service that makes repeat visits worthwhile.")+
+          seg("n","The limitation is that spreading funds across two initiatives risks doing neither well — a half-built app may disappoint the 62% who wanted it, and non-financial measures may not shift turnover as much as pay would.")
+        }
+      ],
+      judge:"Overall, BrewLab should launch the loyalty app first, because it is the option most directly tied to the 15% repeat-purchase objective and it preserves more of the AED 600,000 budget than an annual AED 400,000 wage bill. This outweighs the wage rise because the wage rise helps repeat purchases only indirectly and commits the business to a heavy recurring cost. However, the judgement depends on whether 35% turnover is already damaging service so badly that customers will not return regardless of rewards — if it is, the app alone will fail. The recommendation is therefore to launch the app now, hold back around AED 350,000, track app uptake and service quality over the first few months, and fund targeted retention from the reserve if the data shows weak service is driving customers away.",
+      good:["Three fully developed PECAN chains — for, against, <em>and</em> a realistic alternative with its own limitation","Application is specific and quantified throughout (62%, AED 250k / 400k / 600k, eight shops, 15% target)","Judgement in every paragraph, and a 4Ws conclusion that decides, states what it <em>depends on</em>, and ends on a concrete recommendation"]
+    }
+  ]
+ },
+ {
+  key:"Evaluate: most effective way?", title:"Marina Fitness · premium kit?", colour:"teal", qclass:"q2",
+  ctx:"Marina Fitness is a Dubai gym chain with four branches. Membership has fallen 10% over the past year as low-cost home-workout apps have grown. The founder is considering investing AED 1 million in premium gym equipment to attract members back.",
+  stem:"Evaluate whether investing in premium equipment is the most effective way for Marina Fitness to increase membership.",
+  def:"<b>Investment (capital expenditure)</b> — spending now on long-term assets, here premium equipment, in the hope of future returns. “Most effective way” asks you to compare it against other options for attracting members.",
+  rungs:[
+    {
+      lvl:"l2", mark:"7/20",
+      title:"Answer A", sub:"One-sided — doesn't test “most effective”",
+      answer:`Investing in premium equipment is a good way for Marina Fitness to increase membership. Better equipment will attract more people because they will want to use the new machines. This means more people will join the gym and membership will go up. Home apps cannot offer big machines, so Marina Fitness will be better than them. Spending AED 1 million is worth it because it will bring in more members.`,
+      correct:"l2",
+      verdictOk:"Correct — <b>Level 2 (5–8)</b>.",
+      verdictHint:"It argues one side only and never tests whether equipment is the <em>most effective</em> option. That's <b>Level 2 (5–8)</b>.",
+      good:["Identifies a real advantage (equipment is something home apps can't replicate)","Some application to the home-app threat"],
+      ceil:["<b>One-sided</b> — no counter and no alternative, so it can't answer “most effective”","AED 1m is treated as obviously “worth it” — no payback or risk","Doesn't ask <em>why</em> members actually left (price? convenience?)"],
+      bridge:{to:"Level 3", steps:[
+        "<b>Develop the chain:</b> premium kit → a USP home apps can't match → attracts/retains members who want variety → supports a premium price.",
+        "<b>Add a real counter:</b> home apps compete on convenience and low cost, not equipment — better machines may not address why members left.",
+        "<b>Start comparing options:</b> introduce at least one alternative (classes/community, a hybrid app, pricing) so you can judge “most effective”."
+      ]}
+    },
+    {
+      lvl:"l3", mark:"11/20",
+      title:"Answer B", sub:"Balanced and applied — but no clear alternative or conditional verdict",
+      answer:`Investing in premium equipment could help Marina Fitness increase membership because it offers something home-workout apps cannot. Heavy machines, a pool and a range of equipment give members a reason to pay for a gym instead of exercising at home, creating a unique selling point. This could attract new members and persuade some who left to return, supporting a premium price across its four branches.
+
+However, AED 1 million is a large amount to spend and the payback could take a long time. Home apps compete mainly on convenience and low cost, not on equipment quality, so better machines may not address the real reason members left. If people cancelled because the gym was expensive or inconvenient, new equipment will not bring them back, and Marina Fitness could spend AED 1 million and still lose members.
+
+Overall, premium equipment could work but it is risky, so Marina Fitness should think carefully before spending the money.`,
+      correct:"l3",
+      verdictOk:"Correct — <b>Level 3 (9–14)</b>.",
+      verdictHint:"Balanced and applied, but there's no developed alternative and the ending hedges instead of deciding. That's <b>Level 3 (9–14)</b>.",
+      good:["Developed both sides with application (USP vs. convenience/price)","Correctly identifies that equipment may not address why members left","Uses the AED 1m cost as a genuine risk, not a throwaway"],
+      ceil:["<b>No alternative developed</b> — it never builds the “what else could they do” that “most effective” demands","The conclusion <b>hedges</b> (“think carefully”) rather than judging which option is most effective","Doesn't say what the decision <em>depends on</em> (e.g. why members actually left)"],
+      bridge:{to:"Level 4", steps:[
+        "<b>Build the alternative:</b> a signature in-person experience (classes, community, personal training) or a hybrid app streaming Marina's own classes — attacking convenience and price directly.",
+        "<b>Add the alternative's limit:</b> a Marina app competes with home apps on their own turf; classes need instructors (ongoing cost).",
+        "<b>Decide with the 4Ws:</b> conclude that equipment alone is <em>not</em> most effective unless the leavers' survey says so — recommend finding out why members left first."
+      ]}
+    },
+    {
+      lvl:"l4", mark:"17/20",
+      title:"Answer C", sub:"Top band — toggle the PECAN tags and read the conclusion",
+      isTop:true,
+      paras:[
+        {lab:"Paragraph 1", stag:"s-for", stagtext:"For the investment", html:
+          seg("p","Premium equipment could be an effective way to increase membership because it is the one thing a home-workout app fundamentally cannot replicate.")+
+          seg("e","A member exercising at home cannot access heavy machines, a pool or a full range of equipment, so investing here targets exactly the gap between a physical gym and a phone app.")+
+          seg("c","This means Marina could build a clear USP, giving lapsed and new members a reason to pay a premium across its four branches, which protects revenue per member rather than chasing volume alone.")+
+          seg("a","For a chain losing ground specifically to app-based rivals, differentiating on what those rivals lack is a logical defence.")+
+          seg("n","However, this only works if members actually left because they wanted better facilities — if they left for another reason, AED 1 million buys a USP nobody was asking for.")
+        },
+        {lab:"Paragraph 2", stag:"s-ag", stagtext:"The case against", html:
+          seg("p","The weakness is that home apps compete on convenience and price, not equipment quality, so premium machines may not address why the 10% actually cancelled.")+
+          seg("e","AED 1 million is a large capital outlay with a long payback, and it does nothing about the two things apps do better — working out anywhere, any time, for a low monthly fee.")+
+          seg("c","If members left for convenience or cost, new equipment will not bring them back; Marina could spend AED 1 million, keep the same members it already has, and still bleed the price-sensitive ones to apps.")+
+          seg("a","In a Dubai market where an app may cost a fraction of a gym membership, equipment competes where apps are weak while ignoring where they are strong.")+
+          seg("n","This matters most if the lost members were price-driven — in which case equipment is close to the least effective use of the money.")
+        },
+        {lab:"Paragraph 3", stag:"s-alt", stagtext:"A better alternative", html:
+          seg("p","A more effective route may be to invest in what blends the gym's strengths with the apps' convenience: a signature class-and-community offer plus a hybrid app streaming Marina's own sessions.")+
+          seg("e","This directly answers both complaints — classes and community create an experience home apps can't match, while a streaming option gives members the flexibility that pulled them away.")+
+          seg("c","Because such changes cost far less than AED 1 million up front, Marina can test what actually retains members before committing to heavy equipment, improving the return on whatever it finally spends.")+
+          seg("n","The limitation is that a Marina app meets the home-app giants on their own ground, where it has no advantage, and quality classes need skilled instructors — an ongoing cost rather than a one-off.")
+        }
+      ],
+      judge:"Overall, premium equipment is unlikely to be the <em>most</em> effective way to increase membership on its own, because it competes where home apps are weakest while ignoring the convenience and price that most likely drove the 10% away. A hybrid offer — a distinctive in-person experience plus a streaming option — is more effective because it attacks the actual cause of lost membership at lower upfront risk. This judgement depends on why members really left, which Marina does not yet know. The recommendation is therefore to survey lapsed members first, invest selectively in a signature experience and a hybrid app, and upgrade equipment only in the branches where members specifically cite facilities — rather than committing AED 1 million up front to a single bet.",
+      good:["For, against and a genuine alternative, each a developed and applied PECAN chain","Repeatedly ties back to the real question — why members left — which is what “most effective” turns on","Conclusion decides against the proposal as framed, gives a conditional (depends on why members left) and a staged recommendation"]
+    }
+  ]
+ },
+ {
+  key:"Evaluate: impact on stakeholders", title:"Al-Noor Dairy · automation", colour:"purple", qclass:"q3",
+  ctx:"Al-Noor Dairy, a UAE food manufacturer, plans to automate its packaging line, replacing 40 workers with machinery costing AED 5 million. It faces rising wage costs and pressure from large supermarket buyers to lower its prices.",
+  stem:"Evaluate the likely impact of automation on Al-Noor Dairy and its stakeholders.",
+  def:"<b>Automation</b> — replacing human labour with machinery or technology to perform tasks, aiming to raise productivity and consistency and cut long-run costs. “Stakeholders” are the groups affected: owners, employees, customers and the local community.",
+  rungs:[
+    {
+      lvl:"l2", mark:"8/20",
+      title:"Answer A", sub:"Lists impacts — chains and judgement thin",
+      answer:`Automation will impact Al-Noor Dairy because machines will do the work instead of people. This means the business can produce more products faster and more cheaply. It will impact the 40 workers because they will lose their jobs, which is bad for them. Customers might get cheaper products. The owners have to pay AED 5 million which is expensive. Overall automation has good and bad impacts on different stakeholders.`,
+      correct:"l2",
+      verdictOk:"Correct — <b>Level 2 (5–8)</b>.",
+      verdictHint:"It lists an impact per stakeholder but never develops chains or weighs them. That's <b>Level 2 (5–8)</b>.",
+      good:["Identifies several stakeholders (workers, customers, owners)","Recognises automation can raise output and cut cost"],
+      ceil:["Impacts are <b>listed, not chained</b> — no “so what” beyond one step","“Good and bad for different stakeholders” is a <b>non-judgement</b> — it doesn't weigh significance","No alternative, no sense of what the overall impact depends on"],
+      bridge:{to:"Level 3", steps:[
+        "<b>Chain the business impact:</b> automation → higher productivity + consistency → lower unit cost → able to meet supermarket price pressure → protects contracts.",
+        "<b>Develop the workforce impact:</b> 40 redundancies → severance cost + lower morale among those who remain + local reputation risk.",
+        "<b>Start to weigh:</b> which stakeholder is affected most, and over what time frame?"
+      ]}
+    },
+    {
+      lvl:"l3", mark:"12/20",
+      title:"Answer B", sub:"Developed per stakeholder — but no alternative, verdict not conditional",
+      answer:`Automation would have a significant impact on Al-Noor Dairy. Replacing 40 workers with machinery should raise productivity and produce more consistent packaging, which lowers the cost per unit. This matters because the supermarkets are pressuring Al-Noor to lower prices, so cheaper production could help it keep these important contracts and stay competitive against rivals.
+
+However, the impact on employees is severe. The 40 workers would lose their jobs, which is damaging for them and could lower the morale of the remaining staff who fear they are next. There may also be redundancy costs and damage to Al-Noor's reputation in the local community. Customers could benefit from lower prices and consistent quality, while the owners must find AED 5 million and wait for it to pay back.
+
+Overall, automation has benefits for the business and customers but serious costs for employees, so it is a difficult decision.`,
+      correct:"l3",
+      verdictOk:"Correct — <b>Level 3 (9–14)</b>.",
+      verdictHint:"Good developed chains per stakeholder, but no alternative and the ending won't commit. That's <b>Level 3 (9–14)</b>.",
+      good:["Developed chains for the business and for employees","Covers multiple stakeholders (workers, remaining staff, customers, owners, community)","Links cost-cutting to the real pressure — supermarket price demands"],
+      ceil:["<b>No alternative</b> — e.g. phased automation with retraining — so no “proposed solution” for Level 4","The conclusion <b>won't decide</b> (“a difficult decision”) and gives no conditions","Judgement is stated at the end, not <em>inside</em> each stakeholder paragraph"],
+      bridge:{to:"Level 4", steps:[
+        "<b>Add a phased alternative + its limit:</b> automate gradually and retrain/redeploy some of the 40 — softening the human impact but slowing the cost savings the supermarkets want.",
+        "<b>Judge inside each paragraph:</b> the cost saving matters most “if volumes are high enough to use the capacity”; the job losses matter most “given” local reputation and morale.",
+        "<b>Conclude with the 4Ws + recommendation:</b> net impact, who bears it, what it depends on, and a concrete way to manage the transition."
+      ]}
+    },
+    {
+      lvl:"l4", mark:"18/20",
+      title:"Answer C", sub:"Top band — toggle the PECAN tags and read the conclusion",
+      isTop:true,
+      paras:[
+        {lab:"Paragraph 1", stag:"s-for", stagtext:"Impact on the business", html:
+          seg("p","For Al-Noor Dairy as a business, the likely impact of automation is stronger competitiveness through lower, more predictable costs.")+
+          seg("e","Machinery raises productivity and produces more consistent packaging than 40 workers can, and it removes the exposure to the rising wage costs the business is facing.")+
+          seg("c","This means a lower cost per unit, which directly answers the supermarket buyers' pressure to cut prices, helping Al-Noor protect the large contracts that a food manufacturer depends on for volume.")+
+          seg("a","Against rivals who also supply these supermarkets, being able to hold or lower prices without losing margin is a decisive advantage.")+
+          seg("n","This benefit is greatest only if Al-Noor's volumes are high enough to keep the AED 5 million line busy — underused machinery becomes an expensive fixed cost rather than a saving.")
+        },
+        {lab:"Paragraph 2", stag:"s-ag", stagtext:"Impact on employees & community", html:
+          seg("p","The most severe impact falls on employees, and through them on the owners and the local community.")+
+          seg("e","Forty workers would be made redundant, which carries direct severance costs and can sharply lower the morale and loyalty of the staff who remain and fear they are next.")+
+          seg("c","This means productivity gains could be partly offset by disengagement, and a dairy known locally for cutting 40 jobs may suffer reputational damage that affects its standing with UAE consumers and community buyers.")+
+          seg("a","For a food brand where trust matters, being seen to put machines before a local workforce is a real commercial risk, not only an ethical one.")+
+          seg("n","How serious this is depends on the local labour market and how visibly the redundancies are handled — quiet redeployment damages far less than public lay-offs.")
+        },
+        {lab:"Paragraph 3", stag:"s-alt", stagtext:"A phased alternative", html:
+          seg("p","Rather than replacing all 40 roles at once, Al-Noor could phase the automation and retrain or redeploy some workers into machine-operation and quality roles.")+
+          seg("e","Spreading the AED 5 million over stages lets the business prove the productivity gains before committing fully, while retraining keeps experienced staff and protects its local reputation.")+
+          seg("c","This means Al-Noor still moves toward the lower costs the supermarkets demand, but reduces the severance bill, the morale hit and the reputational risk of a single large lay-off.")+
+          seg("n","The limitation is that phasing delivers the cost savings more slowly, which may not satisfy supermarket price pressure quickly enough, and not every packing worker can be retrained for a technical role.")
+        }
+      ],
+      judge:"Overall, automation is likely to have a net positive impact on Al-Noor Dairy as a business and on its customers — lower, steadier costs that protect price-sensitive supermarket contracts — but a clearly negative short-term impact on the 40 employees affected and a reputational risk to the owners. Whether the move is worthwhile depends above all on whether demand volumes are high enough to use the new capacity, and on how well the workforce transition is managed. The recommendation is therefore to automate, but to phase it with retraining and redeployment where possible: this captures most of the competitiveness gain the supermarkets require while softening the stakeholder impact that could otherwise damage morale and the brand.",
+      good:["Stakeholder impacts built as developed PECAN chains, not a list, with a judgement in each","Weighs business/customer gains against employee and reputational costs, then resolves them","4Ws conclusion that states the net impact, the key condition (volume + transition), and a phased recommendation"]
+    }
+  ]
+ }
+];
+
+/* ============ RENDER ============ */
+const lvlWrap = document.querySelector('.levels');
+LEVELS_DESC.forEach(L=>{
+  const d=document.createElement('div');
+  d.style.cssText=`border-radius:12px;padding:12px 13px;color:#fff;background:${L.c}`;
+  d.innerHTML=`<div style="font-size:.72rem;font-weight:700;opacity:.9;letter-spacing:.05em">${L.mk}</div>
+    <div style="font-size:1.05rem;font-weight:800;margin:1px 0 4px">${L.nm}</div>
+    <p style="margin:0;font-size:.8rem;line-height:1.4;color:rgba(255,255,255,.95)">${L.p}</p>`;
+  lvlWrap.appendChild(d);
+});
+
+const tabsEl = document.getElementById('tabs');
+const panelsEl = document.getElementById('panels');
+
+DATA.forEach((d,i)=>{
+  const tab = document.createElement('button');
+  tab.className = 'tab ta'+(i+1)+(i===0?' active':'');
+  tab.innerHTML = `<div class="k">Type ${i+1} · ${d.key}</div><div class="ti">${d.title}</div>`;
+  tab.onclick = ()=>select(i);
+  tabsEl.appendChild(tab);
+
+  const panel = document.createElement('div');
+  panel.className = 'panel'+(i===0?' active':'');
+  panel.appendChild(buildQuestion(d));
+  panelsEl.appendChild(panel);
+});
+
+function select(i){
+  document.querySelectorAll('.tab').forEach((t,x)=>t.classList.toggle('active',x===i));
+  document.querySelectorAll('.panel').forEach((p,x)=>p.classList.toggle('active',x===i));
+  window.scrollTo({top:tabsEl.offsetTop-10,behavior:'smooth'});
+}
+
+function buildQuestion(d){
+  const wrap = document.createElement('div');
+  wrap.className = 'qcard '+d.qclass;
+  wrap.innerHTML = `
+    <div class="ctx">${d.ctx}</div>
+    <div class="qstem">${d.stem}<span class="marks">20 marks</span></div>
+    <div class="defbox"><div class="lab">Open with the key term</div><p>${d.def}</p></div>
+    <div class="ladder">
+      <div class="ladder-h"><h3>Three answers, one question</h3><span>Mark each one, then build it up a level.</span></div>
+    </div>`;
+  const ladder = wrap.querySelector('.ladder');
+  d.rungs.forEach(r=> ladder.appendChild(buildRung(r)));
+  return wrap;
+}
+
+function buildRung(r){
+  const rung = document.createElement('div');
+  rung.className = 'rung';
+  const markLabel = {l2:"Level 2",l3:"Level 3",l4:"Level 4"}[r.lvl];
+  rung.innerHTML = `
+    <div class="rung-top">
+      <span class="chip ${r.lvl}">${markLabel} · ${r.mark}</span>
+      <div class="rt">${r.title}<small>${r.sub}</small></div>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="rung-body"></div>`;
+  rung.querySelector('.rung-top').onclick = ()=> rung.classList.toggle('open');
+  const body = rung.querySelector('.rung-body');
+
+  if(r.isTop){ body.appendChild(buildTop(r)); }
+  else { body.appendChild(buildStandard(r)); }
+  return rung;
+}
+
+/* standard L2/L3 rung: answer + mark-it + feedback + bridge */
+function buildStandard(r){
+  const frag = document.createElement('div');
+  const ans = document.createElement('div');
+  ans.className='answer plain';
+  // preserve paragraph breaks in longer essays
+  r.answer.split(/\n\n+/).forEach((para,idx)=>{
+    const p=document.createElement('p');
+    p.style.margin = idx===0 ? '0 0 10px' : '0 0 10px';
+    p.textContent=para;
+    ans.appendChild(p);
+  });
+  ans.lastChild.style.margin='0';
+  frag.appendChild(ans);
+
+  // mark-it
+  const mk = document.createElement('div');
+  mk.className='markit';
+  mk.innerHTML = `<div class="q">You're the examiner. What level is this answer?</div>`;
+  const opts = document.createElement('div'); opts.className='opts';
+  BANDS.forEach(b=>{
+    const o=document.createElement('button'); o.className='opt';
+    o.innerHTML=`${b.t}<small>${b.m} marks</small>`;
+    o.onclick=()=>markAnswer(o,opts,r,verdict);
+    opts.appendChild(o);
+  });
+  mk.appendChild(opts);
+  const verdict=document.createElement('div'); verdict.className='verdict';
+  mk.appendChild(verdict);
+  frag.appendChild(mk);
+
+  // feedback
+  const fb=document.createElement('div'); fb.className='fb';
+  fb.innerHTML=`
+    <div class="box good"><h4>${check()} What it does well</h4><ul>${r.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="box ceil"><h4>${cap()} Why it stops here</h4><ul>${r.ceil.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  frag.appendChild(fb);
+
+  // bridge
+  frag.appendChild(buildBridge(r.bridge));
+  return frag;
+}
+
+function markAnswer(chosen,opts,r,verdict){
+  [...opts.children].forEach(o=>{o.classList.add('dim');o.onclick=null;});
+  [...opts.children].forEach((o,idx)=>{
+    const bid = BANDS[idx].id;
+    if(bid===r.correct){o.classList.remove('dim');o.classList.add('correct');}
+  });
+  const chosenIdx=[...opts.children].indexOf(chosen);
+  const chosenId=BANDS[chosenIdx].id;
+  if(chosenId===r.correct){
+    verdict.className='verdict ok show';
+    verdict.innerHTML = r.verdictOk+" The band is highlighted below — see what lifts it higher.";
+  } else {
+    chosen.classList.remove('dim'); chosen.classList.add('wrong');
+    verdict.className='verdict no show';
+    verdict.innerHTML = r.verdictHint;
+  }
+}
+
+function buildBridge(b){
+  const el=document.createElement('div'); el.className='develop';
+  el.innerHTML=`<div class="dh"><span class="arrow">DEVELOP &rarr;</span> How a student moves this to ${b.to}</div>
+    <ol>${b.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+  return el;
+}
+
+/* top-band rung: PECAN toggle + annotated paragraphs + judgement + why-top */
+function buildTop(r){
+  const frag=document.createElement('div');
+
+  const bar=document.createElement('div'); bar.className='pecan-toolbar';
+  bar.innerHTML=`<div class="toggle"><span class="switch"></span> Show PECAN tags</div>
+    <span style="font-size:.84rem;color:var(--muted)">Highlight how each sentence does a job: Point · Explain · Chain · Apply · Now judge.</span>`;
+  frag.appendChild(bar);
+
+  const ans=document.createElement('div'); ans.className='answer';
+  r.paras.forEach(p=>{
+    const lab=document.createElement('div'); lab.className='para-lab';
+    lab.innerHTML = `${p.lab}${p.stag?`<span class="stag ${p.stag}">${p.stagtext}</span>`:''}`;
+    ans.appendChild(lab);
+    const para=document.createElement('p'); para.style.margin='0 0 2px'; para.innerHTML=p.html;
+    ans.appendChild(para);
+  });
+  frag.appendChild(ans);
+
+  const tgl=bar.querySelector('.toggle');
+  tgl.onclick=()=>{tgl.classList.toggle('on');ans.classList.toggle('hl');};
+
+  const j=document.createElement('div'); j.className='judge';
+  j.innerHTML=`<div class="jl">Supported conclusion · the 4Ws + recommendation</div><p>${r.judge}</p>`;
+  frag.appendChild(j);
+
+  const fb=document.createElement('div'); fb.className='fb'; fb.style.gridTemplateColumns='1fr';
+  fb.innerHTML=`<div class="box good"><h4>${check()} Why this reaches the top band</h4><ul>${r.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  frag.appendChild(fb);
+
+  const note=document.createElement('div'); note.className='topnote';
+  note.innerHTML=`<b>The rule:</b> Level 4 needs judgement <b>throughout</b> and a conclusion that <b>decides and recommends</b>. For &rarr; Against &rarr; Alternative &rarr; <b>Now judge</b> &rarr; Conclude with the 4Ws.`;
+  frag.appendChild(note);
+  return frag;
+}
+
+function check(){return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3d6b22" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>`;}
+function cap(){return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#b86a12" stroke-width="2.5"><path d="M12 8v5M12 16v.01"/><circle cx="12" cy="12" r="9"/></svg>`;}
+</script>
+</body>
+</html>

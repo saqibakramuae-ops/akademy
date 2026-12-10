@@ -897,6 +897,7 @@ function goHome(){
       <div class="hstat"><div class="n">${ov.pct}<span class="u">%</span></div><div class="l">Overall progress</div></div>
     </div></div>`;
   html+=`<a class="rev-trend" href="predicted.html" target="_blank" rel="noopener" style="margin:18px 0 6px"><span class="rt-ic">📝</span><span class="rt-main"><span class="rt-badge">NEW · PREDICTED PAPERS · JAN 2027</span><span class="rt-title">Predicted Papers (January 2027) — all units in one place</span><span class="rt-sub">Full predicted practice papers for Units 1–4: question paper, source booklet and mark scheme with A–A* model answers. Built to mirror the live Pearson format, with level bands matching the current mark schemes.</span></span><span class="rt-go">Open ↗</span></a>`;
+  html+=`<a class="rev-trend" href="mark-labs.html" target="_blank" rel="noopener" style="margin:6px 0 6px"><span class="rt-ic">✍️</span><span class="rt-main"><span class="rt-badge">NEW · THE MARK LABS · EXAM SKILLS</span><span class="rt-title">The Mark Labs — grade 8, 10 &amp; 20-mark answers yourself</span><span class="rt-sub">Interactive technique labs for Discuss (8), Assess (10) and Evaluate (20): mark real-style answers against the level, see what holds each one back, then rebuild it a band higher and toggle the PECAN tags on the top-band model.</span></span><span class="rt-go">Open ↗</span></a>`;
   html+=`<div class="section-head"><span class="code">IAL</span><h2>Your courses</h2></div>
     <p class="sub-sub">Pearson Edexcel International Advanced Level Business &amp; Economics. Choose a unit to begin.</p><div class="grid">`;
   (window.UNITS||[]).forEach(u=>{const st=unitStats(u.id),live=st.live>0;
@@ -1083,7 +1084,7 @@ function openExamSkills(i){
   <div class="papers-hero"><div class="eyebrow">Pearson Edexcel IAL Business · answer technique</div>
     <h1>Exam skills</h1>
     <p>How to tackle every mark tariff — from a 2-mark definition to a 20-mark evaluation. Each guide shows the method, a worked example built up to full marks, and practice questions with model answers. Based on Mr&nbsp;Akram's teaching worksheets; published exams use their own Pearson mark schemes.</p>
-    <p style="margin-top:10px"><a class="hbtn" style="display:inline-block;text-decoration:none;cursor:pointer" onclick="openA2A()">&#127942; Ready to aim higher? Go from A to A* &rarr;</a></p></div>`;
+    <p style="margin-top:10px"><a class="hbtn" style="display:inline-block;text-decoration:none;cursor:pointer" onclick="openA2A()">&#127942; Ready to aim higher? Go from A to A* &rarr;</a> <a class="hbtn" style="display:inline-block;text-decoration:none;cursor:pointer;margin-left:8px" href="mark-labs.html" target="_blank" rel="noopener">&#9999;&#65039; Open the interactive Mark Labs &rarr;</a></p></div>`;
   if(window.EXAM_SKILLS_GUIDE){const G=window.EXAM_SKILLS_GUIDE;h+=`<div class="es-guide"><div class="es-dls">`;
     if(G.pdf)h+=`<a class="es-dl" href="${G.pdf.file}" target="_blank" rel="noopener"><span class="di">📘</span><span class="dt"><b>${G.pdf.label}</b><span>${G.pdf.meta||''}</span></span><span class="dd">Download ↓</span></a>`;
     if(G.docx)h+=`<a class="es-dl" href="${G.docx.file}" target="_blank" rel="noopener"><span class="di">📝</span><span class="dt"><b>${G.docx.label}</b><span>${G.docx.meta||''}</span></span><span class="dd">Download ↓</span></a>`;
