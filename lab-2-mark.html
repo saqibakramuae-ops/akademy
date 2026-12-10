@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 2-Mark Lab · IAL Business · Define</title>
+<style>
+  :root{
+    --navy:#13294b; --navy2:#1c3a63; --blue:#1b75bb; --blue-tint:#e8f1fa;
+    --teal:#159a9c; --teal-tint:#e2f4f4; --orange:#ef8e2c; --orange-tint:#fdf0e0;
+    --green:#5fa33a; --green-tint:#eaf4e2; --purple:#7b3fa0; --purple-tint:#f1e9f7;
+    --red:#c0392b; --red-tint:#fbe9e7;
+    --ink:#1f2a37; --muted:#5b6876; --line:#e4e8ee; --paper:#ffffff; --bg:#f4f6f9;
+    --shadow:0 1px 3px rgba(19,41,75,.08),0 8px 24px rgba(19,41,75,.06); --radius:14px;
+  }
+  *{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px 80px}
+  header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:0 0 22px 22px;padding:30px 22px 26px;position:relative;overflow:hidden}
+  header.top::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--navy) 0 25%,var(--blue) 25% 50%,var(--teal) 50% 75%,var(--orange) 75% 100%)}
+  .wrap-h{max-width:1000px;margin:0 auto}
+  .brandrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9fc2e6;font-weight:700}
+  .brandrow .dot{width:5px;height:5px;border-radius:50%;background:#9fc2e6;opacity:.6}
+  header.top h1{margin:.35em 0 .15em;font-size:2rem;line-height:1.08;letter-spacing:-.01em}
+  header.top h1 b{color:var(--orange);font-weight:800}
+  header.top p.sub{margin:0;color:#cfe0f1;font-size:1.02rem;max-width:660px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:600;color:#eaf2fb}
+  .block{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-top:18px}
+  .eyebrow{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--teal);margin:0 0 4px}
+  h2.sec{margin:0 0 12px;font-size:1.3rem;letter-spacing:-.01em;color:var(--navy)}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+  .how .step{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfe}
+  .how .step .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.85rem;margin-bottom:8px}
+  .how .step h3{margin:0 0 3px;font-size:1rem;color:var(--navy)}
+  .how .step p{margin:0;font-size:.86rem;color:var(--muted)}
+  .how .s1 .n{background:var(--blue)} .how .s2 .n{background:var(--orange)} .how .s3 .n{background:var(--green)}
+  .ao{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin-top:6px}
+  .aocard{border-radius:12px;padding:13px 14px;color:#fff}
+  .aocard .mk{font-size:.72rem;font-weight:700;opacity:.92;letter-spacing:.05em}
+  .aocard .nm{font-size:1.05rem;font-weight:800;margin:1px 0 4px}
+  .aocard p{margin:0;font-size:.8rem;line-height:1.4;color:rgba(255,255,255,.95)}
+  .ao-k{background:var(--blue)} .ao-d{background:var(--teal)}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .lg{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:.84rem;flex:1 1 220px;background:#fbfcfe}
+  .lg .tag{width:30px;height:24px;border-radius:7px;color:#fff;font-weight:800;display:grid;place-items:center;flex:none;font-size:.72rem}
+  .lg b{color:var(--navy)} .lg span{color:var(--muted)}
+  .tg-k{background:var(--blue)} .tg-d{background:var(--teal)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+  .tab{flex:1 1 220px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px 12px 0 0;padding:13px 15px;cursor:pointer;transition:.15s;border-bottom:3px solid transparent}
+  .tab .k{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+  .tab .ti{font-size:1rem;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.2}
+  .tab:hover{background:#fbfcfe}
+  .tab.active{border-color:var(--line);border-bottom-color:var(--blue);background:var(--blue-tint)}
+  .tab.active .k{color:var(--blue)}
+  .tab.active.ta2{border-bottom-color:var(--teal);background:var(--teal-tint)} .tab.active.ta2 .k{color:var(--teal)}
+  .tab.active.ta3{border-bottom-color:var(--purple);background:var(--purple-tint)} .tab.active.ta3 .k{color:var(--purple)}
+  .panel{display:none} .panel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .qcard{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+  .qcard.q2{border-top-color:var(--teal)} .qcard.q3{border-top-color:var(--purple)}
+  .ctx{font-size:.92rem;color:var(--muted);background:#f7f9fc;border-left:3px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0;margin:2px 0 14px}
+  .qstem{font-size:1.18rem;font-weight:700;color:var(--navy);line-height:1.35}
+  .qstem .marks{display:inline-block;background:var(--navy);color:#fff;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:7px;margin-left:6px;vertical-align:middle}
+  .defbox{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:12px 14px;background:#fffdf8}
+  .defbox .lab{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--orange);margin-bottom:3px}
+  .defbox p{margin:0;font-size:.92rem}
+  .ladder{margin-top:20px}
+  .ladder-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .ladder-h h3{margin:0;font-size:1.08rem;color:var(--navy)}
+  .ladder-h span{font-size:.86rem;color:var(--muted)}
+  .rung{border:1px solid var(--line);border-radius:12px;margin-top:12px;overflow:hidden}
+  .rung-top{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;background:#fbfcfe;transition:.15s}
+  .rung-top:hover{background:#f3f6fb}
+  .chip{font-size:.72rem;font-weight:800;color:#fff;padding:3px 9px;border-radius:999px;flex:none}
+  .chip.part{background:var(--orange)} .chip.full{background:var(--green)}
+  .rung-top .rt{font-weight:700;color:var(--navy);flex:1;font-size:.98rem}
+  .rung-top .rt small{display:block;font-weight:500;color:var(--muted);font-size:.82rem}
+  .chev{transition:.2s;color:var(--muted);flex:none}
+  .rung.open .chev{transform:rotate(180deg)}
+  .rung-body{display:none;padding:0 16px 18px}
+  .rung.open .rung-body{display:block}
+  .answer{font-size:1rem;line-height:1.7;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:8px 0 2px}
+  .answer.plain{color:#33404f}
+  .markit{margin:16px 0 4px;border:1px solid var(--line);border-radius:10px;padding:14px;background:#f7f9fc}
+  .markit .q{font-weight:700;color:var(--navy);font-size:.95rem;margin-bottom:10px}
+  .opts{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+  .opt{border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px 6px;cursor:pointer;text-align:center;font-weight:800;color:var(--navy);transition:.12s;font-size:1.05rem}
+  .opt small{display:block;font-weight:600;color:var(--muted);font-size:.68rem;margin-top:1px}
+  .opt:hover{border-color:var(--blue);background:var(--blue-tint)}
+  .opt.correct{background:var(--green);border-color:var(--green);color:#fff}.opt.correct small{color:rgba(255,255,255,.85)}
+  .opt.wrong{background:var(--red-tint);border-color:var(--red);color:var(--red)}
+  .opt.dim{opacity:.5}
+  .verdict{display:none;margin-top:12px;border-radius:9px;padding:11px 13px;font-size:.9rem}
+  .verdict.show{display:block;animation:fade .2s}
+  .verdict.ok{background:var(--green-tint);border:1px solid #cfe6bd;color:#355e1f}
+  .verdict.no{background:var(--red-tint);border:1px solid #f3c6c0;color:#8a2a1e}
+  .fb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .fb .box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .fb .box h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+  .fb .box ul{margin:0;padding-left:18px}
+  .fb .box li{font-size:.88rem;margin-bottom:4px}
+  .fb .good{background:var(--green-tint);border-color:#d5e8c6} .fb .good h4{color:#3d6b22}
+  .fb .ceil{background:var(--orange-tint);border-color:#f6ddbd} .fb .ceil h4{color:#b86a12}
+  .ico{width:18px;height:18px;flex:none}
+  .develop{margin-top:14px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;background:var(--teal-tint);padding:13px 16px}
+  .develop .dh{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--teal);font-size:.95rem;margin-bottom:6px}
+  .develop .dh .arrow{background:var(--teal);color:#fff;font-size:.72rem;padding:2px 8px;border-radius:999px;font-weight:700}
+  .develop ol{margin:4px 0 0;padding-left:20px}
+  .develop li{font-size:.9rem;margin-bottom:5px}
+  .develop li b{color:var(--navy)}
+  .pecan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+  .toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--navy);user-select:none}
+  .switch{width:42px;height:24px;background:#cdd6e0;border-radius:999px;position:relative;transition:.2s;flex:none}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .toggle.on .switch{background:var(--teal)} .toggle.on .switch::after{transform:translateX(18px)}
+  .seg{padding:1px 2px;border-radius:4px}
+  .answer.hl .s-k{background:rgba(27,117,187,.14)} .answer.hl .s-d{background:rgba(21,154,156,.18)}
+  .taginl{display:none;font-size:.6rem;font-weight:800;vertical-align:super;padding:0 3px;border-radius:3px;color:#fff;margin-right:1px}
+  .answer.hl .taginl{display:inline}
+  .taginl.s-k{background:var(--blue)}.taginl.s-d{background:var(--teal)}
+  .breakdown{margin-top:12px;background:var(--blue-tint);border:1px solid #cfe0f1;border-radius:10px;padding:13px 15px}
+  .breakdown .bl{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--blue);margin-bottom:6px}
+  .breakdown ul{margin:0;padding-left:0;list-style:none}
+  .breakdown li{font-size:.9rem;margin-bottom:5px;display:flex;gap:8px;align-items:baseline}
+  .breakdown .mk{font-size:.66rem;font-weight:800;color:#fff;padding:1px 6px;border-radius:5px;flex:none}
+  .mk.k{background:var(--blue)}.mk.d{background:var(--teal)}
+  .topnote{background:var(--navy);color:#fff;border-radius:10px;padding:11px 15px;margin-top:14px;font-size:.9rem}
+  .topnote b{color:var(--orange)}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+  @media(max-width:720px){header.top h1{font-size:1.6rem}.how{grid-template-columns:1fr}.ao{grid-template-columns:1fr}.fb{grid-template-columns:1fr}.tab{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap-h">
+    <a href="mark-labs.html" style="display:inline-flex;align-items:center;gap:6px;color:#9fc2e6;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:12px">← All Mark Labs</a>
+    <div class="brandrow"><span>Mr Akram</span><span class="dot"></span><span>Pearson Edexcel IAL Business</span></div>
+    <h1>The <b>2-Mark Lab</b></h1>
+    <p class="sub">Two marks, two jobs. A definition earns one mark for the core meaning and one for the feature that makes the term <em>different</em>. Grade the answer, then see the mark that students miss.</p>
+    <div class="pills">
+      <span class="pill">Command word · Define · 2 marks</span>
+      <span class="pill">3 terms</span>
+      <span class="pill">The two-point rule</span>
+      <span class="pill">Point-marked: K1 · Dev1</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="block">
+    <p class="eyebrow">How this works</p>
+    <h2 class="sec">Don't just read the answers — award the marks</h2>
+    <div class="how">
+      <div class="step s1"><div class="n">1</div><h3>Read &amp; mark</h3><p>Read each definition and decide: 0, 1 or 2 marks — before you reveal it.</p></div>
+      <div class="step s2"><div class="n">2</div><h3>Spot the gap</h3><p>Most lost marks are the same: the <em>distinguishing feature</em> is missing.</p></div>
+      <div class="step s3"><div class="n">3</div><h3>Complete it</h3><p>Use the bridge to add the missing half, then toggle the K/Dev tags.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">How the 2 marks are awarded</p>
+    <h2 class="sec">The two-point rule: one meaning, one feature</h2>
+    <div class="ao">
+      <div class="aocard ao-k"><div class="mk">1 MARK</div><div class="nm">Knowledge</div><p>The core meaning of the term — what it fundamentally is.</p></div>
+      <div class="aocard ao-d"><div class="mk">1 MARK</div><div class="nm">Development</div><p>The distinguishing feature that separates it from a similar term.</p></div>
+    </div>
+    <div class="topnote">A definition is <b>not</b> made better by making it longer, and it does <b>not</b> need an example. The second mark is the feature that makes the term <b>different</b> from a close cousin — where the authority sits, who reports to whom, over what period.</div>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">The two jobs</p>
+    <h2 class="sec">Tag the job each part does</h2>
+    <div class="legend">
+      <div class="lg"><span class="tag tg-k">K</span><div><b>Knowledge</b> <span>— the core meaning</span></div></div>
+      <div class="lg"><span class="tag tg-d">D</span><div><b>Development</b> <span>— the distinguishing feature</span></div></div>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+
+  <footer>
+    Mr Akram · IAL Business Exam Skills · The 2-Mark Lab · 2026–27<br>
+    AO splits follow Pearson Edexcel IAL Business point-marking (Knowledge 1, Development 1). Some 2-mark questions are calculations and work differently.
+  </footer>
+</div>
+
+<script>
+const MAX=2;
+function seg(tag,text){return `<span class="taginl s-${tag}">${tag==='k'?'K':'D'}</span><span class="seg s-${tag}">${text}</span> `;}
+
+const DATA=[
+ {
+  key:"Define the term", title:"Decentralisation", colour:"blue", qclass:"q1",
+  ctx:"Watch the trap: both centralised and decentralised businesses make decisions — so a definition that only mentions “decision-making” earns the knowledge mark but not the development mark. The second mark is for saying where the authority sits.",
+  stem:"Define the term decentralisation.",
+  def:"<b>Define</b> — give the core meaning (1 mark) and the distinguishing feature that separates it from a similar term (1 mark). No example or application is needed.",
+  rungs:[
+    {chip:"part", mk:"1/2", title:"Answer A", sub:"The idea is there — the feature is missing",
+     answer:`Decentralisation is when decisions are made in a business.`,
+     correctN:1, options:[0,1,2],
+     good:["Identifies that decentralisation is about decision-making — <b>Knowledge 1</b>"],
+     ceil:["This would describe almost any business — a centralised firm makes decisions too","The <b>distinguishing feature</b> is missing: <em>where</em> the authority to decide sits","So it earns the knowledge mark only — <b>1/2</b>"],
+     bridge:{to:"2/2", steps:[
+       "<b>Add the feature:</b> decision-making authority is <em>delegated</em>.",
+       "<b>Say the direction:</b> from senior management down to lower levels of the hierarchy.",
+       "<b>Check the contrast:</b> that's exactly what centralisation is <em>not</em> — which proves the feature is doing its job."
+     ]}
+    },
+    {chip:"full", mk:"2/2", title:"Answer B", sub:"Full marks — toggle the K/Dev tags",
+     isFull:true,
+     para:
+       seg("k","Decentralisation is the delegation of decision-making authority")+
+       seg("d","from senior management to lower levels of the organisational hierarchy."),
+     breakdown:[
+       {mk:"k", t:"Knowledge — the core meaning: decision-making authority is handed on."},
+       {mk:"d", t:"Development — the distinguishing feature: it moves from senior management down the hierarchy."}
+     ],
+     good:["Precise core meaning (delegation of decision-making authority)","The feature pins down what makes it <em>decentralisation</em> — the downward direction of authority","No padding and no example — exactly what a 2-mark definition needs"]
+    }
+  ]
+ },
+ {
+  key:"Define the term", title:"Labour turnover", colour:"teal", qclass:"q2",
+  ctx:"Watch the trap: “employees leaving” describes any business. The development mark comes from measuring it as a proportion over a period — not just a count.",
+  stem:"Define the term labour turnover.",
+  def:"<b>Define</b> — the core meaning (1 mark) plus the feature that makes it a <em>measure</em>, not a count (1 mark).",
+  rungs:[
+    {chip:"part", mk:"1/2", title:"Answer A", sub:"A count, not a measure",
+     answer:`Labour turnover is the number of employees who leave a business.`,
+     correctN:1, options:[0,1,2],
+     good:["Correctly links the term to employees leaving — <b>Knowledge 1</b>"],
+     ceil:["It describes a raw <b>count</b>, but labour turnover is a <em>rate</em>","The feature missing is that it's a <b>proportion</b> of the workforce, over a <b>period</b>","So it earns <b>1/2</b>"],
+     bridge:{to:"2/2", steps:[
+       "<b>Change “number” to “proportion”:</b> the share of the workforce leaving.",
+       "<b>Add the time frame:</b> over a given period, usually a year.",
+       "<b>Express it as a %:</b> as a percentage of the average workforce."
+     ]}
+    },
+    {chip:"full", mk:"2/2", title:"Answer B", sub:"Full marks — toggle the K/Dev tags",
+     isFull:true,
+     para:
+       seg("k","Labour turnover measures the proportion of employees who leave a business")+
+       seg("d","over a given period, usually expressed as a percentage of the average workforce."),
+     breakdown:[
+       {mk:"k", t:"Knowledge — the core meaning: a measure of employees leaving."},
+       {mk:"d", t:"Development — the feature that makes it a rate: a proportion, over a period, as a %."}
+     ],
+     good:["“Proportion” (not “number”) already lifts it from a count to a measure","The time frame and percentage complete the distinguishing feature","Precise and complete without an example"]
+    }
+  ]
+ },
+ {
+  key:"Define the term", title:"Span of control", colour:"purple", qclass:"q3",
+  ctx:"Watch the trap: “the employees under a manager” is close but loose. The development mark is for report directly — not everyone further down the structure.",
+  stem:"Define the term span of control.",
+  def:"<b>Define</b> — the core meaning (1 mark) and the precise feature that separates it from the whole chain below a manager (1 mark).",
+  rungs:[
+    {chip:"part", mk:"1/2", title:"Answer A", sub:"Close — but too loose",
+     answer:`Span of control is the number of employees a manager is in charge of.`,
+     correctN:1, options:[0,1,2],
+     good:["Gets the core idea — a number of employees linked to a manager — <b>Knowledge 1</b>"],
+     ceil:["“In charge of” is too loose — a manager is ultimately in charge of everyone below them","The feature missing is that these employees <b>report directly</b> to that manager","So it earns <b>1/2</b>"],
+     bridge:{to:"2/2", steps:[
+       "<b>Tighten “in charge of”:</b> to <em>report directly to</em>.",
+       "<b>Exclude the rest of the chain:</b> not everyone below them, only the direct reports.",
+       "<b>Name one manager:</b> a particular manager, to keep it precise."
+     ]}
+    },
+    {chip:"full", mk:"2/2", title:"Answer B", sub:"Full marks — toggle the K/Dev tags",
+     isFull:true,
+     para:
+       seg("k","Span of control is the number of employees")+
+       seg("d","who report directly to a particular manager."),
+     breakdown:[
+       {mk:"k", t:"Knowledge — the core meaning: a number of employees."},
+       {mk:"d", t:"Development — the precise feature: they report directly to one manager."}
+     ],
+     good:["Short and exact — a number of employees","“Report directly” is the feature that separates span of control from the whole hierarchy below","Names a particular manager, so there's no ambiguity"]
+    }
+  ]
+ }
+];
+
+const tabsEl=document.getElementById('tabs'), panelsEl=document.getElementById('panels');
+DATA.forEach((d,i)=>{
+  const tab=document.createElement('button');
+  tab.className='tab ta'+(i+1)+(i===0?' active':'');
+  tab.innerHTML=`<div class="k">Type ${i+1} · ${d.key}</div><div class="ti">${d.title}</div>`;
+  tab.onclick=()=>select(i); tabsEl.appendChild(tab);
+  const panel=document.createElement('div'); panel.className='panel'+(i===0?' active':'');
+  panel.appendChild(buildQuestion(d)); panelsEl.appendChild(panel);
+});
+function select(i){
+  document.querySelectorAll('.tab').forEach((t,x)=>t.classList.toggle('active',x===i));
+  document.querySelectorAll('.panel').forEach((p,x)=>p.classList.toggle('active',x===i));
+  window.scrollTo({top:tabsEl.offsetTop-10,behavior:'smooth'});
+}
+function buildQuestion(d){
+  const wrap=document.createElement('div'); wrap.className='qcard '+d.qclass;
+  wrap.innerHTML=`<div class="ctx">${d.ctx}</div>
+    <div class="qstem">${d.stem}<span class="marks">2 marks</span></div>
+    <div class="defbox"><div class="lab">What the command word wants</div><p>${d.def}</p></div>
+    <div class="ladder"><div class="ladder-h"><h3>Two answers, one term</h3><span>Award the marks, then complete the definition.</span></div></div>`;
+  const ladder=wrap.querySelector('.ladder');
+  d.rungs.forEach(r=>ladder.appendChild(buildRung(r)));
+  return wrap;
+}
+function buildRung(r){
+  const rung=document.createElement('div'); rung.className='rung';
+  rung.innerHTML=`<div class="rung-top">
+      <span class="chip ${r.chip}">${r.mk}</span>
+      <div class="rt">${r.title}<small>${r.sub}</small></div>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div><div class="rung-body"></div>`;
+  rung.querySelector('.rung-top').onclick=()=>rung.classList.toggle('open');
+  const body=rung.querySelector('.rung-body');
+  body.appendChild(r.isFull?buildFull(r):buildStandard(r));
+  return rung;
+}
+function buildStandard(r){
+  const frag=document.createElement('div');
+  const ans=document.createElement('div'); ans.className='answer plain'; ans.textContent=r.answer;
+  frag.appendChild(ans);
+  const mk=document.createElement('div'); mk.className='markit';
+  mk.innerHTML=`<div class="q">You're the examiner. How many of the ${MAX} marks?</div>`;
+  const opts=document.createElement('div'); opts.className='opts';
+  r.options.forEach(n=>{const o=document.createElement('button');o.className='opt';o.innerHTML=`${n}<small>/ ${MAX}</small>`;o.onclick=()=>markIt(o,opts,r,verdict);opts.appendChild(o);});
+  mk.appendChild(opts);
+  const verdict=document.createElement('div'); verdict.className='verdict'; mk.appendChild(verdict);
+  frag.appendChild(mk);
+  const fb=document.createElement('div'); fb.className='fb';
+  fb.innerHTML=`<div class="box good"><h4>${check()} Marks it earns</h4><ul>${r.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="box ceil"><h4>${cap()} Marks it misses</h4><ul>${r.ceil.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  frag.appendChild(fb);
+  frag.appendChild(buildBridge(r.bridge));
+  return frag;
+}
+function markIt(chosen,opts,r,verdict){
+  [...opts.children].forEach(o=>{o.classList.add('dim');o.onclick=null;});
+  [...opts.children].forEach(o=>{if(parseInt(o.textContent)===r.correctN){o.classList.remove('dim');o.classList.add('correct');}});
+  if(parseInt(chosen.textContent)===r.correctN){
+    verdict.className='verdict ok show';
+    verdict.innerHTML=`Correct — <b>${r.correctN}/${MAX}</b>. See the breakdown below, then complete it.`;
+  }else{
+    chosen.classList.remove('dim'); chosen.classList.add('wrong');
+    verdict.className='verdict no show';
+    verdict.innerHTML=`Not quite — this one earns <b>${r.correctN}/${MAX}</b>. The correct mark is highlighted; the breakdown shows why.`;
+  }
+}
+function buildBridge(b){
+  const el=document.createElement('div'); el.className='develop';
+  el.innerHTML=`<div class="dh"><span class="arrow">DEVELOP &rarr;</span> How to reach ${b.to}</div><ol>${b.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+  return el;
+}
+function buildFull(r){
+  const frag=document.createElement('div');
+  const bar=document.createElement('div'); bar.className='pecan-toolbar';
+  bar.innerHTML=`<div class="toggle"><span class="switch"></span> Show K/Dev tags</div>
+    <span style="font-size:.84rem;color:var(--muted)">Highlight the two jobs: Knowledge · Development.</span>`;
+  frag.appendChild(bar);
+  const ans=document.createElement('div'); ans.className='answer'; ans.innerHTML=`<p style="margin:0">${r.para}</p>`;
+  frag.appendChild(ans);
+  const tgl=bar.querySelector('.toggle'); tgl.onclick=()=>{tgl.classList.toggle('on');ans.classList.toggle('hl');};
+  const bd=document.createElement('div'); bd.className='breakdown';
+  bd.innerHTML=`<div class="bl">Where the ${MAX} marks are earned</div><ul>${r.breakdown.map(x=>`<li><span class="mk ${x.mk}">${x.mk==='k'?'K':'Dev'}</span><span>${x.t}</span></li>`).join('')}</ul>`;
+  frag.appendChild(bd);
+  const fb=document.createElement('div'); fb.className='fb'; fb.style.gridTemplateColumns='1fr';
+  fb.innerHTML=`<div class="box good"><h4>${check()} Why this scores full marks</h4><ul>${r.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  frag.appendChild(fb);
+  const note=document.createElement('div'); note.className='topnote';
+  note.innerHTML=`<b>The rule:</b> meaning + feature. If your definition could describe a <em>similar</em> term too, the development mark isn't secured yet.`;
+  frag.appendChild(note);
+  return frag;
+}
+function check(){return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3d6b22" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>`;}
+function cap(){return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#b86a12" stroke-width="2.5"><path d="M12 8v5M12 16v.01"/><circle cx="12" cy="12" r="9"/></svg>`;}
+</script>
+</body>
+</html>

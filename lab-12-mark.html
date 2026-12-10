@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 12-Mark Lab · IAL Business · Assess</title>
+<style>
+  :root{
+    --navy:#13294b; --navy2:#1c3a63;
+    --blue:#1b75bb; --blue-tint:#e8f1fa;
+    --teal:#159a9c; --teal-tint:#e2f4f4;
+    --orange:#ef8e2c; --orange-tint:#fdf0e0;
+    --green:#5fa33a; --green-tint:#eaf4e2;
+    --purple:#7b3fa0; --purple-tint:#f1e9f7;
+    --red:#c0392b; --red-tint:#fbe9e7;
+    --ink:#1f2a37; --muted:#5b6876; --line:#e4e8ee; --paper:#ffffff; --bg:#f4f6f9;
+    --shadow:0 1px 3px rgba(19,41,75,.08),0 8px 24px rgba(19,41,75,.06);
+    --radius:14px;
+  }
+  *{box-sizing:border-box}
+  html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px 80px}
+  header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:0 0 22px 22px;padding:30px 22px 26px;position:relative;overflow:hidden}
+  header.top::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--navy) 0 25%,var(--blue) 25% 50%,var(--teal) 50% 75%,var(--orange) 75% 100%)}
+  .wrap-h{max-width:1000px;margin:0 auto}
+  .brandrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9fc2e6;font-weight:700}
+  .brandrow .dot{width:5px;height:5px;border-radius:50%;background:#9fc2e6;opacity:.6}
+  header.top h1{margin:.35em 0 .15em;font-size:2rem;line-height:1.08;letter-spacing:-.01em}
+  header.top h1 b{color:var(--orange);font-weight:800}
+  header.top p.sub{margin:0;color:#cfe0f1;font-size:1.02rem;max-width:660px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:600;color:#eaf2fb}
+  .block{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-top:18px}
+  .eyebrow{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--teal);margin:0 0 4px}
+  h2.sec{margin:0 0 12px;font-size:1.3rem;letter-spacing:-.01em;color:var(--navy)}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+  .how .step{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfe}
+  .how .step .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.85rem;margin-bottom:8px}
+  .how .step h3{margin:0 0 3px;font-size:1rem;color:var(--navy)}
+  .how .step p{margin:0;font-size:.86rem;color:var(--muted)}
+  .how .s1 .n{background:var(--blue)} .how .s2 .n{background:var(--orange)} .how .s3 .n{background:var(--green)}
+  .shape{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-top:6px}
+  .sh{border:1px solid var(--line);border-radius:11px;padding:11px 10px;background:#fbfcfe}
+  .sh .sn{font-size:.68rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:#fff;padding:2px 7px;border-radius:999px;display:inline-block;margin-bottom:5px}
+  .sh h4{margin:0 0 2px;font-size:.92rem;color:var(--navy)}
+  .sh p{margin:0;font-size:.78rem;color:var(--muted);line-height:1.4}
+  .sh.s-for .sn{background:var(--blue)} .sh.s-add .sn{background:var(--teal)} .sh.s-ag .sn{background:var(--orange)} .sh.s-con .sn{background:var(--green)}
+  .pecan-key{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .pk{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:.84rem;flex:1 1 170px;background:#fbfcfe}
+  .pk .tag{width:24px;height:24px;border-radius:7px;color:#fff;font-weight:800;display:grid;place-items:center;flex:none;font-size:.82rem}
+  .pk b{color:var(--navy)} .pk span{color:var(--muted)}
+  .t-p{background:var(--navy)} .t-e{background:var(--blue)} .t-c{background:var(--teal)} .t-a{background:var(--orange)} .t-n{background:var(--purple)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+  .tab{flex:1 1 220px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px 12px 0 0;padding:13px 15px;cursor:pointer;transition:.15s;border-bottom:3px solid transparent}
+  .tab .k{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+  .tab .ti{font-size:1rem;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.2}
+  .tab:hover{background:#fbfcfe}
+  .tab.active{border-color:var(--line);border-bottom-color:var(--blue);background:var(--blue-tint)}
+  .tab.active .k{color:var(--blue)}
+  .tab.active.ta2{border-bottom-color:var(--teal);background:var(--teal-tint)} .tab.active.ta2 .k{color:var(--teal)}
+  .tab.active.ta3{border-bottom-color:var(--purple);background:var(--purple-tint)} .tab.active.ta3 .k{color:var(--purple)}
+  .panel{display:none}
+  .panel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .qcard{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+  .qcard.q2{border-top-color:var(--teal)} .qcard.q3{border-top-color:var(--purple)}
+  .ctx{font-size:.92rem;color:var(--muted);background:#f7f9fc;border-left:3px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0;margin:2px 0 14px}
+  .qstem{font-size:1.18rem;font-weight:700;color:var(--navy);line-height:1.35}
+  .qstem .marks{display:inline-block;background:var(--navy);color:#fff;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:7px;margin-left:6px;vertical-align:middle}
+  .defbox{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:12px 14px;background:#fffdf8}
+  .defbox .lab{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--orange);margin-bottom:3px}
+  .defbox p{margin:0;font-size:.92rem}
+  .srcnote{font-size:.78rem;color:var(--muted);margin-top:8px;font-style:italic}
+  .ladder{margin-top:20px}
+  .ladder-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .ladder-h h3{margin:0;font-size:1.08rem;color:var(--navy)}
+  .ladder-h span{font-size:.86rem;color:var(--muted)}
+  .rung{border:1px solid var(--line);border-radius:12px;margin-top:12px;overflow:hidden}
+  .rung-top{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;background:#fbfcfe;transition:.15s}
+  .rung-top:hover{background:#f3f6fb}
+  .chip{font-size:.72rem;font-weight:800;color:#fff;padding:3px 9px;border-radius:999px;flex:none}
+  .chip.l2{background:var(--orange)} .chip.l3{background:var(--blue)} .chip.l4{background:var(--green)}
+  .rung-top .rt{font-weight:700;color:var(--navy);flex:1;font-size:.98rem}
+  .rung-top .rt small{display:block;font-weight:500;color:var(--muted);font-size:.82rem}
+  .chev{transition:.2s;color:var(--muted);flex:none}
+  .rung.open .chev{transform:rotate(180deg)}
+  .rung-body{display:none;padding:0 16px 18px}
+  .rung.open .rung-body{display:block}
+  .answer{font-size:.96rem;line-height:1.65;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:8px 0 2px}
+  .answer.plain{color:#33404f}
+  .markit{margin:16px 0 4px;border:1px solid var(--line);border-radius:10px;padding:14px;background:#f7f9fc}
+  .markit .q{font-weight:700;color:var(--navy);font-size:.95rem;margin-bottom:10px}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .opt{border:1px solid var(--line);background:#fff;border-radius:9px;padding:9px 6px;cursor:pointer;text-align:center;font-weight:700;color:var(--navy);transition:.12s;font-size:.9rem}
+  .opt small{display:block;font-weight:500;color:var(--muted);font-size:.72rem;margin-top:1px}
+  .opt:hover{border-color:var(--blue);background:var(--blue-tint)}
+  .opt.correct{background:var(--green);border-color:var(--green);color:#fff}.opt.correct small{color:rgba(255,255,255,.85)}
+  .opt.wrong{background:var(--red-tint);border-color:var(--red);color:var(--red)}
+  .opt.dim{opacity:.5}
+  .verdict{display:none;margin-top:12px;border-radius:9px;padding:11px 13px;font-size:.9rem}
+  .verdict.show{display:block;animation:fade .2s}
+  .verdict.ok{background:var(--green-tint);border:1px solid #cfe6bd;color:#355e1f}
+  .verdict.no{background:var(--red-tint);border:1px solid #f3c6c0;color:#8a2a1e}
+  .verdict b{color:inherit}
+  .fb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .fb .box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .fb .box h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+  .fb .box ul{margin:0;padding-left:18px}
+  .fb .box li{font-size:.88rem;margin-bottom:4px}
+  .fb .good{background:var(--green-tint);border-color:#d5e8c6} .fb .good h4{color:#3d6b22}
+  .fb .ceil{background:var(--orange-tint);border-color:#f6ddbd} .fb .ceil h4{color:#b86a12}
+  .ico{width:18px;height:18px;flex:none}
+  .develop{margin-top:14px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;background:var(--teal-tint);padding:13px 16px}
+  .develop .dh{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--teal);font-size:.95rem;margin-bottom:6px}
+  .develop .dh .arrow{background:var(--teal);color:#fff;font-size:.72rem;padding:2px 8px;border-radius:999px;font-weight:700}
+  .develop ol{margin:4px 0 0;padding-left:20px}
+  .develop li{font-size:.9rem;margin-bottom:5px}
+  .develop li b{color:var(--navy)}
+  .pecan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+  .toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--navy);user-select:none}
+  .switch{width:42px;height:24px;background:#cdd6e0;border-radius:999px;position:relative;transition:.2s;flex:none}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .toggle.on .switch{background:var(--teal)} .toggle.on .switch::after{transform:translateX(18px)}
+  .para-lab{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--muted);margin:14px 0 4px;display:flex;align-items:center;gap:7px}
+  .para-lab:first-child{margin-top:0}
+  .para-lab .stag{font-size:.6rem;color:#fff;padding:1px 7px;border-radius:999px;letter-spacing:.04em}
+  .stag.s-for{background:var(--blue)} .stag.s-add{background:var(--teal)} .stag.s-ag{background:var(--orange)}
+  .seg{padding:1px 2px;border-radius:4px;transition:background .15s,box-shadow .15s}
+  .answer.hl .seg{box-shadow:inset 0 -2px 0 rgba(0,0,0,.04)}
+  .answer.hl .s-p{background:rgba(19,41,75,.12)} .answer.hl .s-e{background:rgba(27,117,187,.14)}
+  .answer.hl .s-c{background:rgba(21,154,156,.16)} .answer.hl .s-a{background:rgba(239,142,44,.18)}
+  .answer.hl .s-n{background:rgba(123,63,160,.15)}
+  .taginl{display:none;font-size:.6rem;font-weight:800;vertical-align:super;padding:0 3px;border-radius:3px;color:#fff;margin-right:1px}
+  .answer.hl .taginl{display:inline}
+  .taginl.s-p{background:var(--navy)}.taginl.s-e{background:var(--blue)}.taginl.s-c{background:var(--teal)}.taginl.s-a{background:var(--orange)}.taginl.s-n{background:var(--purple)}
+  .judge{margin-top:12px;background:var(--purple-tint);border:1px solid #e3d2ef;border-radius:10px;padding:13px 15px}
+  .judge .jl{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--purple);margin-bottom:5px}
+  .judge p{margin:0;font-size:.95rem;line-height:1.6}
+  .topnote{background:var(--navy);color:#fff;border-radius:10px;padding:11px 15px;margin-top:14px;font-size:.9rem}
+  .topnote b{color:var(--orange)}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+  @media(max-width:720px){
+    header.top h1{font-size:1.6rem}
+    .how{grid-template-columns:1fr}
+    .shape{grid-template-columns:1fr 1fr}
+    .opts{grid-template-columns:1fr 1fr}
+    .fb{grid-template-columns:1fr}
+    .tab{flex:1 1 100%}
+  }
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap-h">
+    <a href="mark-labs.html" style="display:inline-flex;align-items:center;gap:6px;color:#9fc2e6;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:12px">← All Mark Labs</a>
+    <div class="brandrow"><span>Mr Akram</span><span class="dot"></span><span>Pearson Edexcel IAL Business</span></div>
+    <h1>The <b>12-Mark Lab</b></h1>
+    <p class="sub">The Unit 3 &amp; 4 extended answer. Read the response, award the level yourself, and see the one move that opens Level 4 — a second applied argument and a genuine comparison.</p>
+    <div class="pills">
+      <span class="pill">Command word · Assess · 12 marks</span>
+      <span class="pill">Units 3 &amp; 4</span>
+      <span class="pill">For → In addition → However → Conclude</span>
+      <span class="pill">Levels 1–4 best-fit</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <section class="block">
+    <p class="eyebrow">How this works</p>
+    <h2 class="sec">Don't just read the responses — grade them</h2>
+    <div class="how">
+      <div class="step s1"><div class="n">1</div><h3>Read &amp; mark</h3><p>Read each response and decide the level before you reveal it. Retrieval beats re-reading.</p></div>
+      <div class="step s2"><div class="n">2</div><h3>See the ceiling</h3><p>Find out why the response <em>stops</em> where it does — the exact thing holding it in its band.</p></div>
+      <div class="step s3"><div class="n">3</div><h3>Develop it up</h3><p>Use the bridge to rebuild it a level higher, then toggle the PECAN tags on the top-band model.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">The best-fit ladder · 4 levels</p>
+    <h2 class="sec">What each level looks like at 12 marks</h2>
+    <div class="levels" style="display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:6px"></div>
+    <div class="topnote">The 12-mark grid runs 1–2 / 3–4 / 5–8 / 9–12. The jump into Level 4 is a <b>second applied argument</b> (the "In addition" paragraph), a <b>comparison</b> that weighs competing arguments, and a <b>supported conclusion</b> that says what success depends on.</div>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">The essay shape</p>
+    <h2 class="sec">A 12-mark answer is a trimmed evaluation</h2>
+    <div class="shape">
+      <div class="sh s-for"><span class="sn">For</span><h4>First argument</h4><p>One reason, fully chained and applied to the case.</p></div>
+      <div class="sh s-add"><span class="sn">In addition</span><h4>Second argument</h4><p>A different supporting reason — the move that widens the answer into Level 4.</p></div>
+      <div class="sh s-ag"><span class="sn">However</span><h4>The counter</h4><p>A developed argument on the other side, applied to the case.</p></div>
+      <div class="sh s-con"><span class="sn">Conclude</span><h4>The 4Ws</h4><p>Which? Why? What it depends on — plus a recommendation.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">The paragraph engine</p>
+    <h2 class="sec">Every top-band paragraph runs on PECAN</h2>
+    <div class="pecan-key">
+      <div class="pk"><span class="tag t-p">P</span><div><b>Point</b> <span>— clear argument that answers the question</span></div></div>
+      <div class="pk"><span class="tag t-e">E</span><div><b>Explain</b> <span>— because… the theory + case context</span></div></div>
+      <div class="pk"><span class="tag t-c">C</span><div><b>Chain</b> <span>— this means… therefore… as a result…</span></div></div>
+      <div class="pk"><span class="tag t-a">A</span><div><b>Application</b> <span>— tied to this exact business &amp; case</span></div></div>
+      <div class="pk"><span class="tag t-n">N</span><div><b>Now judge</b> <span>— how much it matters &amp; what it depends on</span></div></div>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+
+  <footer>
+    Mr Akram · IAL Business Exam Skills · The 12-Mark Lab · 2026–27<br>
+    Levels and mark bands follow Pearson Edexcel IAL Business best-fit marking (four levels at 12 marks). Examiners mark the whole response.
+  </footer>
+</div>
+
+<script>
+const BANDS = [
+  {id:"l1", t:"Level 1", m:"1–2"},
+  {id:"l2", t:"Level 2", m:"3–4"},
+  {id:"l3", t:"Level 3", m:"5–8"},
+  {id:"l4", t:"Level 4", m:"9–12"}
+];
+const LEVELS_DESC = [
+  {c:"#8a97a6", mk:"1–2 MARKS", nm:"Level 1", p:"Isolated recall with weak application. Generic points that don't connect cause and consequence."},
+  {c:"var(--orange)", mk:"3–4 MARKS", nm:"Level 2", p:"Some knowledge applied to the example. Reasoning is incomplete and the assessment is generic — usually one point."},
+  {c:"var(--blue)", mk:"5–8 MARKS", nm:"Level 3", p:"Accurate knowledge, developed reasoning, a second point. Assessment uses data but competing factors are not fully weighed."},
+  {c:"var(--green)", mk:"9–12 MARKS", nm:"Level 4", p:"Thorough, applied throughout. Coherent reasoning and a comparison, leading to a balanced, supported judgement."}
+];
+
+function seg(tag,text){return `<span class="taginl s-${tag}">${tag.toUpperCase()}</span><span class="seg s-${tag}">${text}</span> `;}
+
+const DATA = [
+ {
+  key:"Assess (this decision)", title:"Mumtaz · organic growth", colour:"blue", qclass:"q1",
+  ctx:"Mumtaz is a private limited company owned and run by the Akbar family — an Asian food producer in Bradford, established as a takeaway in 1979, that has always used internal finance. It sells ready meals under its own premium Mumtaz brand (unlike rivals that make supermarkets' own-label meals) in Asda, Morrisons, Tesco and 40+ countries. Its ready-meals business is growing 15–20% a year; it has opened a second Bradford factory to meet demand and is considering manufacturing in Asia.",
+  stem:"Assess whether expanding by organic growth was the right decision for Mumtaz.",
+  def:"<b>Organic (internal) growth</b> — a business growing by expanding its own operations, such as opening new factories or outlets using internal finance, rather than by merging with or acquiring other firms.",
+  srcnote:"The three responses and the model on this tab are Mr Akram's own worked examples, reproduced as taught.",
+  rungs:[
+    {
+      lvl:"l2", mark:"4/12",
+      title:"Response 1", sub:"One point, applied — but the chain stops early",
+      answer:`One reason organic growth was the right decision for Mumtaz is that it allows the business to retain full control. This is because Mumtaz is a private limited company run by the Akbar family, which has owned the business since it began as a takeaway in 1979. This leads to the ability to make independent decisions, such as launching Halal baby food or opening a second factory.`,
+      correct:"l2",
+      verdictOk:"Correct — this is a <b>Level 2 (3–4)</b> response.",
+      verdictHint:"Look again — it applies knowledge to Mumtaz but the chain stops at “can make independent decisions”, with one point only. That's <b>Level 2 (3–4)</b>.",
+      good:["Applies knowledge to the business — links organic growth to family control, using “owned and run by the Akbar family”","Gives relevant case examples (Halal baby food, the second factory)"],
+      ceil:["The chain of reasoning is <b>incomplete</b> — it reaches “the family can make independent decisions” but never explains why that independence matters to Mumtaz","Only <b>one argument</b> — no “In addition” second point to widen the answer","No counter-argument and no judgement"],
+      bridge:{to:"Level 3", steps:[
+        "<b>Finish the chain:</b> explain why independence mattered — e.g. when Mumtaz saw Muslim parents struggled to find Halal baby food, the family could choose to develop a product that met that need.",
+        "<b>Add an “In addition” point:</b> a second reason, such as organic growth supporting brand building and premium positioning.",
+        "<b>Apply the second point:</b> Mumtaz sells under its own brand name, unlike rivals making supermarket own-label meals."
+      ]}
+    },
+    {
+      lvl:"l3", mark:"7/12",
+      title:"Response 2", sub:"Two developed points — but the assessment is still limited",
+      answer:`One reason organic growth was the right decision for Mumtaz is that it allows the business to retain full control. This is because Mumtaz is a private limited company run by the Akbar family, which has owned the business since it began as a takeaway in 1979. This leads to the ability to make independent decisions, such as launching Halal baby food or opening a second factory, without pressure from external investors. Therefore, the business can stay aligned with its cultural values and long-term vision without compromise.
+
+In addition, another reason is that organic growth supports brand building and premium positioning. This is because Mumtaz sells food under its own brand name, rather than producing for supermarket labels like some competitors. Therefore, expanding organically gives Mumtaz time to invest in its reputation and brand story.`,
+      correct:"l3",
+      verdictOk:"Correct — a solid <b>Level 3 (5–8)</b>.",
+      verdictHint:"Re-read it — two developed points, but no comparison and no judgement. That holds it at <b>Level 3 (5–8)</b>.",
+      good:["Developed chains of reasoning — the family-control chain now explains that independent decisions keep Mumtaz aligned with its values and long-term plans","The “In addition” paragraph applies a second point using real case context (own brand vs rivals' own-label)"],
+      ceil:["The assessment is still limited — saying organic growth “gives time to invest in reputation” leaves the effect on <em>customers</em> unexplained","No <b>comparison</b> showing who gains the customer's loyalty (Mumtaz vs the supermarket's own label)","No judgement weighing competing arguments — e.g. how much protecting the brand matters if growth is too slow to meet demand"],
+      bridge:{to:"Level 4", steps:[
+        "<b>Add comparative analysis:</b> when shoppers enjoy a Mumtaz meal they look for the Mumtaz name again; a rival making own-label builds loyalty to the <em>supermarket's</em> label — so Mumtaz keeps the repeat custom.",
+        "<b>Judge against a condition:</b> this holds only if the second Bradford factory can meet 15–20% demand growth while keeping quality.",
+        "<b>Add a however + conclusion:</b> organic growth can be slow (risk of missing dynamic markets), then conclude on what success depends on and recommend when to act."
+      ]}
+    },
+    {
+      lvl:"l4", mark:"11/12",
+      title:"Response 3", sub:"Top band — toggle the PECAN tags and read the conclusion",
+      isTop:true,
+      paras:[
+        {lab:"Paragraph 1", stag:"s-for", stagtext:"Family control", html:
+          seg("p","One reason organic growth was the right decision for Mumtaz is that it allows the business to retain full control.")+
+          seg("e","This is because Mumtaz is a private limited company run by the Akbar family, which has owned the business since it began as a takeaway in 1979.")+
+          seg("c","This leads to the ability to make independent decisions, such as launching Halal baby food or opening a second factory, without pressure from external investors. Therefore, the business can stay aligned with its cultural values and long-term vision without compromise.")+
+          seg("a","As a result, its brand identity and quality are better protected, helping to build continued consumer trust and loyalty.")
+        },
+        {lab:"Paragraph 2", stag:"s-add", stagtext:"In addition", html:
+          seg("p","In addition, another reason is that organic growth supports brand building and premium positioning.")+
+          seg("e","This is because Mumtaz sells food under its own brand name, rather than producing for supermarket labels like some competitors.")+
+          seg("c","Expanding organically gives Mumtaz time to invest in its reputation and brand story. When shoppers buy a Mumtaz ready meal from Asda or Tesco and like it, they can look for the Mumtaz name the next time they shop. A rival that makes supermarket own-label meals may build loyalty to the supermarket's label because that is the name shoppers see on the pack. As a result, Mumtaz can use repeat purchases to grow sales under its own name and protect its premium position.")+
+          seg("n","This makes organic growth the right decision if the second Bradford factory can keep up with rising demand while maintaining the quality customers expect. With ready-meal sales growing by 15–20% a year in the case, the benefit of protecting brand loyalty would carry less weight if Mumtaz could not supply enough meals and shoppers regularly switched to rival brands.")
+        },
+        {lab:"Paragraph 3", stag:"s-ag", stagtext:"However", html:
+          seg("p","However, organic growth can be slow and may limit expansion into new markets.")+
+          seg("e","This is because Mumtaz has mainly grown within the Asian food sector since 1979 and has avoided external financing or mergers.")+
+          seg("c","This leads to the risk of missing out on growth in more dynamic sectors, such as plant-based foods or international ready-meal markets, where consumer demand is rising rapidly. Therefore, rivals using inorganic growth might be able to enter these markets more quickly, launch new product lines, or increase production capacity faster than Mumtaz.")+
+          seg("a","As a result, Mumtaz could fall behind in market share, despite having a strong brand, and may struggle to remain competitive outside of its traditional customer base.")
+        }
+      ],
+      judge:"In conclusion, organic growth has been a suitable strategy for Mumtaz because it protects family control, strengthens brand identity, and supports premium positioning. However, its success depends on whether the business can continue growing fast enough to compete in a global market. If the second Bradford factory can meet rising ready-meal demand and Mumtaz can fund further capacity internally, protecting family control and the premium brand is more important than expanding faster. It is recommended that Mumtaz continues to focus on organic growth to maintain control and brand quality, but also explores limited external funding or strategic partnerships — especially in key regions like Asia — to accelerate expansion. A partnership in Asia would be worthwhile if there is enough demand to justify local production, the partner can help Mumtaz enter the market sooner, and the Akbar family can keep control of product quality and the Mumtaz brand.",
+      good:["The “In addition” paragraph adds <b>comparative analysis</b> — it explains who gains the customer's loyalty and why (the Mumtaz name vs the supermarket's own label)","The judgement uses both quantitative (15–20% growth) and qualitative case evidence, testing the benefit against a condition (can the second factory meet demand?)","A full conclusion that says what success <em>depends on</em> and makes a conditional recommendation (an Asia partnership, if…)"]
+    }
+  ]
+ },
+ {
+  key:"Assess (method of growth)", title:"NovaRide · joint venture", colour:"teal", qclass:"q2",
+  ctx:"NovaRide is a UAE ride-hailing app that leads its home market. To grow, it is expanding into Saudi Arabia. It could enter through a joint venture with an established local transport firm, or set up on its own.",
+  stem:"Assess whether a joint venture is the right method for NovaRide to enter the Saudi market.",
+  def:"<b>Joint venture</b> — two businesses agree to pool resources to set up a shared venture; here NovaRide would partner an established Saudi firm to enter the market together, sharing control, costs and profits.",
+  rungs:[
+    {
+      lvl:"l2", mark:"4/12",
+      title:"Response 1", sub:"One point, applied — chain stops early",
+      answer:`A joint venture is the right method for NovaRide because it shares the risk. This is because NovaRide would be entering Saudi Arabia, which is a new market for it. This means NovaRide does not have to take on all the risk by itself, which is safer for the business.`,
+      correct:"l2",
+      verdictOk:"Correct — <b>Level 2 (3–4)</b>.",
+      verdictHint:"It applies the idea to NovaRide but the chain stops at “safer”, with one point and no judgement. That's <b>Level 2 (3–4)</b>.",
+      good:["Applies a relevant benefit (shared risk) to NovaRide entering a new market"],
+      ceil:["The chain stops at “safer” — it doesn't explain what the local partner actually brings","Only one point — no “In addition” second argument","No comparison with going alone, and no judgement"],
+      bridge:{to:"Level 3", steps:[
+        "<b>Finish the chain:</b> a local partner brings market knowledge and helps navigate Saudi regulation and licensing → faster, safer entry.",
+        "<b>Add an “In addition” point:</b> the JV shares the capital cost of launching in a large new market.",
+        "<b>Apply it:</b> NovaRide leads only its home market, so it lacks Saudi brand recognition the partner can provide."
+      ]}
+    },
+    {
+      lvl:"l3", mark:"7/12",
+      title:"Response 2", sub:"Two developed points — but no comparison or judgement",
+      answer:`A joint venture is a suitable method for NovaRide because the local partner brings market knowledge. This is because an established Saudi transport firm already understands local customers, driver networks and the regulation NovaRide would otherwise have to learn from scratch. This means NovaRide can launch faster and avoid costly mistakes in an unfamiliar market, supporting its aim of growing beyond its home market.
+
+In addition, a joint venture shares the cost and risk of entry. This is because launching a ride-hailing app in a large new market needs heavy spending on marketing and driver incentives. Therefore, sharing this with a partner reduces the financial pressure on NovaRide.`,
+      correct:"l3",
+      verdictOk:"Correct — a clear <b>Level 3 (5–8)</b>.",
+      verdictHint:"Two developed, applied points, but no comparison with going alone and no judgement. That's <b>Level 3 (5–8)</b>.",
+      good:["A developed chain — local partner → market knowledge + regulation → faster, safer launch","An “In addition” second point (shared cost/risk), applied to the heavy launch spend"],
+      ceil:["No <b>comparison</b> — it never weighs the JV against NovaRide setting up alone","No judgement on <em>how significant</em> the benefits are, or what the decision depends on","Doesn't develop the counter (loss of control, profit-sharing, partner conflict)"],
+      bridge:{to:"Level 4", steps:[
+        "<b>Add comparison:</b> going alone keeps full control and profit but faces unfamiliar regulation and slow trust-building — the JV trades some control for speed and local credibility.",
+        "<b>Develop a however:</b> a JV means sharing profit and control, and risks conflict or NovaRide's technology/brand being exposed.",
+        "<b>Conclude with the 4Ws:</b> JV is right <em>if</em> the partner has genuine local capability and contracts protect NovaRide's tech — recommend what to check first."
+      ]}
+    },
+    {
+      lvl:"l4", mark:"11/12",
+      title:"Response 3", sub:"Top band — toggle the PECAN tags and read the conclusion",
+      isTop:true,
+      paras:[
+        {lab:"Paragraph 1", stag:"s-for", stagtext:"Local knowledge", html:
+          seg("p","A joint venture is likely the right method for NovaRide because the local partner brings market knowledge NovaRide does not have.")+
+          seg("e","An established Saudi transport firm already understands local customers, driver networks and the licensing and regulation that a foreign app would otherwise have to learn from scratch.")+
+          seg("c","This means NovaRide can launch faster and avoid costly regulatory mistakes, and the partner's existing reputation lends NovaRide credibility with Saudi drivers and riders from day one.")+
+          seg("a","As NovaRide currently leads only its home market and is unknown in Saudi Arabia, that borrowed trust directly addresses its biggest weakness as a new entrant.")+
+          seg("n","This benefit is greatest if the partner is genuinely well connected; a weak or poorly matched partner would add little and could slow NovaRide down.")
+        },
+        {lab:"Paragraph 2", stag:"s-add", stagtext:"In addition", html:
+          seg("p","In addition, a joint venture shares the heavy cost and risk of entering a large new market.")+
+          seg("e","Launching a ride-hailing app needs major spending on marketing and driver incentives to reach the critical mass of drivers and riders the service depends on.")+
+          seg("c","Sharing this with a partner lowers NovaRide's financial exposure if the launch underperforms. Setting up alone would keep all the profit and full control, but NovaRide would carry the entire cost and every regulatory risk itself, and would take far longer to build local trust. The joint venture trades a share of the profit for speed and credibility that going alone cannot buy quickly.")+
+          seg("n","This trade-off is worth making where getting to market before rivals matters more than owning 100% of a slower, riskier launch.")
+        },
+        {lab:"Paragraph 3", stag:"s-ag", stagtext:"However", html:
+          seg("p","However, a joint venture means NovaRide gives up some control and a share of the profit.")+
+          seg("e","Decisions must be agreed with the partner, and the two firms may disagree on pricing, driver pay or how fast to expand.")+
+          seg("c","This could slow decision-making in a fast-moving market, and there is a risk that NovaRide's technology, data or brand could be copied or weakened by a partner that later becomes a rival.")+
+          seg("a","For a tech business whose main asset is its app and its data, protecting that is as important as entering the market at all.")
+        }
+      ],
+      judge:"Overall, a joint venture is the right method for NovaRide if its priority is to enter Saudi Arabia quickly and safely, because a credible local partner removes the regulatory and brand-trust barriers that would otherwise slow a foreign app, and sharing the cost limits the downside if the launch underperforms. This outweighs going alone, which keeps full control and profit but exposes NovaRide to the full cost and a much slower build of local trust. However, the decision depends on finding a partner with genuine local capability and on contracts that protect NovaRide's technology and brand. It is recommended that NovaRide enters through a joint venture, but only once it has secured legal protection for its app and data and agreed clear terms on control and profit — if no trustworthy partner can be found, setting up alone may be the safer long-term choice.",
+      good:["Three developed PECAN chains — two for, with a genuine counter — all applied to a tech new-entrant","A real comparison of joint venture vs going alone, weighing control and profit against speed and credibility","A conditional conclusion that decides, states what it depends on, and recommends what to secure first"]
+    }
+  ]
+ },
+ {
+  key:"Assess (likely benefits)", title:"Zahra Textiles · offshoring", colour:"purple", qclass:"q3",
+  ctx:"Zahra Textiles is a UAE clothing manufacturer facing rising local wage and energy costs. It is considering offshoring production to Bangladesh to cut costs, while keeping its design and marketing in the UAE.",
+  stem:"Assess the likely benefits to Zahra Textiles of offshoring production to Bangladesh.",
+  def:"<b>Offshoring</b> — relocating business activities (here, production) to another country, usually to reduce costs by using cheaper labour or resources.",
+  rungs:[
+    {
+      lvl:"l2", mark:"4/12",
+      title:"Response 1", sub:"One point, applied — chain stops early",
+      answer:`One benefit of offshoring to Bangladesh is that labour is cheaper. This is because wages in Bangladesh are lower than in the UAE. This means Zahra Textiles can reduce its costs, which is good for the business and helps it make more profit.`,
+      correct:"l2",
+      verdictOk:"Correct — <b>Level 2 (3–4)</b>.",
+      verdictHint:"Cheaper labour is applied, but the chain stops at “more profit” with one point and no judgement. That's <b>Level 2 (3–4)</b>.",
+      good:["Applies the cost benefit to Zahra's situation (rising local costs, cheaper Bangladeshi labour)"],
+      ceil:["The chain stops at “more profit” — it doesn't develop lower unit cost into a competitive outcome","Only one point — no “In addition” second argument","No comparison with staying in the UAE, and no judgement"],
+      bridge:{to:"Level 3", steps:[
+        "<b>Finish the chain:</b> lower labour + energy costs → lower unit cost → Zahra can cut prices to compete or widen its margin.",
+        "<b>Add an “In addition” point:</b> Bangladesh has an established textile cluster — skilled workers and suppliers Zahra can tap.",
+        "<b>Apply it:</b> keeping design and marketing in the UAE lets Zahra protect its brand while cutting production cost."
+      ]}
+    },
+    {
+      lvl:"l3", mark:"8/12",
+      title:"Response 2", sub:"Two developed points — comparison and judgement thin",
+      answer:`One benefit of offshoring to Bangladesh is lower production costs. This is because wages and energy are far cheaper there than in the UAE, where Zahra's costs are rising. This means Zahra can lower its unit cost, allowing it to either cut prices to compete with other clothing brands or widen its profit margin on each item sold.
+
+In addition, Bangladesh has an established textile industry. This is because the country has a large base of skilled garment workers and fabric suppliers. Therefore, Zahra could scale up production more easily than it could at home, while keeping its design and marketing in the UAE to protect its brand.`,
+      correct:"l3",
+      verdictOk:"Correct — a clear <b>Level 3 (5–8)</b>.",
+      verdictHint:"Two developed, applied points, but no real comparison with staying in the UAE and no judgement. That's <b>Level 3 (5–8)</b>.",
+      good:["A developed chain — cheaper labour + energy → lower unit cost → cut prices or widen margin","An “In addition” second point (Bangladesh's textile cluster) applied, with the UAE design/marketing split"],
+      ceil:["No <b>comparison</b> weighing offshoring against keeping production in the UAE","No judgement on how significant the benefit is, or what it depends on (quality, lead times)","The counter (quality control, shipping, reputation) is not developed"],
+      bridge:{to:"Level 4", steps:[
+        "<b>Add comparison:</b> staying in the UAE protects quality control and a 'Made in UAE' positioning and avoids long shipping lead-times, but keeps costs high — offshoring trades that for lower cost.",
+        "<b>Develop a however:</b> distance brings quality-control risk, long lead times, shipping cost and exchange-rate exposure, plus ethical/reputational risk.",
+        "<b>Conclude with the 4Ws:</b> benefits are significant <em>if</em> the cost saving outweighs the logistics and quality risk — recommend which lines to offshore."
+      ]}
+    },
+    {
+      lvl:"l4", mark:"11/12",
+      title:"Response 3", sub:"Top band — toggle the PECAN tags and read the conclusion",
+      isTop:true,
+      paras:[
+        {lab:"Paragraph 1", stag:"s-for", stagtext:"Lower costs", html:
+          seg("p","The main benefit of offshoring to Bangladesh is a large fall in Zahra's production costs.")+
+          seg("e","Wages and energy are far cheaper in Bangladesh than in the UAE, where Zahra is facing rising wage and energy bills that squeeze its margins.")+
+          seg("c","This means Zahra can cut its unit cost substantially, which gives it a choice: pass the saving on as lower prices to compete with other clothing brands, or keep prices the same and widen its margin to reinvest.")+
+          seg("a","As a manufacturer being squeezed at home, this directly attacks the cost problem that threatens its competitiveness.")+
+          seg("n","How large this benefit is depends on how much of Zahra's total cost is production labour and energy — if those are the bulk of its costs, the saving is decisive; if design, shipping and marketing dominate, it matters less.")
+        },
+        {lab:"Paragraph 2", stag:"s-add", stagtext:"In addition", html:
+          seg("p","In addition, Bangladesh offers an established textile industry Zahra can tap into.")+
+          seg("e","The country has a large base of skilled garment workers and fabric suppliers built around its ready-made garment sector.")+
+          seg("c","This means Zahra could scale production up or down more easily than at home, while keeping its design and marketing in the UAE to protect its brand. Staying entirely in the UAE would protect quality control and a 'Made in UAE' story and avoid long shipping lead-times, but it would leave Zahra's high costs untouched. Offshoring trades some of that control for access to cheaper capacity it could not build quickly at home.")+
+          seg("n","This is most valuable if Zahra expects demand to grow, because it can expand output without the heavy investment of enlarging a UAE factory.")
+        },
+        {lab:"Paragraph 3", stag:"s-ag", stagtext:"However", html:
+          seg("p","However, offshoring brings risks that could erode the cost saving.")+
+          seg("e","Producing thousands of kilometres away makes quality harder to control, adds long shipping lead-times and freight costs, and exposes Zahra to exchange-rate movements.")+
+          seg("c","If quality slips or deliveries are late, Zahra could lose the retailer orders and brand reputation it is trying to protect, and any supplier linked to poor labour conditions could damage the brand far more than the cost saving is worth.")+
+          seg("a","For a brand whose design and marketing stay in the UAE, a quality or ethics failure in Bangladesh would undermine exactly the premium image it is keeping at home.")
+        }
+      ],
+      judge:"Overall, offshoring is likely to benefit Zahra Textiles if cheap, scalable production is what it most needs to survive rising UAE costs, because the fall in unit cost directly restores the competitiveness its home costs are eroding, and Bangladesh's textile cluster lets it scale without heavy home investment. This outweighs staying entirely in the UAE, which protects quality and brand but leaves the cost problem unsolved. However, the size of the benefit depends on how much of Zahra's cost base is production, and on whether it can manage quality, lead-times and supplier ethics from a distance. It is recommended that Zahra offshores its high-volume, price-sensitive lines to Bangladesh while keeping premium or fast-turnaround lines in the UAE — capturing the cost saving where it matters most while protecting the quality and brand its design-and-marketing base depends on.",
+      good:["Two developed benefits plus a genuine counter, each applied to a cost-squeezed UAE manufacturer","A real comparison of offshoring vs staying in the UAE, weighing cost against quality and brand","A conditional conclusion that decides, states what it depends on, and recommends a split (offshore some lines, keep others)"]
+    }
+  ]
+ }
+];
+
+const lvlWrap = document.querySelector('.levels');
+LEVELS_DESC.forEach(L=>{
+  const d=document.createElement('div');
+  d.style.cssText=`border-radius:12px;padding:12px 13px;color:#fff;background:${L.c}`;
+  d.innerHTML=`<div style="font-size:.72rem;font-weight:700;opacity:.9;letter-spacing:.05em">${L.mk}</div>
+    <div style="font-size:1.05rem;font-weight:800;margin:1px 0 4px">${L.nm}</div>
+    <p style="margin:0;font-size:.8rem;line-height:1.4;color:rgba(255,255,255,.95)">${L.p}</p>`;
+  lvlWrap.appendChild(d);
+});
+
+const tabsEl = document.getElementById('tabs');
+const panelsEl = document.getElementById('panels');
+DATA.forEach((d,i)=>{
+  const tab = document.createElement('button');
+  tab.className = 'tab ta'+(i+1)+(i===0?' active':'');
+  tab.innerHTML = `<div class="k">Type ${i+1} · ${d.key}</div><div class="ti">${d.title}</div>`;
+  tab.onclick = ()=>select(i);
+  tabsEl.appendChild(tab);
+  const panel = document.createElement('div');
+  panel.className = 'panel'+(i===0?' active':'');
+  panel.appendChild(buildQuestion(d));
+  panelsEl.appendChild(panel);
+});
+
+function select(i){
+  document.querySelectorAll('.tab').forEach((t,x)=>t.classList.toggle('active',x===i));
+  document.querySelectorAll('.panel').forEach((p,x)=>p.classList.toggle('active',x===i));
+  window.scrollTo({top:tabsEl.offsetTop-10,behavior:'smooth'});
+}
+
+function buildQuestion(d){
+  const wrap = document.createElement('div');
+  wrap.className = 'qcard '+d.qclass;
+  wrap.innerHTML = `
+    <div class="ctx">${d.ctx}</div>
+    <div class="qstem">${d.stem}<span class="marks">12 marks</span></div>
+    <div class="defbox"><div class="lab">Open with the key term</div><p>${d.def}</p></div>
+    ${d.srcnote?`<div class="srcnote">${d.srcnote}</div>`:''}
+    <div class="ladder">
+      <div class="ladder-h"><h3>Three responses, one question</h3><span>Mark each one, then build it up a level.</span></div>
+    </div>`;
+  const ladder = wrap.querySelector('.ladder');
+  d.rungs.forEach(r=> ladder.appendChild(buildRung(r)));
+  return wrap;
+}
+
+function buildRung(r){
+  const rung = document.createElement('div');
+  rung.className = 'rung';
+  const markLabel = {l2:"Level 2",l3:"Level 3",l4:"Level 4"}[r.lvl];
+  rung.innerHTML = `
+    <div class="rung-top">
+      <span class="chip ${r.lvl}">${markLabel} · ${r.mark}</span>
+      <div class="rt">${r.title}<small>${r.sub}</small></div>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div>
+    <div class="rung-body"></div>`;
+  rung.querySelector('.rung-top').onclick = ()=> rung.classList.toggle('open');
+  const body = rung.querySelector('.rung-body');
+  if(r.isTop){ body.appendChild(buildTop(r)); }
+  else { body.appendChild(buildStandard(r)); }
+  return rung;
+}
+
+function buildStandard(r){
+  const frag = document.createElement('div');
+  const ans = document.createElement('div');
+  ans.className='answer plain';
+  r.answer.split(/\n\n+/).forEach((para)=>{
+    const p=document.createElement('p'); p.style.margin='0 0 10px'; p.textContent=para; ans.appendChild(p);
+  });
+  ans.lastChild.style.margin='0';
+  frag.appendChild(ans);
+  const mk = document.createElement('div'); mk.className='markit';
+  mk.innerHTML = `<div class="q">You're the examiner. What level is this response?</div>`;
+  const opts = document.createElement('div'); opts.className='opts';
+  BANDS.forEach(b=>{
+    const o=document.createElement('button'); o.className='opt';
+    o.innerHTML=`${b.t}<small>${b.m} marks</small>`;
+    o.onclick=()=>markAnswer(o,opts,r,verdict);
+    opts.appendChild(o);
+  });
+  mk.appendChild(opts);
+  const verdict=document.createElement('div'); verdict.className='verdict'; mk.appendChild(verdict);
+  frag.appendChild(mk);
+  const fb=document.createElement('div'); fb.className='fb';
+  fb.innerHTML=`
+    <div class="box good"><h4>${check()} What it does well</h4><ul>${r.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="box ceil"><h4>${cap()} Why it stops here</h4><ul>${r.ceil.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  frag.appendChild(fb);
+  frag.appendChild(buildBridge(r.bridge));
+  return frag;
+}
+
+function markAnswer(chosen,opts,r,verdict){
+  [...opts.children].forEach(o=>{o.classList.add('dim');o.onclick=null;});
+  [...opts.children].forEach((o,idx)=>{ if(BANDS[idx].id===r.correct){o.classList.remove('dim');o.classList.add('correct');} });
+  const chosenId=BANDS[[...opts.children].indexOf(chosen)].id;
+  if(chosenId===r.correct){
+    verdict.className='verdict ok show';
+    verdict.innerHTML = r.verdictOk+" The band is highlighted below — see what lifts it higher.";
+  } else {
+    chosen.classList.remove('dim'); chosen.classList.add('wrong');
+    verdict.className='verdict no show'; verdict.innerHTML = r.verdictHint;
+  }
+}
+
+function buildBridge(b){
+  const el=document.createElement('div'); el.className='develop';
+  el.innerHTML=`<div class="dh"><span class="arrow">DEVELOP &rarr;</span> How a student moves this to ${b.to}</div>
+    <ol>${b.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+  return el;
+}
+
+function buildTop(r){
+  const frag=document.createElement('div');
+  const bar=document.createElement('div'); bar.className='pecan-toolbar';
+  bar.innerHTML=`<div class="toggle"><span class="switch"></span> Show PECAN tags</div>
+    <span style="font-size:.84rem;color:var(--muted)">Highlight how each sentence does a job: Point · Explain · Chain · Apply · Now judge.</span>`;
+  frag.appendChild(bar);
+  const ans=document.createElement('div'); ans.className='answer';
+  r.paras.forEach(p=>{
+    const lab=document.createElement('div'); lab.className='para-lab';
+    lab.innerHTML = `${p.lab}${p.stag?`<span class="stag ${p.stag}">${p.stagtext}</span>`:''}`;
+    ans.appendChild(lab);
+    const para=document.createElement('p'); para.style.margin='0 0 2px'; para.innerHTML=p.html;
+    ans.appendChild(para);
+  });
+  frag.appendChild(ans);
+  const tgl=bar.querySelector('.toggle');
+  tgl.onclick=()=>{tgl.classList.toggle('on');ans.classList.toggle('hl');};
+  const j=document.createElement('div'); j.className='judge';
+  j.innerHTML=`<div class="jl">Supported conclusion · 4Ws + recommendation</div><p>${r.judge}</p>`;
+  frag.appendChild(j);
+  const fb=document.createElement('div'); fb.className='fb'; fb.style.gridTemplateColumns='1fr';
+  fb.innerHTML=`<div class="box good"><h4>${check()} Why this reaches the top band</h4><ul>${r.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  frag.appendChild(fb);
+  const note=document.createElement('div'); note.className='topnote';
+  note.innerHTML=`<b>The rule:</b> Level 4 needs a second applied argument, a comparison that weighs competing factors, and a conclusion that decides and recommends. For &rarr; In addition &rarr; However &rarr; <b>Conclude.</b>`;
+  frag.appendChild(note);
+  return frag;
+}
+
+function check(){return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3d6b22" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>`;}
+function cap(){return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#b86a12" stroke-width="2.5"><path d="M12 8v5M12 16v.01"/><circle cx="12" cy="12" r="9"/></svg>`;}
+</script>
+</body>
+</html>

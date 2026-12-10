@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cracking Level 4 · IAL Business · Exam Skills</title>
+<style>
+  :root{
+    --navy:#13294b; --navy2:#1c3a63; --blue:#1b75bb; --blue-tint:#e8f1fa;
+    --teal:#159a9c; --teal-tint:#e2f4f4; --orange:#ef8e2c; --orange-tint:#fdf0e0;
+    --green:#5fa33a; --green-tint:#eaf4e2; --purple:#7b3fa0; --purple-tint:#f1e9f7;
+    --red:#c0392b; --red-tint:#fbe9e7;
+    --ink:#1f2a37; --muted:#5b6876; --line:#e4e8ee; --paper:#ffffff; --bg:#f4f6f9;
+    --shadow:0 1px 3px rgba(19,41,75,.08),0 8px 24px rgba(19,41,75,.06); --radius:14px;
+  }
+  *{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px 80px}
+  header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:0 0 22px 22px;padding:30px 22px 26px;position:relative;overflow:hidden}
+  header.top::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,#8a97a6 0 25%,var(--orange) 25% 50%,var(--blue) 50% 75%,var(--green) 75% 100%)}
+  .wrap-h{max-width:1000px;margin:0 auto}
+  .brandrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9fc2e6;font-weight:700}
+  .brandrow .dot{width:5px;height:5px;border-radius:50%;background:#9fc2e6;opacity:.6}
+  header.top h1{margin:.35em 0 .15em;font-size:2rem;line-height:1.08;letter-spacing:-.01em}
+  header.top h1 b{color:var(--green);font-weight:800}
+  header.top p.sub{margin:0;color:#cfe0f1;font-size:1.02rem;max-width:680px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:600;color:#eaf2fb}
+  .block{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-top:18px}
+  .eyebrow{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--teal);margin:0 0 4px}
+  h2.sec{margin:0 0 6px;font-size:1.35rem;letter-spacing:-.01em;color:var(--navy)}
+  .lead{color:var(--muted);font-size:.96rem;margin:0 0 14px}
+  /* ladder */
+  .ladder3{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:8px}
+  .lv{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+  .lv .hd{padding:11px 14px;color:#fff}
+  .lv.l2 .hd{background:var(--orange)} .lv.l3 .hd{background:var(--blue)} .lv.l4 .hd{background:var(--green)}
+  .lv .hd .mk{font-size:.7rem;font-weight:700;opacity:.9;letter-spacing:.05em}
+  .lv .hd .nm{font-size:1.05rem;font-weight:800}
+  .lv .bd{padding:12px 14px}
+  .lv .bd p{margin:0 0 8px;font-size:.88rem;color:#33404f}
+  .lv .move{font-size:.82rem;background:#fbfcfe;border-top:1px dashed var(--line);padding:10px 14px;color:var(--muted)}
+  .lv .move b{color:var(--navy)}
+  /* climb */
+  .climb{margin-top:10px}
+  .cstep{border:1px solid var(--line);border-left:4px solid var(--line);border-radius:0 12px 12px 0;margin-top:12px;padding:14px 16px;background:#fff}
+  .cstep.s2{border-left-color:var(--orange)} .cstep.s3{border-left-color:var(--blue)} .cstep.s4{border-left-color:var(--green)}
+  .cstep .ch{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:8px}
+  .cstep .band{font-size:.72rem;font-weight:800;color:#fff;padding:3px 9px;border-radius:999px}
+  .cstep.s2 .band{background:var(--orange)} .cstep.s3 .band{background:var(--blue)} .cstep.s4 .band{background:var(--green)}
+  .cstep .ct{font-weight:700;color:var(--navy);font-size:.98rem}
+  .cstep .txt{font-size:.92rem;line-height:1.6;color:#33404f;background:#fbfcfe;border:1px solid var(--line);border-radius:8px;padding:11px 13px}
+  .cstep .add{background:rgba(95,163,58,.16);border-radius:4px;padding:0 2px}
+  .cstep .chg{display:flex;gap:8px;align-items:baseline;margin-top:10px;font-size:.88rem}
+  .cstep .chg .tag{font-size:.64rem;font-weight:800;color:#fff;background:var(--green);padding:2px 8px;border-radius:999px;flex:none;letter-spacing:.03em}
+  .cstep .chg.down .tag{background:var(--orange)}
+  /* hinge */
+  .hinge{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+  .stu{border:1px solid var(--line);border-radius:12px;padding:14px 15px;background:#fff;cursor:pointer;transition:.15s}
+  .stu:hover{border-color:var(--blue);background:#fbfcfe}
+  .stu .sl{font-size:.74rem;font-weight:800;letter-spacing:.06em;text-transform:uppercase;color:var(--muted);margin-bottom:6px}
+  .stu p{margin:0;font-size:.9rem;line-height:1.55;color:#33404f}
+  .stu.correct{border-color:var(--green);background:var(--green-tint)}
+  .stu.wrong{border-color:var(--red);background:var(--red-tint);opacity:.85}
+  .stu.locked{cursor:default}
+  .hv{display:none;margin-top:12px;border-radius:10px;padding:13px 15px;font-size:.92rem;line-height:1.6}
+  .hv.show{display:block;animation:fade .2s}
+  .hv.ok{background:var(--green-tint);border:1px solid #cfe6bd;color:#2f5120}
+  @keyframes fade{from{opacity:0}to{opacity:1}}
+  .hv b{color:inherit}
+  /* best */
+  .best{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:8px}
+  .bcard{border:1px solid var(--line);border-radius:12px;padding:13px;background:#fbfcfe}
+  .bcard .bl{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;color:#fff;font-weight:800;margin-bottom:7px}
+  .bcard:nth-child(1) .bl{background:var(--navy)} .bcard:nth-child(2) .bl{background:var(--blue)} .bcard:nth-child(3) .bl{background:var(--teal)} .bcard:nth-child(4) .bl{background:var(--green)}
+  .bcard h4{margin:0 0 3px;font-size:.95rem;color:var(--navy)}
+  .bcard p{margin:0;font-size:.82rem;color:var(--muted);line-height:1.45}
+  .ws{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .wsb{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .wsb h4{margin:0 0 6px;font-size:.76rem;letter-spacing:.07em;text-transform:uppercase}
+  .wsb.weak{background:var(--red-tint);border-color:#f3c6c0} .wsb.weak h4{color:#8a2a1e}
+  .wsb.strong{background:var(--green-tint);border-color:#cfe6bd} .wsb.strong h4{color:#355e1f}
+  .wsb p{margin:0;font-size:.9rem;line-height:1.55;color:#33404f}
+  .starters{margin-top:12px;background:var(--blue-tint);border:1px solid #cfe0f1;border-radius:10px;padding:12px 15px}
+  .starters .bl{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--blue);margin-bottom:6px}
+  .starters ul{margin:0;padding-left:18px} .starters li{font-size:.9rem;margin-bottom:4px}
+  .model{margin-top:12px;background:var(--purple-tint);border:1px solid #e3d2ef;border-radius:10px;padding:13px 15px}
+  .model .ml{font-size:.74rem;letter-spacing:.08em;text-transform:uppercase;font-weight:800;color:var(--purple);margin-bottom:5px}
+  .model p{margin:0;font-size:.93rem;line-height:1.6;color:#33404f}
+  .labs{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:8px}
+  .labln{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:11px;padding:11px 13px;text-decoration:none;background:#fbfcfe;transition:.15s}
+  .labln:hover{border-color:var(--blue);background:var(--blue-tint)}
+  .labln .mk{width:40px;height:40px;border-radius:9px;display:grid;place-items:center;color:#fff;font-weight:800;flex:none;line-height:1;font-size:.95rem}
+  .labln.m10 .mk{background:var(--blue)} .labln.m12 .mk{background:#b8860b} .labln.m20 .mk{background:var(--green)}
+  .labln .lt{font-weight:700;color:var(--navy);font-size:.92rem}
+  .labln .lt small{display:block;font-weight:500;color:var(--muted);font-size:.78rem}
+  .topnote{background:var(--navy);color:#fff;border-radius:10px;padding:12px 16px;margin-top:14px;font-size:.92rem}
+  .topnote b{color:var(--green)}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+  @media(max-width:720px){header.top h1{font-size:1.6rem}.ladder3{grid-template-columns:1fr}.hinge{grid-template-columns:1fr}.best{grid-template-columns:1fr 1fr}.ws{grid-template-columns:1fr}.labs{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap-h">
+    <a href="mark-labs.html" style="display:inline-flex;align-items:center;gap:6px;color:#9fc2e6;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:12px">← All Mark Labs</a>
+    <div class="brandrow"><span>Mr Akram</span><span class="dot"></span><span>Pearson Edexcel IAL Business</span></div>
+    <h1>Cracking <b>Level 4</b></h1>
+    <p class="sub">The same answer can be worth Level 2 or Level 4. This is how it climbs — and the two skills that unlock the top band: a real comparison, and a supported judgement.</p>
+    <div class="pills">
+      <span class="pill">How the levels differ</span>
+      <span class="pill">Comparative analysis</span>
+      <span class="pill">AO4 judgement · BEST</span>
+      <span class="pill">10, 12 &amp; 20 marks</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+
+  <!-- THE LADDER -->
+  <section class="block">
+    <p class="eyebrow">The one idea</p>
+    <h2 class="sec">A level is a best-fit decision — and each jump has a signature move</h2>
+    <p class="lead">Examiners read the whole response and decide which level it fits best. You climb by making one specific move at each step — not by writing more.</p>
+    <div class="ladder3">
+      <div class="lv l2"><div class="hd"><div class="mk">LOWER</div><div class="nm">Level 2</div></div>
+        <div class="bd"><p>Knowledge is <b>applied</b> to the business, but the chain stops at the first effect — and there's usually only one point.</p></div>
+        <div class="move"><b>Move up:</b> finish the chain (explain why the first effect matters) and add a second point.</div></div>
+      <div class="lv l3"><div class="hd"><div class="mk">MIDDLE</div><div class="nm">Level 3</div></div>
+        <div class="bd"><p><b>Developed</b> chains and a second argument. It may reach for balance with a "however" — but the comparison and judgement are thin.</p></div>
+        <div class="move"><b>Move up:</b> add a comparison that weighs the arguments, and judge what it depends on.</div></div>
+      <div class="lv l4"><div class="hd"><div class="mk">TOP</div><div class="nm">Level 4</div></div>
+        <div class="bd"><p>A <b>comparison</b> that weighs competing arguments, and a <b>supported conclusion</b> that decides and says what success depends on.</p></div>
+        <div class="move"><b>You're here:</b> both sides developed, a comparison, judgement throughout, and a conditional conclusion.</div></div>
+    </div>
+    <div class="topnote"><b>The two Level-4 skills</b> are the same whatever the tariff: a <b>comparison</b> (weighing, not listing) and a <b>judgement</b> (deciding what it depends on). The rest of this page drills both.</div>
+  </section>
+
+  <!-- WATCH IT CLIMB -->
+  <section class="block">
+    <p class="eyebrow">Watch it climb · Mumtaz, 12-mark</p>
+    <h2 class="sec">The same argument, grown from Level 2 to Level 4</h2>
+    <p class="lead">One question: <em>Assess whether expanding by organic growth was the right decision for Mumtaz (12).</em> Watch the <span style="background:rgba(95,163,58,.16);padding:0 3px;border-radius:4px">highlighted</span> text — that's what's added at each step.</p>
+
+    <div class="climb">
+      <div class="cstep s2">
+        <div class="ch"><span class="band">Level 2 · 3–4</span><span class="ct">The chain stops early</span></div>
+        <div class="txt">One reason organic growth was the right decision for Mumtaz is that it allows the business to retain full control. This is because Mumtaz is a private limited company run by the Akbar family, which has owned the business since it began as a takeaway in 1979. This leads to the ability to make independent decisions, such as launching Halal baby food or opening a second factory.</div>
+        <div class="chg down"><span class="tag">WHY IT STOPS</span><span>Knowledge is applied, but the chain ends at "can make independent decisions" — it never explains <em>why</em> that matters. And there's only one point.</span></div>
+      </div>
+
+      <div class="cstep s3">
+        <div class="ch"><span class="band">Level 3 · 5–8</span><span class="ct">Chain finished + a second point</span></div>
+        <div class="txt">…make independent decisions, such as launching Halal baby food or opening a second factory, <span class="add">without pressure from external investors. Therefore, the business can stay aligned with its cultural values and long-term vision without compromise.</span><br><br><span class="add">In addition, another reason is that organic growth supports brand building and premium positioning. This is because Mumtaz sells food under its own brand name, rather than producing for supermarket labels like some competitors. Therefore, expanding organically gives Mumtaz time to invest in its reputation and brand story.</span></div>
+        <div class="chg"><span class="tag">WHAT CHANGED</span><span>The chain now explains why independence matters, and an <b>"In addition"</b> paragraph adds a second applied point. Still no comparison or judgement.</span></div>
+      </div>
+
+      <div class="cstep s4">
+        <div class="ch"><span class="band">Level 4 · 9–12</span><span class="ct">Comparison + judgement</span></div>
+        <div class="txt">…invest in its reputation and brand story. <span class="add">When shoppers buy a Mumtaz ready meal from Asda or Tesco and like it, they can look for the Mumtaz name the next time they shop. A rival that makes supermarket own-label meals may build loyalty to the supermarket's label because that is the name shoppers see on the pack. As a result, Mumtaz can use repeat purchases to grow sales under its own name and protect its premium position. This makes organic growth the right decision if the second Bradford factory can keep up with rising demand while maintaining the quality customers expect. With ready-meal sales growing by 15–20% a year, the benefit of protecting brand loyalty would carry less weight if Mumtaz could not supply enough meals and shoppers switched to rivals.</span></div>
+        <div class="chg"><span class="tag">WHAT CHANGED</span><span>A <b>comparison</b> (who gains the customer's loyalty — Mumtaz vs the supermarket's own label) and a <b>judgement</b> that tests the benefit against a condition, using the 15–20% figure.</span></div>
+      </div>
+    </div>
+    <div class="topnote">Notice the climb isn't about length. Level 3 → Level 4 is two sentences of <b>comparison</b> and one of <b>judgement</b>. That's the whole gap.</div>
+  </section>
+
+  <!-- SKILL 1: COMPARISON -->
+  <section class="block">
+    <p class="eyebrow">Level-4 skill 1 · the unlock for 12 &amp; 20 marks</p>
+    <h2 class="sec">Comparative analysis: weigh, don't list</h2>
+    <p class="lead">Level 3 states two arguments. Level 4 <em>compares</em> them — "compared with X, this matters more because…". It's the single most reliable way into the top band on Unit 3 and Unit 4. Try this A/A* hinge:</p>
+    <p style="font-size:.92rem;color:var(--muted);margin:0 0 4px"><b>Question:</b> Assess the value to Unilever of using clear corporate objectives to guide strategic decision-making. Which response accesses Level 4?</p>
+    <div class="hinge" id="hinge">
+      <div class="stu" data-s="a">
+        <div class="sl">Student A</div>
+        <p>"Clear corporate objectives may improve coordination across Unilever's five Business Groups because managers can work towards shared targets such as 3–5% sales growth. This could improve operational efficiency and support more consistent decision-making."</p>
+      </div>
+      <div class="stu" data-s="b">
+        <div class="sl">Student B</div>
+        <p>"Clear corporate objectives are likely to be more strategically significant in the long term because they let Unilever prioritise investment into its 30 Power Brands, which generate over 75% of turnover. Compared with focusing purely on short-term cost reduction, this may create more sustainable competitive advantage. However, success still depends on execution across Unilever's 190-country operations."</p>
+      </div>
+    </div>
+    <div class="hv ok" id="hingeV">
+      <b>Student B accesses Level 4.</b> It doesn't just describe a benefit — it <b>compares</b> ("compared with focusing on short-term cost reduction") and judges <b>significance</b> and <b>timeframe</b> ("more strategically significant in the long term"), then adds the <b>condition</b> it depends on (execution across 190 countries). Student A is accurate and applied, but it only <em>describes</em> a benefit — that's Level 2–3. <b>To lift Student A:</b> compare clear objectives against an alternative (e.g. short-term cost-cutting), say when they matter most, and name what their success depends on.
+    </div>
+    <div class="model"><div class="ml">The comparison move, modelled (Mumtaz)</div><p>"When shoppers enjoy a Mumtaz meal they look for the Mumtaz name again; <b>a rival that makes own-label meals builds loyalty to the supermarket's label instead</b>, because that's the name on the pack." — the comparison explains <em>who</em> gains the loyalty and <em>why</em>, which a list of two separate points never does.</p></div>
+  </section>
+
+  <!-- SKILL 2: JUDGEMENT -->
+  <section class="block">
+    <p class="eyebrow">Level-4 skill 2 · the conclusion</p>
+    <h2 class="sec">The judgement (AO4): don't sit on the fence</h2>
+    <p class="lead">A top-band conclusion decides, and says what the decision depends on. Build it with <b>BEST</b>:</p>
+    <div class="best">
+      <div class="bcard"><div class="bl">B</div><h4>Balance</h4><p>Weigh both sides — short-term vs long-term, benefits vs drawbacks.</p></div>
+      <div class="bcard"><div class="bl">E</div><h4>Explain why/when/who</h4><p>Why one factor matters most, when it matters, and which stakeholder is most affected.</p></div>
+      <div class="bcard"><div class="bl">S</div><h4>State the question</h4><p>Restate the question in your conclusion using strong evaluative language.</p></div>
+      <div class="bcard"><div class="bl">T</div><h4>Take a judgement</h4><p>Make a decisive call: which outcome is most important, and why — plus what it depends on.</p></div>
+    </div>
+
+    <div class="ws">
+      <div class="wsb weak"><h4>✗ Weak</h4><p>"Overall, it is good for Greggs. It depends on if it works."</p></div>
+      <div class="wsb strong"><h4>✓ Strong</h4><p>"Overall, the most strategically important impact of Greggs introducing profit-sharing is the long-term improvement in staff loyalty, which outweighs the short-term rise in costs."</p></div>
+    </div>
+
+    <div class="starters"><div class="bl">Sentence starters that signal a judgement</div>
+      <ul>
+        <li>"Overall, the most significant impact of [action] on [business] is…"</li>
+        <li>"In the short term…, whereas in the long term…"</li>
+        <li>"This is more significant because… / This matters most in the long run because…"</li>
+        <li>"The stakeholder most affected is…, since…"</li>
+        <li>"Ultimately, this outweighs X because… — and it depends on…"</li>
+      </ul>
+    </div>
+
+    <div class="model"><div class="ml">A top-band conclusion, modelled (Greggs, 10-mark)</div><p>"Overall, the most significant impact of Greggs introducing profit-sharing is the potential long-term effect on employee loyalty. In the short term, staff may work harder to secure higher payouts. In the long term, reduced turnover and better customer service bring the greatest benefit, as these create sustained profitability and competitive advantage against rivals such as Pret. Although shareholders may worry about higher costs, the long-term gain of a motivated, stable workforce outweighs this. Ultimately, Greggs' ability to build loyalty and service quality makes this the most important outcome."</p></div>
+    <div class="topnote">At 12 and 20 marks, finish the judgement with a <b>recommendation</b> and the <b>condition</b> it depends on — "…it is recommended that [business] does X, provided that Y."</div>
+  </section>
+
+  <!-- PRACTISE -->
+  <section class="block">
+    <p class="eyebrow">Now practise</p>
+    <h2 class="sec">See these moves graded in the Mark Labs</h2>
+    <p class="lead">Each lab shows real-style answers at every level — grade them yourself, then watch them climb.</p>
+    <div class="labs">
+      <a class="labln m10" href="lab-10-mark.html"><span class="mk">10</span><span class="lt">The 10-Mark Lab<small>Assess · judgement</small></span></a>
+      <a class="labln m12" href="lab-12-mark.html"><span class="mk">12</span><span class="lt">The 12-Mark Lab<small>Assess · comparison</small></span></a>
+      <a class="labln m20" href="lab-20-mark.html"><span class="mk">20</span><span class="lt">The 20-Mark Lab<small>Evaluate · full essay</small></span></a>
+    </div>
+  </section>
+
+  <footer>
+    Mr Akram · IAL Business Exam Skills · Cracking Level 4 · 2026–27<br>
+    Worked responses and frameworks are a teaching guide based on Pearson Edexcel IAL best-fit marking. Examiners mark the whole response.
+  </footer>
+</div>
+
+<script>
+  const hinge=document.getElementById('hinge'), hv=document.getElementById('hingeV');
+  hinge.querySelectorAll('.stu').forEach(s=>{
+    s.onclick=()=>{
+      hinge.querySelectorAll('.stu').forEach(x=>{x.classList.add('locked');x.onclick=null;});
+      if(s.dataset.s==='b'){ s.classList.add('correct'); }
+      else { s.classList.add('wrong'); hinge.querySelector('[data-s="b"]').classList.add('correct'); }
+      hv.classList.add('show');
+    };
+  });
+</script>
+</body>
+</html>

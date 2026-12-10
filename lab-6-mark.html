@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>The 6-Mark Lab · IAL Business · Analyse</title>
+<style>
+  :root{
+    --navy:#13294b; --navy2:#1c3a63; --blue:#1b75bb; --blue-tint:#e8f1fa;
+    --teal:#159a9c; --teal-tint:#e2f4f4; --orange:#ef8e2c; --orange-tint:#fdf0e0;
+    --green:#5fa33a; --green-tint:#eaf4e2; --purple:#7b3fa0; --purple-tint:#f1e9f7;
+    --red:#c0392b; --red-tint:#fbe9e7;
+    --ink:#1f2a37; --muted:#5b6876; --line:#e4e8ee; --paper:#ffffff; --bg:#f4f6f9;
+    --shadow:0 1px 3px rgba(19,41,75,.08),0 8px 24px rgba(19,41,75,.06); --radius:14px;
+  }
+  *{box-sizing:border-box} html{-webkit-text-size-adjust:100%}
+  body{margin:0;background:var(--bg);color:var(--ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;line-height:1.55;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1000px;margin:0 auto;padding:0 18px 80px}
+  header.top{background:linear-gradient(135deg,var(--navy),var(--navy2));color:#fff;border-radius:0 0 22px 22px;padding:30px 22px 26px;position:relative;overflow:hidden}
+  header.top::after{content:"";position:absolute;inset:auto 0 0 0;height:6px;background:linear-gradient(90deg,var(--navy) 0 25%,var(--blue) 25% 50%,var(--teal) 50% 75%,var(--orange) 75% 100%)}
+  .wrap-h{max-width:1000px;margin:0 auto}
+  .brandrow{display:flex;align-items:center;gap:10px;flex-wrap:wrap;font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:#9fc2e6;font-weight:700}
+  .brandrow .dot{width:5px;height:5px;border-radius:50%;background:#9fc2e6;opacity:.6}
+  header.top h1{margin:.35em 0 .15em;font-size:2rem;line-height:1.08;letter-spacing:-.01em}
+  header.top h1 b{color:var(--orange);font-weight:800}
+  header.top p.sub{margin:0;color:#cfe0f1;font-size:1.02rem;max-width:660px}
+  .pills{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+  .pill{background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);padding:5px 11px;border-radius:999px;font-size:.78rem;font-weight:600;color:#eaf2fb}
+  .block{background:var(--paper);border:1px solid var(--line);border-radius:var(--radius);box-shadow:var(--shadow);padding:20px 22px;margin-top:18px}
+  .eyebrow{font-size:.72rem;letter-spacing:.13em;text-transform:uppercase;font-weight:800;color:var(--teal);margin:0 0 4px}
+  h2.sec{margin:0 0 12px;font-size:1.3rem;letter-spacing:-.01em;color:var(--navy)}
+  .how{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:4px}
+  .how .step{border:1px solid var(--line);border-radius:12px;padding:14px;background:#fbfcfe}
+  .how .step .n{width:26px;height:26px;border-radius:50%;display:grid;place-items:center;color:#fff;font-weight:800;font-size:.85rem;margin-bottom:8px}
+  .how .step h3{margin:0 0 3px;font-size:1rem;color:var(--navy)}
+  .how .step p{margin:0;font-size:.86rem;color:var(--muted)}
+  .how .s1 .n{background:var(--blue)} .how .s2 .n{background:var(--orange)} .how .s3 .n{background:var(--green)}
+  /* AO breakdown */
+  .ao{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-top:6px}
+  .aocard{border-radius:12px;padding:13px 14px;color:#fff}
+  .aocard .mk{font-size:.72rem;font-weight:700;opacity:.92;letter-spacing:.05em}
+  .aocard .nm{font-size:1.05rem;font-weight:800;margin:1px 0 4px}
+  .aocard p{margin:0;font-size:.8rem;line-height:1.4;color:rgba(255,255,255,.95)}
+  .ao-k{background:var(--blue)} .ao-ap{background:var(--orange)} .ao-an{background:var(--green)} .ao-d{background:var(--teal)}
+  .legend{display:flex;gap:8px;flex-wrap:wrap;margin-top:4px}
+  .lg{display:flex;align-items:center;gap:8px;border:1px solid var(--line);border-radius:10px;padding:7px 11px;font-size:.84rem;flex:1 1 200px;background:#fbfcfe}
+  .lg .tag{width:30px;height:24px;border-radius:7px;color:#fff;font-weight:800;display:grid;place-items:center;flex:none;font-size:.72rem}
+  .lg b{color:var(--navy)} .lg span{color:var(--muted)}
+  .tg-k{background:var(--blue)} .tg-ap{background:var(--orange)} .tg-an{background:var(--green)} .tg-d{background:var(--teal)}
+  .tabs{display:flex;gap:8px;flex-wrap:wrap;margin:22px 0 0}
+  .tab{flex:1 1 220px;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:12px 12px 0 0;padding:13px 15px;cursor:pointer;transition:.15s;border-bottom:3px solid transparent}
+  .tab .k{font-size:.7rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--muted)}
+  .tab .ti{font-size:1rem;font-weight:700;color:var(--navy);margin-top:2px;line-height:1.2}
+  .tab:hover{background:#fbfcfe}
+  .tab.active{border-color:var(--line);border-bottom-color:var(--blue);background:var(--blue-tint)}
+  .tab.active .k{color:var(--blue)}
+  .tab.active.ta2{border-bottom-color:var(--teal);background:var(--teal-tint)} .tab.active.ta2 .k{color:var(--teal)}
+  .tab.active.ta3{border-bottom-color:var(--purple);background:var(--purple-tint)} .tab.active.ta3 .k{color:var(--purple)}
+  .panel{display:none} .panel.active{display:block;animation:fade .25s ease}
+  @keyframes fade{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+  .qcard{background:var(--paper);border:1px solid var(--line);border-top:4px solid var(--blue);border-radius:0 0 var(--radius) var(--radius);box-shadow:var(--shadow);padding:20px 22px}
+  .qcard.q2{border-top-color:var(--teal)} .qcard.q3{border-top-color:var(--purple)}
+  .ctx{font-size:.92rem;color:var(--muted);background:#f7f9fc;border-left:3px solid var(--line);padding:10px 14px;border-radius:0 8px 8px 0;margin:2px 0 14px}
+  .qstem{font-size:1.18rem;font-weight:700;color:var(--navy);line-height:1.35}
+  .qstem .marks{display:inline-block;background:var(--navy);color:#fff;font-size:.8rem;font-weight:700;padding:2px 9px;border-radius:7px;margin-left:6px;vertical-align:middle}
+  .defbox{margin-top:14px;border:1px dashed var(--line);border-radius:10px;padding:12px 14px;background:#fffdf8}
+  .defbox .lab{font-size:.72rem;letter-spacing:.1em;text-transform:uppercase;font-weight:800;color:var(--orange);margin-bottom:3px}
+  .defbox p{margin:0;font-size:.92rem}
+  .ladder{margin-top:20px}
+  .ladder-h{display:flex;align-items:baseline;gap:10px;margin-bottom:6px}
+  .ladder-h h3{margin:0;font-size:1.08rem;color:var(--navy)}
+  .ladder-h span{font-size:.86rem;color:var(--muted)}
+  .rung{border:1px solid var(--line);border-radius:12px;margin-top:12px;overflow:hidden}
+  .rung-top{display:flex;align-items:center;gap:12px;padding:13px 15px;cursor:pointer;background:#fbfcfe;transition:.15s}
+  .rung-top:hover{background:#f3f6fb}
+  .chip{font-size:.72rem;font-weight:800;color:#fff;padding:3px 9px;border-radius:999px;flex:none}
+  .chip.part{background:var(--orange)} .chip.full{background:var(--green)}
+  .rung-top .rt{font-weight:700;color:var(--navy);flex:1;font-size:.98rem}
+  .rung-top .rt small{display:block;font-weight:500;color:var(--muted);font-size:.82rem}
+  .chev{transition:.2s;color:var(--muted);flex:none}
+  .rung.open .chev{transform:rotate(180deg)}
+  .rung-body{display:none;padding:0 16px 18px}
+  .rung.open .rung-body{display:block}
+  .answer{font-size:.96rem;line-height:1.7;background:#fff;border:1px solid var(--line);border-radius:10px;padding:14px 16px;margin:8px 0 2px}
+  .answer.plain{color:#33404f}
+  .markit{margin:16px 0 4px;border:1px solid var(--line);border-radius:10px;padding:14px;background:#f7f9fc}
+  .markit .q{font-weight:700;color:var(--navy);font-size:.95rem;margin-bottom:10px}
+  .opts{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .opt{border:1px solid var(--line);background:#fff;border-radius:9px;padding:11px 6px;cursor:pointer;text-align:center;font-weight:800;color:var(--navy);transition:.12s;font-size:1.05rem}
+  .opt small{display:block;font-weight:600;color:var(--muted);font-size:.68rem;margin-top:1px}
+  .opt:hover{border-color:var(--blue);background:var(--blue-tint)}
+  .opt.correct{background:var(--green);border-color:var(--green);color:#fff}.opt.correct small{color:rgba(255,255,255,.85)}
+  .opt.wrong{background:var(--red-tint);border-color:var(--red);color:var(--red)}
+  .opt.dim{opacity:.5}
+  .verdict{display:none;margin-top:12px;border-radius:9px;padding:11px 13px;font-size:.9rem}
+  .verdict.show{display:block;animation:fade .2s}
+  .verdict.ok{background:var(--green-tint);border:1px solid #cfe6bd;color:#355e1f}
+  .verdict.no{background:var(--red-tint);border:1px solid #f3c6c0;color:#8a2a1e}
+  .fb{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+  .fb .box{border:1px solid var(--line);border-radius:10px;padding:12px 14px}
+  .fb .box h4{margin:0 0 6px;font-size:.78rem;letter-spacing:.08em;text-transform:uppercase;display:flex;align-items:center;gap:7px}
+  .fb .box ul{margin:0;padding-left:18px}
+  .fb .box li{font-size:.88rem;margin-bottom:4px}
+  .fb .good{background:var(--green-tint);border-color:#d5e8c6} .fb .good h4{color:#3d6b22}
+  .fb .ceil{background:var(--orange-tint);border-color:#f6ddbd} .fb .ceil h4{color:#b86a12}
+  .ico{width:18px;height:18px;flex:none}
+  .develop{margin-top:14px;border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:0 10px 10px 0;background:var(--teal-tint);padding:13px 16px}
+  .develop .dh{display:flex;align-items:center;gap:8px;font-weight:800;color:var(--teal);font-size:.95rem;margin-bottom:6px}
+  .develop .dh .arrow{background:var(--teal);color:#fff;font-size:.72rem;padding:2px 8px;border-radius:999px;font-weight:700}
+  .develop ol{margin:4px 0 0;padding-left:20px}
+  .develop li{font-size:.9rem;margin-bottom:5px}
+  .develop li b{color:var(--navy)}
+  .pecan-toolbar{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0 10px}
+  .toggle{display:inline-flex;align-items:center;gap:8px;cursor:pointer;font-size:.88rem;font-weight:600;color:var(--navy);user-select:none}
+  .switch{width:42px;height:24px;background:#cdd6e0;border-radius:999px;position:relative;transition:.2s;flex:none}
+  .switch::after{content:"";position:absolute;top:3px;left:3px;width:18px;height:18px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 2px rgba(0,0,0,.2)}
+  .toggle.on .switch{background:var(--teal)} .toggle.on .switch::after{transform:translateX(18px)}
+  .seg{padding:1px 2px;border-radius:4px}
+  .answer.hl .s-k{background:rgba(27,117,187,.14)} .answer.hl .s-ap{background:rgba(239,142,44,.18)} .answer.hl .s-an{background:rgba(95,163,58,.18)}
+  .taginl{display:none;font-size:.6rem;font-weight:800;vertical-align:super;padding:0 3px;border-radius:3px;color:#fff;margin-right:1px}
+  .answer.hl .taginl{display:inline}
+  .taginl.s-k{background:var(--blue)}.taginl.s-ap{background:var(--orange)}.taginl.s-an{background:var(--green)}
+  .breakdown{margin-top:12px;background:var(--blue-tint);border:1px solid #cfe0f1;border-radius:10px;padding:13px 15px}
+  .breakdown .bl{font-size:.74rem;letter-spacing:.09em;text-transform:uppercase;font-weight:800;color:var(--blue);margin-bottom:6px}
+  .breakdown ul{margin:0;padding-left:0;list-style:none}
+  .breakdown li{font-size:.9rem;margin-bottom:5px;display:flex;gap:8px;align-items:baseline}
+  .breakdown .mk{font-size:.66rem;font-weight:800;color:#fff;padding:1px 6px;border-radius:5px;flex:none}
+  .mk.k{background:var(--blue)}.mk.ap{background:var(--orange)}.mk.an{background:var(--green)}
+  .topnote{background:var(--navy);color:#fff;border-radius:10px;padding:11px 15px;margin-top:14px;font-size:.9rem}
+  .topnote b{color:var(--orange)}
+  footer{text-align:center;color:var(--muted);font-size:.82rem;margin-top:30px;padding-top:18px;border-top:1px solid var(--line)}
+  @media(max-width:720px){header.top h1{font-size:1.6rem}.how{grid-template-columns:1fr}.ao{grid-template-columns:1fr}.opts{grid-template-columns:repeat(4,1fr)}.fb{grid-template-columns:1fr}.tab{flex:1 1 100%}}
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="wrap-h">
+    <a href="mark-labs.html" style="display:inline-flex;align-items:center;gap:6px;color:#9fc2e6;text-decoration:none;font-size:.78rem;font-weight:700;margin-bottom:12px">← All Mark Labs</a>
+    <div class="brandrow"><span>Mr Akram</span><span class="dot"></span><span>Pearson Edexcel IAL Business</span></div>
+    <h1>The <b>6-Mark Lab</b></h1>
+    <p class="sub">The analysis builder. 6-mark "Analyse" questions aren't marked in levels — they're marked point by point. Grade the answer, then see exactly where each of the six marks is earned.</p>
+    <div class="pills">
+      <span class="pill">Command word · Analyse · 6 marks</span>
+      <span class="pill">3 question types</span>
+      <span class="pill">Two KAA chains</span>
+      <span class="pill">Point-marked: K2 · App2 · An2</span>
+    </div>
+  </div>
+</header>
+
+<div class="wrap">
+  <section class="block">
+    <p class="eyebrow">How this works</p>
+    <h2 class="sec">Don't just read the answers — award the marks</h2>
+    <div class="how">
+      <div class="step s1"><div class="n">1</div><h3>Read &amp; mark</h3><p>Read each answer and decide how many of the 6 marks it earns before you reveal it.</p></div>
+      <div class="step s2"><div class="n">2</div><h3>See the gap</h3><p>Find out exactly which marks are missing — and why.</p></div>
+      <div class="step s3"><div class="n">3</div><h3>Earn them back</h3><p>Use the bridge to add the missing marks, then toggle the tags on the full model.</p></div>
+    </div>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">How the 6 marks are awarded</p>
+    <h2 class="sec">Point-marked, not levels: K2 · App2 · An2</h2>
+    <div class="ao">
+      <div class="aocard ao-k"><div class="mk">2 MARKS</div><div class="nm">Knowledge</div><p>Two relevant points — or one point identified accurately in each of two chains.</p></div>
+      <div class="aocard ao-ap"><div class="mk">2 MARKS</div><div class="nm">Application</div><p>Each point used with specific case evidence — not just lifted from the source.</p></div>
+      <div class="aocard ao-an"><div class="mk">2 MARKS</div><div class="nm">Analysis</div><p>Each chain developed to a consequence — "this means… as a result…".</p></div>
+    </div>
+    <div class="topnote">An "Analyse" answer is normally <b>two short chains</b>, each running Knowledge → Application → Analysis. No judgement or conclusion is required at 6 marks — develop two chains, not an evaluation.</div>
+  </section>
+
+  <section class="block">
+    <p class="eyebrow">The chain engine</p>
+    <h2 class="sec">Tag the job each sentence does</h2>
+    <div class="legend">
+      <div class="lg"><span class="tag tg-k">K</span><div><b>Knowledge</b> <span>— name the benefit / effect</span></div></div>
+      <div class="lg"><span class="tag tg-ap">Ap</span><div><b>Application</b> <span>— "This is because…" using case evidence</span></div></div>
+      <div class="lg"><span class="tag tg-an">An</span><div><b>Analysis</b> <span>— "This means… as a result…" the consequence</span></div></div>
+    </div>
+  </section>
+
+  <div class="tabs" id="tabs"></div>
+  <div id="panels"></div>
+
+  <footer>
+    Mr Akram · IAL Business Exam Skills · The 6-Mark Lab · 2026–27<br>
+    AO splits follow Pearson Edexcel IAL Business point-marking (Knowledge 2, Application 2, Analysis 2). Exact credit depends on the individual mark scheme.
+  </footer>
+</div>
+
+<script>
+const MAX=6;
+function seg(tag,text){return `<span class="taginl s-${tag}">${tag==='k'?'K':tag==='ap'?'Ap':'An'}</span><span class="seg s-${tag}">${text}</span> `;}
+
+const DATA=[
+ {
+  key:"Analyse two benefits", title:"KitchenMate · live chat", colour:"blue", qclass:"q1",
+  ctx:"KitchenMate sells home kitchen appliances online across the UAE. Customers often have questions about sizes, features and delivery before they buy. KitchenMate has decided to add live chat support to its website.",
+  stem:"Analyse two benefits to KitchenMate of introducing live chat customer support.",
+  def:"<b>Analyse</b> — build a line of reasoning that shows how a cause leads to an effect for the business. Here you need <b>two</b> developed chains.",
+  rungs:[
+    {chip:"part", mk:"3/6", title:"Answer A", sub:"One developed chain — but only one benefit",
+     answer:`One benefit of live chat for KitchenMate is that it improves customer service. This is because customers shopping on its website can get quick answers about appliance sizes and delivery while they are deciding. This means they are more likely to finish their purchase instead of leaving the site, which increases KitchenMate's sales.`,
+     correctN:3, options:[2,3,4,6],
+     good:["One clear benefit (better service) named — <b>Knowledge 1</b>","Applied to KitchenMate with case detail (sizes, delivery) — <b>Application 1</b>","Developed to a consequence (finish the purchase → more sales) — <b>Analysis 1</b>"],
+     ceil:["Only <b>one</b> chain — a 6-mark Analyse needs <b>two</b>","The second Knowledge, Application and Analysis marks are unearned","So it caps at roughly <b>3/6</b> — half the marks are still available"],
+     bridge:{to:"6/6", steps:[
+       "<b>Add a second, different benefit:</b> e.g. live chat gives KitchenMate useful data on what customers ask about.",
+       "<b>Apply it:</b> tie it to KitchenMate — repeated questions about a product reveal unclear listings or gaps in its range.",
+       "<b>Develop it:</b> this means it can fix listings or stock the right products → fewer abandoned carts and returns."
+     ]}
+    },
+    {chip:"full", mk:"6/6", title:"Answer B", sub:"Full marks — two developed chains. Toggle the tags.",
+     isFull:true,
+     para:
+       seg("k","One benefit of live chat for KitchenMate is that it improves customer service.")+
+       seg("ap","This is because customers shopping online can get quick answers about appliance sizes and delivery while they are still deciding whether to buy.")+
+       seg("an","This means they are more likely to complete the purchase rather than leave the site unsure, which increases KitchenMate's sales and reduces abandoned baskets.")+
+       "<br><br>"+
+       seg("k","A second benefit is that live chat gives KitchenMate useful information about its customers.")+
+       seg("ap","This is because the chat logs show which products generate the most questions, such as confusion over a particular appliance's dimensions.")+
+       seg("an","As a result, KitchenMate can improve its product listings or adjust its range to match what customers want, which reduces returns and helps it stock the items most likely to sell."),
+     breakdown:[
+       {mk:"k", t:"Knowledge ×2 — two distinct benefits (better service; customer data)."},
+       {mk:"ap", t:"Application ×2 — each benefit tied to KitchenMate (sizes/delivery queries; chat logs)."},
+       {mk:"an", t:"Analysis ×2 — each chain reaches a business consequence (more sales; fewer returns)."}
+     ],
+     good:["Two separate benefits, each a complete Knowledge → Application → Analysis chain","Application uses the case, not lifted lines — real customer queries and chat-log data","Each chain finishes on a business outcome, which secures both analysis marks"]
+    }
+  ]
+ },
+ {
+  key:"Analyse the impact", title:"Sunrise Bakery · costs", colour:"teal", qclass:"q2",
+  ctx:"Sunrise Bakery is a chain of cafés in the UAE, known for freshly baked bread and pastries. The world price of flour and butter has risen sharply, increasing Sunrise Bakery's ingredient costs.",
+  stem:"Analyse the impact of rising ingredient costs on Sunrise Bakery.",
+  def:"<b>Analyse</b> — build two developed chains showing how the rising costs work through the business. You can take two different effects (e.g. profit, and how it responds).",
+  rungs:[
+    {chip:"part", mk:"2/6", title:"Answer A", sub:"Lifts the case — thin on development",
+     answer:`The impact of rising ingredient costs is that Sunrise Bakery's flour and butter cost more. This is bad for the business because its costs go up. This means Sunrise Bakery might not make as much money as before.`,
+     correctN:2, options:[1,2,4,6],
+     good:["Identifies the effect (higher costs) — <b>Knowledge 1</b>","Loosely applied to Sunrise (flour and butter) — <b>Application 1</b>"],
+     ceil:["No real <b>analysis</b> — “might not make as much money” is an assertion, not a developed chain","Only one effect — a 6-mark answer needs two developed chains","“Bad because costs go up” just restates the question"],
+     bridge:{to:"6/6", steps:[
+       "<b>Develop chain 1:</b> higher ingredient cost → higher cost per loaf → if prices stay the same, the profit margin on each item falls.",
+       "<b>Add chain 2 (a response):</b> Sunrise could raise its prices to protect margin.",
+       "<b>Analyse the risk:</b> because bread and pastries are not essential café purchases, higher prices could cut how often customers buy → lower sales volume."
+     ]}
+    },
+    {chip:"full", mk:"6/6", title:"Answer B", sub:"Full marks — two developed chains. Toggle the tags.",
+     isFull:true,
+     para:
+       seg("k","One impact of rising ingredient costs is a fall in Sunrise Bakery's profit margin.")+
+       seg("ap","This is because flour and butter are core ingredients in its freshly baked bread and pastries, so a sharp rise in their price increases the cost of producing each item.")+
+       seg("an","This means that if Sunrise keeps its prices the same to retain customers, it earns less profit on every sale, reducing its overall profitability.")+
+       "<br><br>"+
+       seg("k","A second impact is that Sunrise Bakery may have to raise its prices.")+
+       seg("ap","This is because it sells café items like bread and pastries that customers can easily do without or buy from a supermarket instead.")+
+       seg("an","As a result, higher prices could reduce how often customers visit, lowering sales volume — so Sunrise faces a trade-off between protecting its margin and keeping customers coming in."),
+     breakdown:[
+       {mk:"k", t:"Knowledge ×2 — two distinct impacts (margin falls; prices may rise)."},
+       {mk:"ap", t:"Application ×2 — tied to Sunrise (core ingredients; non-essential café items)."},
+       {mk:"an", t:"Analysis ×2 — each chain reaches a consequence (lower profitability; the volume trade-off)."}
+     ],
+     good:["Two distinct impacts, each a full chain — not one point repeated","Application explains why it bites for this business (core ingredients; easily-skipped purchases)","The second chain ends on a genuine trade-off, securing the analysis mark"]
+    }
+  ]
+ },
+ {
+  key:"Analyse two benefits", title:"Falcon Logistics · GPS", colour:"purple", qclass:"q3",
+  ctx:"Falcon Logistics runs a fleet of delivery vans across the UAE. Customers increasingly expect fast, reliable delivery with live tracking. Falcon has fitted GPS tracking to every van in its fleet.",
+  stem:"Analyse two benefits to Falcon Logistics of fitting GPS tracking to its fleet.",
+  def:"<b>Analyse</b> — two developed chains, each running Knowledge → Application → Analysis.",
+  rungs:[
+    {chip:"part", mk:"4/6", title:"Answer A", sub:"Two benefits — but the second isn't developed",
+     answer:`One benefit of GPS tracking is that Falcon can plan more efficient routes. This is because it can see where every van is and direct drivers around traffic. This means deliveries are faster and fuel costs fall, improving Falcon's profit margins.
+
+A second benefit is that GPS tracking improves customer service.`,
+     correctN:4, options:[3,4,5,6],
+     good:["Chain 1 is complete — route efficiency → fuel saving → margin (K + App + An)","A second benefit (customer service) is correctly <b>identified</b> — second Knowledge mark"],
+     ceil:["The second benefit is <b>stated but not developed</b> — no application and no analysis","That leaves the second Application and Analysis marks unearned","So it reaches about <b>4/6</b> — two marks short"],
+     bridge:{to:"6/6", steps:[
+       "<b>Apply the second benefit:</b> Falcon can give customers live tracking links and accurate delivery windows.",
+       "<b>Analyse it:</b> this means fewer missed deliveries and “where is my order?” calls → lower costs and happier customers.",
+       "<b>Finish on an outcome:</b> reliable tracking helps Falcon win repeat contracts in a competitive delivery market."
+     ]}
+    },
+    {chip:"full", mk:"6/6", title:"Answer B", sub:"Full marks — two developed chains. Toggle the tags.",
+     isFull:true,
+     para:
+       seg("k","One benefit of GPS tracking is that Falcon Logistics can plan more efficient delivery routes.")+
+       seg("ap","This is because it can see the live location of every van in its UAE fleet and redirect drivers around traffic or group nearby drop-offs.")+
+       seg("an","This means deliveries are completed faster using less fuel, lowering Falcon's running costs and improving its profit margin on each job.")+
+       "<br><br>"+
+       seg("k","A second benefit is that GPS tracking improves Falcon's customer service.")+
+       seg("ap","This is because Falcon can give customers live tracking links and accurate delivery windows, which customers increasingly expect.")+
+       seg("an","As a result, there are fewer missed deliveries and fewer “where is my order?” enquiries, which lowers costs and helps Falcon win repeat contracts in a competitive delivery market."),
+     breakdown:[
+       {mk:"k", t:"Knowledge ×2 — two distinct benefits (efficient routing; better service)."},
+       {mk:"ap", t:"Application ×2 — tied to Falcon's fleet and customer expectations."},
+       {mk:"an", t:"Analysis ×2 — each chain reaches an outcome (lower costs/margin; repeat contracts)."}
+     ],
+     good:["Two complete chains — compare this with Answer A, where the second benefit stalled","Application uses Falcon's real context (UAE fleet, customer expectations)","Each chain lands on a business outcome, securing both analysis marks"]
+    }
+  ]
+ }
+];
+
+/* ====== render ====== */
+const tabsEl=document.getElementById('tabs'), panelsEl=document.getElementById('panels');
+DATA.forEach((d,i)=>{
+  const tab=document.createElement('button');
+  tab.className='tab ta'+(i+1)+(i===0?' active':'');
+  tab.innerHTML=`<div class="k">Type ${i+1} · ${d.key}</div><div class="ti">${d.title}</div>`;
+  tab.onclick=()=>select(i); tabsEl.appendChild(tab);
+  const panel=document.createElement('div'); panel.className='panel'+(i===0?' active':'');
+  panel.appendChild(buildQuestion(d)); panelsEl.appendChild(panel);
+});
+function select(i){
+  document.querySelectorAll('.tab').forEach((t,x)=>t.classList.toggle('active',x===i));
+  document.querySelectorAll('.panel').forEach((p,x)=>p.classList.toggle('active',x===i));
+  window.scrollTo({top:tabsEl.offsetTop-10,behavior:'smooth'});
+}
+function buildQuestion(d){
+  const wrap=document.createElement('div'); wrap.className='qcard '+d.qclass;
+  wrap.innerHTML=`<div class="ctx">${d.ctx}</div>
+    <div class="qstem">${d.stem}<span class="marks">6 marks</span></div>
+    <div class="defbox"><div class="lab">What the command word wants</div><p>${d.def}</p></div>
+    <div class="ladder"><div class="ladder-h"><h3>Two answers, one question</h3><span>Award the marks, then build it to full marks.</span></div></div>`;
+  const ladder=wrap.querySelector('.ladder');
+  d.rungs.forEach(r=>ladder.appendChild(buildRung(r)));
+  return wrap;
+}
+function buildRung(r){
+  const rung=document.createElement('div'); rung.className='rung';
+  rung.innerHTML=`<div class="rung-top">
+      <span class="chip ${r.chip}">${r.mk}</span>
+      <div class="rt">${r.title}<small>${r.sub}</small></div>
+      <svg class="chev" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M6 9l6 6 6-6"/></svg>
+    </div><div class="rung-body"></div>`;
+  rung.querySelector('.rung-top').onclick=()=>rung.classList.toggle('open');
+  const body=rung.querySelector('.rung-body');
+  body.appendChild(r.isFull?buildFull(r):buildStandard(r));
+  return rung;
+}
+function buildStandard(r){
+  const frag=document.createElement('div');
+  const ans=document.createElement('div'); ans.className='answer plain';
+  r.answer.split(/\n\n+/).forEach(para=>{const p=document.createElement('p');p.style.margin='0 0 10px';p.textContent=para;ans.appendChild(p);});
+  ans.lastChild.style.margin='0'; frag.appendChild(ans);
+  const mk=document.createElement('div'); mk.className='markit';
+  mk.innerHTML=`<div class="q">You're the examiner. How many of the ${MAX} marks?</div>`;
+  const opts=document.createElement('div'); opts.className='opts';
+  r.options.forEach(n=>{const o=document.createElement('button');o.className='opt';o.innerHTML=`${n}<small>/ ${MAX}</small>`;o.onclick=()=>markIt(o,opts,r,verdict);opts.appendChild(o);});
+  mk.appendChild(opts);
+  const verdict=document.createElement('div'); verdict.className='verdict'; mk.appendChild(verdict);
+  frag.appendChild(mk);
+  const fb=document.createElement('div'); fb.className='fb';
+  fb.innerHTML=`<div class="box good"><h4>${check()} Marks it earns</h4><ul>${r.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>
+    <div class="box ceil"><h4>${cap()} Marks it misses</h4><ul>${r.ceil.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  frag.appendChild(fb);
+  frag.appendChild(buildBridge(r.bridge));
+  return frag;
+}
+function markIt(chosen,opts,r,verdict){
+  [...opts.children].forEach(o=>{o.classList.add('dim');o.onclick=null;});
+  [...opts.children].forEach(o=>{if(parseInt(o.textContent)===r.correctN){o.classList.remove('dim');o.classList.add('correct');}});
+  if(parseInt(chosen.textContent)===r.correctN){
+    verdict.className='verdict ok show';
+    verdict.innerHTML=`Correct — <b>${r.correctN}/${MAX}</b>. See the breakdown below, then build it to full marks.`;
+  }else{
+    chosen.classList.remove('dim'); chosen.classList.add('wrong');
+    verdict.className='verdict no show';
+    verdict.innerHTML=`Not quite — this one earns <b>${r.correctN}/${MAX}</b>. The correct mark is highlighted; the breakdown shows why.`;
+  }
+}
+function buildBridge(b){
+  const el=document.createElement('div'); el.className='develop';
+  el.innerHTML=`<div class="dh"><span class="arrow">DEVELOP &rarr;</span> How to reach ${b.to}</div><ol>${b.steps.map(s=>`<li>${s}</li>`).join('')}</ol>`;
+  return el;
+}
+function buildFull(r){
+  const frag=document.createElement('div');
+  const bar=document.createElement('div'); bar.className='pecan-toolbar';
+  bar.innerHTML=`<div class="toggle"><span class="switch"></span> Show mark tags</div>
+    <span style="font-size:.84rem;color:var(--muted)">Highlight each job: Knowledge · Application · Analysis.</span>`;
+  frag.appendChild(bar);
+  const ans=document.createElement('div'); ans.className='answer'; ans.innerHTML=`<p style="margin:0">${r.para}</p>`;
+  frag.appendChild(ans);
+  const tgl=bar.querySelector('.toggle'); tgl.onclick=()=>{tgl.classList.toggle('on');ans.classList.toggle('hl');};
+  const bd=document.createElement('div'); bd.className='breakdown';
+  bd.innerHTML=`<div class="bl">Where the ${MAX} marks are earned</div><ul>${r.breakdown.map(x=>`<li><span class="mk ${x.mk}">${x.mk==='k'?'K':x.mk==='ap'?'App':'An'}</span><span>${x.t}</span></li>`).join('')}</ul>`;
+  frag.appendChild(bd);
+  const fb=document.createElement('div'); fb.className='fb'; fb.style.gridTemplateColumns='1fr';
+  fb.innerHTML=`<div class="box good"><h4>${check()} Why this scores full marks</h4><ul>${r.good.map(x=>`<li>${x}</li>`).join('')}</ul></div>`;
+  frag.appendChild(fb);
+  const note=document.createElement('div'); note.className='topnote';
+  note.innerHTML=`<b>The rule:</b> two complete chains. Knowledge &rarr; Application &rarr; Analysis, then do it again. No judgement needed at 6 marks.`;
+  frag.appendChild(note);
+  return frag;
+}
+function check(){return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#3d6b22" stroke-width="2.5"><path d="M20 6L9 17l-5-5"/></svg>`;}
+function cap(){return `<svg class="ico" viewBox="0 0 24 24" fill="none" stroke="#b86a12" stroke-width="2.5"><path d="M12 8v5M12 16v.01"/><circle cx="12" cy="12" r="9"/></svg>`;}
+</script>
+</body>
+</html>
